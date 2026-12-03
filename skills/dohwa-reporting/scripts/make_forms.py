@@ -608,17 +608,28 @@ def package(form):
 def write(form, out_dir):
     path = Path(out_dir) / (form["key"] + ".hwpx")
     path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path, "w") as z:
+    # 어느 PC · 시간대 · Python 에서도 같은 바이트 : 시각 고정, 압축 안 함(zlib 판마다 deflate 결과가 다름),
+    # 만든 시스템 · 판 · 속성 고정
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as z:
         for name, data in package(form):
             info = zipfile.ZipInfo(name, FIXED_TIME)
-            info.compress_type = zipfile.ZIP_STORED if name == "mimetype" else zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
+            info.compress_type = zipfile.ZIP_STORED
+            info.create_system = 0
+            info.create_version = 20
+            info.extract_version = 20
+            info.flag_bits = 0
+            info.external_attr = 0
+            info.internal_attr = 0
+            info.comment = b""
+            info.extra = b""
             z.writestr(info, data)
     return path
 
 
 def load():
-    return json.loads(SPEC.read_text(encoding="utf-8"))["forms"]
+    """줄바꿈(CRLF · LF)과 BOM 에 상관없이 읽는다."""
+    text = SPEC.read_bytes().decode("utf-8-sig").replace("\r\n", "\n")
+    return json.loads(text)["forms"]
 
 
 def main():

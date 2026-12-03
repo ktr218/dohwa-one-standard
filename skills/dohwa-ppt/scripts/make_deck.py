@@ -18,6 +18,7 @@ import argparse
 import datetime
 import io
 import json
+import math
 import re
 import sys
 import zipfile
@@ -94,6 +95,11 @@ def visible_chars(v):
 
 def rgb(h):
     return RGBColor.from_string(h)
+
+
+def emu(v):
+    """EMU 값(실수)을 정수로 한 번만 반올림한다. 소수 넷째 자리에서 먼저 끊어 판마다 다른 실수 끝자리를 지운다."""
+    return int(math.floor(round(v, 4) + 0.5))
 
 
 def paint(cf, c):
@@ -230,7 +236,7 @@ class Deck:
             lst.remove(c)
         lvl = etree.SubElement(lst, qn("a:lvl1pPr"), algn=align, marL="0", indent="0")
         etree.SubElement(lvl, qn("a:buNone"))
-        d = etree.SubElement(lvl, qn("a:defRPr"), sz=str(int(size * 100)), b="1" if bold else "0")
+        d = etree.SubElement(lvl, qn("a:defRPr"), sz=str(emu(size * 100)), b="1" if bold else "0")
         etree.SubElement(etree.SubElement(d, qn("a:solidFill")), qn("a:srgbClr"), val=color)
         etree.SubElement(d, qn("a:latin"), typeface=FONT)
         etree.SubElement(d, qn("a:ea"), typeface=FONT)
@@ -268,7 +274,9 @@ class Deck:
 
     # ---- 기본 도형 ----------------------------------------------------------
     def r(self, x, y, w, h):
-        return int(x * self.W), int(y * self.H), int(w * self.W), int(h * self.H)
+        """비율 → EMU. 시작 · 끝 좌표를 반올림하고 너비 = 끝 − 시작."""
+        x0, y0 = emu(x * self.W), emu(y * self.H)
+        return x0, y0, emu((x + w) * self.W) - x0, emu((y + h) * self.H) - y0
 
     def _plain(self, sh):
         st = sh._element.find(qn("p:style"))
@@ -296,7 +304,7 @@ class Deck:
         return sh
 
     def line(self, sl, x1, y1, x2, y2, color, lw=0.75):
-        c = sl.shapes.add_connector(1, int(x1 * self.W), int(y1 * self.H), int(x2 * self.W), int(y2 * self.H))
+        c = sl.shapes.add_connector(1, emu(x1 * self.W), emu(y1 * self.H), emu(x2 * self.W), emu(y2 * self.H))
         self._plain(c)
         paint(c.line.color, color)
         c.line.width = Pt(lw)
@@ -328,9 +336,9 @@ class Deck:
     def put(self, sh, lines, size, color, bold=False, align="l", anchor="t", inset=0.0, gap=0):
         tf = sh.text_frame
         tf.word_wrap = True
-        m = int(inset * self.W)
+        m = emu(inset * self.W)
         tf.margin_left = tf.margin_right = m
-        tf.margin_top = tf.margin_bottom = int(m * 0.5)
+        tf.margin_top = tf.margin_bottom = emu(m * 0.5)
         tf.vertical_anchor = {"t": MSO_ANCHOR.TOP, "m": MSO_ANCHOR.MIDDLE, "b": MSO_ANCHOR.BOTTOM}[anchor]
         lines = lines if isinstance(lines, (list, tuple)) else [lines]
         for i, ln in enumerate(lines):
@@ -353,12 +361,12 @@ class Deck:
     def _em(t):
         """글자 폭의 합(전각 = 1). 한글 · 기호는 1, 영문 · 숫자 · 띄어쓰기는 0.55."""
         t = re.sub(r"\{\{|\}\}|\[\[|\]\]", "", str(t))
-        return sum(1.0 if ord(c) >= 0x2E80 or c in "□○■▸→·※〈〉" else 0.55 for c in t)
+        return math.fsum(1.0 if ord(c) >= 0x2E80 or c in "□○■▸→·※〈〉" else 0.55 for c in t)
 
     def _lines(self, t, size, width):
         """width(쪽 너비 비) 안에 size(pt) 글이 몇 줄이 되는지 어림한다."""
         avail = max(width * self.W / 12700.0, size)  # pt
-        return sum(max(1, -(-int(self._em(part) * size * 100) // int(avail * 100))) for part in str(t).split("\n"))
+        return sum(max(1, -(-emu(self._em(part) * size * 100) // emu(avail * 100))) for part in str(t).split("\n"))
 
     def _pt(self, pt):
         """pt → 쪽 높이 비"""
@@ -388,7 +396,7 @@ class Deck:
             t, lv = (it, 0) if isinstance(it, str) else (it[0], int(it[1]))
             lv = max(0, min(lv, 3))
             size = f["body"] if lv == 0 else f["sub"]
-            hang = int(12700 * size * (1.45 if marks[lv] else 0))
+            hang = emu(12700 * size * (1.45 if marks[lv] else 0))
             inner = iw - (12700 * 14 * lv + hang) / self.W
             used += self._pt(self._lines(t, size, inner) * size * 1.2 * 1.12 + (5 if lv == 0 else 3))
             items.append((t, lv, size, hang))
@@ -403,7 +411,7 @@ class Deck:
         for i, (t, lv, size, hang) in enumerate(items):
             p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
             pp = p._p.get_or_add_pPr()
-            pp.set("marL", str(int(12700 * 14 * lv) + hang))
+            pp.set("marL", str(emu(12700 * 14 * lv) + hang))
             pp.set("indent", str(-hang))
             p.space_after = Pt(5 if lv == 0 else 3)
             p.line_spacing = 1.12
@@ -439,10 +447,10 @@ class Deck:
         self.run(p, t, size, color, bold)
         if not p.runs:  # 빈 칸도 글씨 크기를 지킨다
             ep = p._p.get_or_add_endParaRPr()
-            ep.set("sz", str(int(size * 100)))
+            ep.set("sz", str(emu(size * 100)))
         c.vertical_anchor = MSO_ANCHOR.MIDDLE
-        c.margin_left = c.margin_right = int(0.006 * self.W)
-        c.margin_top = c.margin_bottom = int(0.004 * self.H)
+        c.margin_left = c.margin_right = emu(0.006 * self.W)
+        c.margin_top = c.margin_bottom = emu(0.004 * self.H)
         c.fill.solid()
         c.fill.fore_color.rgb = rgb(fill or "FFFFFF")
         tcPr = c._tc.get_or_add_tcPr()
@@ -474,20 +482,22 @@ class Deck:
         rh = min(h / nr, 0.075 if self.style == "form" else 0.095)
         ws = b.get("widths") or [1] * nc
         ws = (list(ws) + [1] * nc)[:nc]
-        tot = float(sum(ws))
+        tot = math.fsum(ws)
         cws = [w * ws[i] / tot for i in range(nc)]
         hs = []
         for row in ([head] if head else []) + list(rows):
             ln = max([self._lines(t, size, cws[j] - 0.012) for j, t in enumerate(row[:nc]) if str(t)] + [1])
             hs.append(max(rh, self._pt(ln * size * 1.2) + 0.008 + 0.004))
-        gf = sl.shapes.add_table(nr, nc, *self.r(x, y, w, sum(hs)))
+        gf = sl.shapes.add_table(nr, nc, *self.r(x, y, w, math.fsum(hs)))
         tbl = gf.table
         tbl.first_row = bool(head)
         tbl.horz_banding = False
-        for i in range(nc):
-            tbl.columns[i].width = int(cws[i] * self.W)
+        edge = [emu(x * self.W)]
+        for i in range(nc):  # 칸 끝 좌표를 반올림하고 너비 = 끝 − 시작
+            edge.append(emu((x + math.fsum(cws[:i + 1])) * self.W))
+            tbl.columns[i].width = edge[-1] - edge[-2]
         for i in range(nr):
-            tbl.rows[i].height = int(hs[i] * self.H)
+            tbl.rows[i].height = emu(hs[i] * self.H)
         hi = b.get("hi_col")
         aligns = b.get("align") or []
         form = self.style == "form"
@@ -508,7 +518,7 @@ class Deck:
                 bold = (hi is not None and j == hi) or (j == 0 and b.get("first_col", True))
                 self._cell(tbl.cell(r0 + i, j), t, size, s["ink"], bold, fill=fill, align=al,
                            sides="LRTB" if form else "B")
-        return tbl, sum(hs)
+        return tbl, math.fsum(hs)
 
     def b_schedule(self, sl, x, y, w, h, b):
         s = self.s
@@ -538,9 +548,9 @@ class Deck:
             iw, ih = pic.image.size
             bw, bh = w * self.W, (h - ch) * self.H
             k = min(bw / iw, bh / ih)
-            pic.width, pic.height = int(iw * k), int(ih * k)
-            pic.left = int(x * self.W + (bw - pic.width) / 2)
-            pic.top = int(y * self.H + (bh - pic.height) / 2)
+            pic.width, pic.height = emu(iw * k), emu(ih * k)
+            pic.left = emu(x * self.W + (bw - pic.width) / 2)
+            pic.top = emu(y * self.H + (bh - pic.height) / 2)
         else:
             sh = self.box(sl, (x, y, w, h - ch), fill=s["slot"], line=s["line"], lw=0.75, dash=True)
             cm = "%.1f × %.1fcm" % (w * self.W / 360000, (h - ch) * self.H / 360000)
@@ -627,7 +637,7 @@ class Deck:
         vgap = 0.014
         n = len(cols)
         ratio = (list(ratio or []) + [1] * n)[:n]
-        tot = float(sum(ratio))
+        tot = math.fsum(ratio)
         usable = 1 - 2 * mx - gap * (n - 1)
         x = mx
         for ci, col in enumerate(cols):
@@ -639,9 +649,9 @@ class Deck:
                 if t in self.FIXED_H:
                     hh = self.FIXED_H[t]
                 else:
-                    fixed = sum(self.FIXED_H.get(r.get("type"), 0) for r in rest if r.get("type") in self.FIXED_H)
+                    fixed = math.fsum(self.FIXED_H.get(r.get("type"), 0) for r in rest if r.get("type") in self.FIXED_H)
                     room = (bottom - y) - fixed - vgap * (len(rest) - 1)
-                    wsum = float(sum(r.get("h", 1) for r in rest if r.get("type") not in self.FIXED_H)) or 1.0
+                    wsum = math.fsum(r.get("h", 1) for r in rest if r.get("type") not in self.FIXED_H) or 1.0
                     hh = max(room * b.get("h", 1) / wsum, 0.02)
                 fn = getattr(self, "b_" + str(t), None)
                 used = hh
@@ -716,7 +726,7 @@ class Deck:
     def _tab(self, sl, rect, label):
         """「1.1」 소제목 탭 : 오른쪽이 비스듬한 장 색 탭(회사 양식 모양을 단색으로)."""
         x, y, w, h = self.r(*rect)
-        cut = int(h * 0.45)
+        cut = emu(h * 0.45)
         ff = sl.shapes.build_freeform(x, y, scale=1.0)
         ff.add_line_segments([(x + w, y), (x + w - cut, y + h), (x, y + h)], close=True)
         sh = ff.convert_to_shape()
