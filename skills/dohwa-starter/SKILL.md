@@ -1,6 +1,6 @@
 ---
 name: dohwa-starter
-description: 도화엔지니어링 상하수도 엔지니어용 AI 도구(Claude · GPT Codex · Gemini Antigravity) 기본 세팅과 업무 규칙. AI 도구를 처음 쓰는 직원의 설치 · 점검(한글 문서 · PPT · 엑셀 · 법령 · 깃허브 도구)을 도와주고, 보고서 · 검토의견 · 조치계획 · 공문 · 심의 PPT · 내역 엑셀을 회사 실무 형식(HWPX, □ ○ - · 기호, 숫자와 단위 붙여 쓰기, 없는 값은 [확인 필요])으로 쓰게 한다. 사용자가 「세팅」 · 「설치」 · 「처음 써 봐」 · 「뭘 할 수 있어」 라고 하거나, 보고서 · 한글(HWP/HWPX) · 심의 자료 · 발표 PPT · 내역서 · 수량 엑셀 · 법령 조회 · 설계기준 · 깃허브 저장소 같은 상하수도 설계 업무 문서를 부탁하면, 스킬 이름을 말하지 않아도 이 스킬을 먼저 읽는다.
+description: 도화엔지니어링 상하수도 엔지니어용 AI 도구(Claude · GPT Codex · Gemini Antigravity) 기본 세팅과 업무 규칙. AI 도구를 처음 쓰는 직원의 설치 · 점검(한글 문서 · PPT · 엑셀 · 법령 · 깃허브 도구)을 도와주고, 보고서 · 검토의견 · 조치계획 · 공문 · 심의 PPT · 내역 엑셀을 회사 실무 형식(HWPX, □ ○ - · 기호, 숫자와 단위 붙여 쓰기, 없는 값은 [확인 필요])으로 쓰게 한다. 사용자가 「세팅」 · 「설치」 · 「처음 써 봐」 · 「뭘 할 수 있어」 라고 하거나, 보고서 · 한글(HWP/HWPX) · 심의 자료 · 발표 PPT · 홍보 · 시연 영상(Higgsfield · 내레이션 · 편집) · 내역서 · 수량 엑셀 · 법령 조회 · 설계기준 · 깃허브 저장소 같은 상하수도 설계 업무 문서를 부탁하면, 스킬 이름을 말하지 않아도 이 스킬을 먼저 읽는다.
 ---
 
 # 도화엔지니어링 Claude 입문 세팅
@@ -26,7 +26,7 @@ description: 도화엔지니어링 상하수도 엔지니어용 AI 도구(Claude
 
 | 구분 | 도구 | 하는 일 |
 |---|---|---|
-| 꼭 필요 | Claude 데스크톱 앱 | 기본. PPT · 엑셀 · 워드 · PDF 스킬이 이미 들어 있음 |
+| 꼭 필요 | Claude Desktop | 기본. PPT · 엑셀 · 워드 · PDF 스킬이 이미 들어 있음 |
 | 꼭 필요 | Node.js · Git | 아래 연결 도구를 돌리는 바탕 |
 | 꼭 필요 | kordoc | HWP · HWPX · PDF 를 읽어 내용 · 표를 뽑음 |
 | 꼭 필요 | hwp-file (hwp-mcp) | HWPX 문서를 만들고 고침(한글 프로그램 없이) |
@@ -34,6 +34,7 @@ description: 도화엔지니어링 상하수도 엔지니어용 AI 도구(Claude
 | 꼭 필요 | GitHub CLI (gh) | 저장소 받기 · 올리기 · 변경 요청 |
 | 있으면 좋음 | korean-land-mcp | 필지 용도지역 · 도시계획시설 · 다른 법령 지정 조회 |
 | 있으면 좋음 | 브라우저(앱 내장 · Claude in Chrome) | 웹 자료 조사 · 사이트 확인 |
+| 있으면 좋음 | Higgsfield 커넥터 · ffmpeg | 홍보 · 시연 영상(실사 컷 · 내레이션 · 편집). `references/video.md` |
 | 고급 | QGIS MCP | QGIS 를 Claude 가 조작(레이어 · 분석 · 지도 출력) |
 | 고급 | 한글 COM 연결 | 켜 둔 한글 프로그램을 직접 조작 |
 | 고급 | Chrome DevTools MCP | 웹 화면 점검 · 성능 측정(개발용) |
@@ -57,6 +58,7 @@ description: 도화엔지니어링 상하수도 엔지니어용 AI 도구(Claude
 - 실무 관행과 설계기준이 다르면, 관행이 기준 범위 안일 때는 관행을, 밖일 때는 기준을 따르고 그 사실을 알린다. 기준값은 조문 · 기준 번호(KDS 등)와 함께 적는다.
 - 심의 · 발표 PPT 는 발주처 양식의 장 순서 · 목차 · 수치를 지키고, 요청이 있으면 양식형과 디자인형 두 벌을 낸다. 자세한 것은 `references/doc-style.md` 의 PPT 절.
 - 엑셀 내역 · 수량은 합계를 수식으로 두고, 고친 칸과 까닭을 따로 적는다.
+- 영상은 콘티 → 원고 → 목소리 → 화면 → 편집 순서로 만들고, 유료 생성은 예상 크레딧을 보여 주고 확인받은 뒤 한다. 화면에 사업명 · 단가가 찍히지 않게 한다. 자세한 것은 `references/video.md`.
 
 ## 3. 지킬 것 (보안 · 책임)
 
@@ -71,6 +73,7 @@ description: 도화엔지니어링 상하수도 엔지니어용 AI 도구(Claude
 - `references/install.md` — 윈도우 기준 설치 단계와 설치 확인법. 세팅을 도울 때 읽는다.
 - `references/doc-style.md` — 문서 유형별 끝맺음, 기호, 단위, PPT · 엑셀 규칙과 예시. 문서를 쓰기 전에 읽는다.
 - `references/first-prompts.md` — 업무별 첫 사용 예시 문장. 무엇을 시킬지 모르는 사용자에게 보여 준다.
+- `references/video.md` — 영상 제작 도구(Higgsfield 커넥터 · ffmpeg · PowerPoint 내보내기)와 만드는 순서 · 품질 기준. 영상 이야기가 나오면 읽는다.
 - `references/other-tools.md` — Codex · Antigravity 에 스킬 · 규칙 · 연결 도구를 넣는 법.
 - `scripts/check_setup.ps1` — 설치 상태 점검(읽기만). Claude · Codex · Antigravity 를 함께 본다.
 - `assets/mcp_config_example.json` — 연결 도구 설정 예시(Claude · Antigravity, 키 자리는 비어 있음).

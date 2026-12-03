@@ -3,10 +3,11 @@
 차례
 
 - 0. 시작 전에
-- 1. 꼭 필요한 것 : Claude 앱 · Node.js · Git · 한글 문서 도구 · 법령 도구 · GitHub CLI
+- 1. 꼭 필요한 것 : Claude Desktop · Node.js · Git · 한글 문서 도구 · 법령 도구 · GitHub CLI
 - 2. 연결 도구(MCP) 설정 넣는 법
 - 3. 있으면 좋은 것 : 토지 조회 · 브라우저
 - 4. 고급 : QGIS · 한글 COM · Chrome DevTools
+- 영상 제작 도구(Higgsfield · ffmpeg)는 `video.md`
 - 5. 설치 확인
 - 6. 자주 막히는 곳
 
@@ -19,7 +20,7 @@
 
 ## 1. 꼭 필요한 것
 
-### 1-1. Claude 데스크톱 앱
+### 1-1. Claude Desktop
 
 - claude.com/download 에서 받아 설치하고 회사에서 받은 계정으로 로그인한다.
 - PPT(pptx) · 엑셀(xlsx) · 워드(docx) · PDF 스킬은 앱에 들어 있다. 따로 깔 것이 없다. 설정의 스킬(기능) 목록에서 켜져 있는지만 본다.
@@ -79,27 +80,13 @@ gh auth login
 
 MCP 는 Claude 에 붙이는 연결 도구다. 설정 파일에 「이름 + 실행 명령」 을 적어 두면 앱이 켜질 때 함께 뜬다.
 
-1. Claude 앱 → 설정 → 개발자(Developer) → 「구성 편집(Edit Config)」 을 누르면 `claude_desktop_config.json` 이 있는 폴더가 열린다. (메뉴 이름은 앱 판에 따라 조금 다를 수 있다.)
+1. Claude Desktop → 설정 → 개발자(Developer) → 「구성 편집(Edit Config)」 을 누르면 `claude_desktop_config.json` 이 있는 폴더가 열린다. (메뉴 이름은 앱 판에 따라 조금 다를 수 있다.)
 2. 그 파일을 먼저 복사해 둔다(예 : `claude_desktop_config.backup.json`).
 3. 메모장으로 열어 `assets/mcp_config_example.json` 의 `mcpServers` 안 항목 가운데 쓸 것만 옮겨 적는다. 이미 `mcpServers` 가 있으면 그 안에 항목만 더한다.
 4. `LAW_OC` 같은 빈 값은 본인 것으로 채운다.
 5. 저장하고 앱을 완전히 끈 뒤(작업 표시줄 트레이 아이콘에서 종료) 다시 켠다.
 
-Claude Code(터미널)를 쓰는 사람은 같은 내용을 명령으로 넣을 수 있다.
-
-```powershell
-claude mcp add --scope user kordoc -- cmd /c npx -y -p kordoc kordoc-mcp
-```
-
-```powershell
-claude mcp add --scope user hwp-file -- cmd /c npx -y hwp-mcp
-```
-
-```powershell
-claude mcp add --scope user korean-law-mcp --env LAW_OC=본인값 -- cmd /c npx -y korean-law-mcp
-```
-
-같은 이름을 두 곳(앱 설정과 Claude Code 설정)에 넣지 않는다. 도구가 겹쳐 뜬다.
+이 안내는 Claude Desktop 기준이다. 터미널용 Claude Code 를 함께 쓰는 사람은 같은 이름의 연결 도구를 두 곳(앱 설정과 Claude Code 설정)에 넣지 않는다. 도구가 겹쳐 뜬다.
 
 `npx` 는 처음 실행할 때 인터넷에서 해당 패키지를 받아 온다. 사내 정책상 미리 받아 두어야 하면 `npm install -g kordoc hwp-mcp korean-law-mcp` 로 깔고, 설정의 명령을 설치된 실행 이름으로 바꾼다.
 
@@ -141,9 +128,7 @@ QGIS 를 Claude 가 조작한다(레이어 추가 · 처리 도구 실행 · 지
 
 웹 화면 점검 · 성능 측정용이다. 웹 개발을 하는 사람만 깐다.
 
-```powershell
-claude mcp add --scope user chrome-devtools -- cmd /c npx -y chrome-devtools-mcp --isolated
-```
+설정 파일의 `mcpServers` 에 명령 `cmd`, 인자 `/c npx -y chrome-devtools-mcp --isolated` 항목을 더한다.
 
 ## 5. 설치 확인
 

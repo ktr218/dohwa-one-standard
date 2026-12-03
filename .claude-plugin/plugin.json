@@ -1,6 +1,6 @@
 {
   "name": "dohwa-starter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "상하수도 엔지니어용 AI 입문 세팅: 설치 점검 · 안내와 실무 문서 규칙(HWPX · 기호 · 단위 · [확인 필요])",
   "license": "MIT",
   "keywords": ["korean", "water", "wastewater", "engineering", "onboarding", "상하수도", "입문", "세팅"],

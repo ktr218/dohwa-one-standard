@@ -5,7 +5,7 @@
 > ## 가장 쉬운 시작 (30분)
 >
 > 1. **[여기를 눌러 안내 사이트 열기](https://ktr218.github.io/dohwa-starter/)** → **스킬 받기 (zip)**
-> 2. Claude 앱 설정의 스킬 올리기에서 받은 zip 을 고릅니다.
+> 2. Claude Desktop 설정의 스킬 올리기에서 받은 zip 을 고릅니다.
 > 3. 채팅창에 `도화 입문 세팅 점검해 줘` 라고 보냅니다.
 >
 > AI 가 내 PC 를 점검해 표로 보여 주고, 빠진 도구를 한 단계씩 안내합니다. 점검은 읽기만 하고 PC 를 고치지 않습니다.
@@ -18,6 +18,7 @@
 |---|---|
 | 세팅 점검 · 안내 | 필요한 도구가 깔려 있는지 보고, 빠진 것을 「꼭 필요 / 있으면 좋음 / 고급」 으로 나눠 안내 |
 | 실무 문서 규칙 | 보고서 · 검토의견 · 조치계획 · 공문 · 심의 PPT · 내역 엑셀을 회사 실무 형식으로 작성 |
+| 영상 제작 | 콘티 → 원고 → 목소리 → 화면 → 편집 순서와 Higgsfield · ffmpeg 쓰는 법 |
 | 첫 사용 예시 | 업무별로 복사해 쓰는 문장 |
 
 ## 도구 묶음
@@ -30,10 +31,11 @@
 | 꼭 필요 | GitHub CLI | 저장소 받기 · 올리기 |
 | 있으면 좋음 | [korean-land-mcp](https://github.com/UrbanWatcherKr/korean-land-mcp) | 필지 용도지역 · 도시계획시설 조회 |
 | 있으면 좋음 | 브라우저 | 웹 자료 조사 |
+| 있으면 좋음 | [Higgsfield](https://higgsfield.ai/mcp) 커넥터 · ffmpeg | 홍보 · 시연 영상(실사 컷 · 내레이션 · 편집) |
 | 고급 | [QGIS MCP](https://github.com/jjsantos01/qgis_mcp) | QGIS 조작 |
 | 고급 | 한글 COM 연결 | 켜 둔 한글 프로그램 조작 |
 
-PPT · 엑셀 · 워드 · PDF 는 Claude 앱에 들어 있는 스킬을 그대로 씁니다. 각 도구는 만든 분들의 것이며, 이 저장소는 설치 안내와 설정 예시만 담습니다.
+PPT · 엑셀 · 워드 · PDF 는 Claude Desktop에 들어 있는 스킬을 그대로 씁니다. 각 도구는 만든 분들의 것이며, 이 저장소는 설치 안내와 설정 예시만 담습니다.
 
 ## 문서 규칙 요약
 
@@ -48,16 +50,10 @@ PPT · 엑셀 · 워드 · PDF 는 Claude 앱에 들어 있는 스킬을 그대�
 
 ## 설치
 
-### Claude
+### Claude Desktop
 
 - 앱 : 설정 → 스킬 올리기에서 [zip](https://ktr218.github.io/dohwa-starter/dohwa-starter-skill.zip) 선택
 - 폴더 : 압축을 풀어 `%USERPROFILE%\.claude\skills\dohwa-starter` 에 복사
-- Claude Code 플러그인 :
-
-```
-/plugin marketplace add ktr218/dohwa-starter
-/plugin install dohwa-starter@dohwa-starter
-```
 
 ### GPT Codex
 
@@ -85,6 +81,7 @@ skills/dohwa-starter/
   references/install.md         윈도우 설치 단계 · 설치 확인
   references/doc-style.md       문서 유형별 끝맺음 · 기호 · 단위 · PPT · 엑셀 규칙
   references/first-prompts.md   업무별 첫 사용 예시
+  references/video.md           영상 제작 도구 · 순서 · 품질 기준
   references/other-tools.md     Codex · Antigravity 에 넣는 법
   scripts/check_setup.ps1       설치 상태 점검(읽기만)
   assets/                       설정 예시 · 늘 적용 규칙

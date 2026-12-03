@@ -50,13 +50,13 @@ if ($gh) {
 }
 Add-Row '꼭 필요' 'GitHub CLI (gh)' ([bool]$gh) $ghNote
 
-# --- 2. Claude 앱 · 설정 파일
+# --- 2. Claude Desktop · 설정 파일
 $deskCfg = Join-Path $env:APPDATA 'Claude\claude_desktop_config.json'
 $codeCfg = Join-Path $env:USERPROFILE '.claude.json'
 $appDir = Test-Path (Join-Path $env:APPDATA 'Claude')
 $appNote = '설치 : claude.com/download'
 if ($appDir) { $appNote = '설정 폴더 확인됨' }
-Add-Row '꼭 필요' 'Claude 데스크톱 앱' $appDir $appNote
+Add-Row '꼭 필요' 'Claude Desktop' $appDir $appNote
 
 # --- 3. 연결 도구(MCP) : 이름만 읽는다
 $names = @{}
@@ -122,6 +122,11 @@ $xlOk = (Test-App 'Excel.Application')
 $xlNote = '엑셀 결과 확인에 필요'
 if ($xlOk) { $xlNote = '설치됨' }
 Add-Row '있으면 좋음' 'Excel' $xlOk $xlNote
+
+$ff = Get-Ver 'ffmpeg' '-version'
+$ffNote = '영상 편집을 할 때만 : winget install Gyan.FFmpeg'
+if ($ff) { $ffNote = ($ff -replace ' Copyright.*$', '') }
+Add-Row '있으면 좋음' 'ffmpeg (영상 편집)' ([bool]$ff) $ffNote
 
 # --- 4-2. 다른 AI 도구 (Codex · Antigravity) : 쓰는 사람만 해당
 function Get-OtherMcp($tool) {
@@ -204,4 +209,5 @@ if ($miss.Count -eq 0) {
     "꼭 필요한 것 가운데 $($miss.Count)개가 없음 :"
     foreach ($m in $miss) { "  - $($m.항목) → $($m.비고)" }
 }
-'※ PPT · 엑셀 · 워드 · PDF 스킬은 Claude 앱에 들어 있어 이 점검에 나오지 않음.'
+'※ PPT · 엑셀 · 워드 · PDF 스킬은 Claude Desktop에 들어 있어 이 점검에 나오지 않음.'
+'※ Higgsfield 같은 커넥터는 Claude Desktop 설정의 커넥터 목록에서 확인.'
