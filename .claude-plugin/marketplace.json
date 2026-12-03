@@ -1,12 +1,14 @@
 {
   "name": "dohwa-starter",
-  "owner": { "name": "dohwa-starter contributors" },
+  "owner": {
+    "name": "dohwa-starter contributors"
+  },
   "plugins": [
     {
       "name": "dohwa-starter",
       "source": "./",
-      "description": "상하수도 엔지니어용 AI 입문 세팅 스킬 (설치 점검 · 실무 문서 규칙)",
-      "version": "1.2.0"
+      "description": "DOHWA ONE Standard 스킬 묶음 (입문 세팅 · 실무 어투 · 직무별 6종)",
+      "version": "1.3.0"
     }
   ]
 }

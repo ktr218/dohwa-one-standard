@@ -31,6 +31,8 @@ Copy-Item -Recurse .\dohwa-starter "$env:USERPROFILE\.gemini\config\skills\dohwa
 
 도구를 다시 켠 뒤 「도화 입문 세팅 점검해 줘」 라고 하면 읽힌다.
 
+묶음 전체(어투 · 직무별 스킬 포함)를 넣으려면 올인원 zip(`dohwa-one-standard-skills.zip`)을 받아 같은 스킬 폴더에 푼다. 스킬 폴더 8개가 나란히 놓이면 된다.
+
 ## 2. 늘 적용 규칙 넣기
 
 스킬은 필요할 때만 읽힌다. 문서 형식 규칙을 모든 대화에 늘 적용하려면 `assets/AGENTS.md` 를 규칙 파일로 복사한다.

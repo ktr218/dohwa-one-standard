@@ -1,5 +1,14 @@
 # 변경 이력
 
+## 1.3.0 (2026-12-03)
+
+스킬을 한 저장소에 모은 올인원 구성.
+
+- 실무 어투 스킬 `civil-engineer-tone` 2.5.0 을 포함(원본 저장소의 사본, 그 스킬의 시험도 함께)
+- 직무별 스킬 6종 초안(0.1.0) 추가 : `dohwa-pm` · `dohwa-design-review` · `dohwa-quantity-cost` · `dohwa-reporting` · `dohwa-qa` · `dohwa-dev-support`
+- 빌드가 스킬마다 zip 을 만들고, 전체를 `dohwa-one-standard-skills.zip` 하나로도 묶음
+- 직무별 스킬은 실제 업무 자료로 시험하지 않은 초안임
+
 ## 1.2.0 (2026-12-03)
 
 DOHWA ONE Standard 시리즈로 이름을 정하고 저장소를 표준 구조로 재편.

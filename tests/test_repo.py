@@ -23,14 +23,20 @@ def read(p):
 
 
 def front_matter(p):
+    """머리말의 맨 윗단 키만 읽는다. 여러 줄로 접어 쓴 값(>- 또는 |)은 한 줄로 잇는다."""
     m = re.match(r"---\n(.*?)\n---\n", read(p).replace("\r\n", "\n"), re.S)
     if not m:
         return None
-    out = {}
+    out, key, folded = {}, None, False
     for line in m.group(1).split("\n"):
+        indented = line[:1] in (" ", "\t")
         k = re.match(r"([A-Za-z_-]+):\s*(.*)", line)
-        if k and not line.startswith(" "):
-            out[k.group(1)] = k.group(2).strip()
+        if k and not indented:
+            key, value = k.group(1), k.group(2).strip()
+            folded = value in (">", ">-", "|", "|-")
+            out[key] = "" if folded else value.strip("\"'")
+        elif indented and key and folded and line.strip():
+            out[key] = (out[key] + " " + line.strip()).strip()
     return out
 
 
@@ -63,7 +69,8 @@ class SkillFormat(unittest.TestCase):
             body = read(d / "SKILL.md")
             for rel in set(re.findall(r"`((?:references|scripts|assets)/[^`\s]+)`", body)):
                 with self.subTest(skill=d.name, file=rel):
-                    self.assertTrue((d / rel).exists(), "본문이 가리키는 파일이 없음")
+                    found = any(d.glob(rel)) if "*" in rel else (d / rel).exists()
+                    self.assertTrue(found, "본문이 가리키는 파일이 없음")
 
 
 class Configs(unittest.TestCase):

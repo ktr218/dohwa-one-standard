@@ -67,6 +67,8 @@
   .btn:active{transform:translateY(1px)}
   .btn-mint{background:var(--mint);color:var(--on-mint)}
   .btn-mint:hover{background:var(--mint-2);color:var(--on-mint)}
+  .btn-dark{background:var(--ink);color:var(--white)}
+  .btn-dark:hover{background:var(--teal);color:var(--white)}
   .btn-line{border-color:rgba(255,255,255,.3);color:var(--on-dark)}
   .btn-line:hover{background:rgba(255,255,255,.08);color:var(--white)}
   .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:44px;color:var(--on-dark-3);font-size:15px}
@@ -168,6 +170,7 @@
     .tbl td:nth-child(2){font-size:19px;margin:8px 0 2px}
     .tbl td:nth-child(4){font-size:14.5px;color:var(--muted);margin-top:4px}
     .tbl td:nth-child(4)::before{content:"준비물 : "}
+    .tbl.skills td:nth-child(4)::before{content:""}
     .pane{padding:24px 18px}
     .copy pre{padding:44px 16px 14px}
   }
@@ -185,7 +188,7 @@
       <a href="#video">영상</a>
       <a href="#prompts">예시</a>
       <a href="#rules">문서 규칙</a>
-      <a href="#series">시리즈</a>
+      <a href="#series">스킬 목록</a>
       <a href="https://github.com/ktr218/dohwa-starter">GitHub</a>
     </nav>
   </div>
@@ -370,13 +373,27 @@
 <section id="series">
   <div class="wrap">
     <div class="kicker">DOHWA ONE Standard</div>
-    <h2>개인의 사용법을 모두의 기준으로</h2>
-    <p class="sub">같은 설정 · 같은 스킬 · 같은 기준으로 쓰기 위한 시리즈입니다. 설정 예시와 스킬, 보안 · 검토 · 변경 관리 기준을 한 저장소에서 판 번호로 관리합니다.</p>
-    <div class="grid3">
-      <div class="card"><span class="label l1">지금 쓸 수 있음</span><h3>Starter</h3><p>설치 점검 · 안내, 실무 문서 규칙, 첫 사용 예시, 영상 제작 안내. 이 페이지가 Starter 입니다.</p></div>
-      <div class="card"><span class="label l1">지금 쓸 수 있음</span><h3>Tone</h3><p>보고서 · 검토의견 · 조치계획 · 공문의 어투와 용어. <a href="https://ktr218.github.io/civil-engineer-tone/">엔지니어 어투 AI</a></p></div>
-      <div class="card"><span class="label l3">후보</span><h3>직무별 스킬</h3><p>PM · 설계 · 수량 내역 · 보고서 · 품질관리 · 개발지원. <a href="https://github.com/ktr218/dohwa-starter/blob/main/skills/README.md">후보 목록</a></p></div>
+    <h2>스킬 8종을 한 묶음으로</h2>
+    <p class="sub">입문 세팅, 실무 어투, 직무별 스킬을 한 저장소에서 판 번호로 관리합니다. 개인의 사용법을 누구나 받아 쓰는 공통 기준으로 옮기는 것이 목적입니다.</p>
+    <div class="scroll">
+    <table class="tbl skills">
+      <thead><tr><th>상태</th><th>스킬</th><th>하는 일</th><th>받기 · 직무</th></tr></thead>
+      <tbody>
+        <tr><td><span class="label l1">1.3.0</span></td><td><b>dohwa-starter</b></td><td>설치 점검 · 안내, 실무 문서 규칙, 첫 사용 예시, 영상 제작 안내</td><td><a href="dohwa-starter-skill.zip" download>zip</a> · 공통</td></tr>
+        <tr><td><span class="label l1">2.5.0</span></td><td><b>civil-engineer-tone</b></td><td>보고서 · 검토의견 · 조치계획 · 공문의 어투 · 용어 · 표기</td><td><a href="civil-engineer-tone-skill.zip" download>zip</a> · 공통</td></tr>
+        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-pm</b></td><td>과업 범위, 공정표 · 공정보고, 회의록, 조치사항 추적</td><td><a href="dohwa-pm-skill.zip" download>zip</a> · PM</td></tr>
+        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-design-review</b></td><td>설계기준 검토, 계산서 검산, 도면 대조, GIS</td><td><a href="dohwa-design-review-skill.zip" download>zip</a> · 설계</td></tr>
+        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-quantity-cost</b></td><td>내역서 검산, 수량 대조, 불일치 탐지</td><td><a href="dohwa-quantity-cost-skill.zip" download>zip</a> · 수량 · 내역</td></tr>
+        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-reporting</b></td><td>목차, 장 초안, 표 · 본문 정합성, 의견 반영</td><td><a href="dohwa-reporting-skill.zip" download>zip</a> · 보고서</td></tr>
+        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-qa</b></td><td>성과품 체크리스트, 출처 검증, 변경이력</td><td><a href="dohwa-qa-skill.zip" download>zip</a> · 품질관리</td></tr>
+        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-dev-support</b></td><td>요구사항, 코드 검토, 시험, 배포 문서</td><td><a href="dohwa-dev-support-skill.zip" download>zip</a> · 개발지원</td></tr>
+      </tbody>
+    </table>
     </div>
+    <div class="cta" style="margin-top:24px">
+      <a class="btn btn-dark" href="dohwa-one-standard-skills.zip" download>전체 스킬 한꺼번에 받기 (zip)</a>
+    </div>
+    <p class="sub" style="margin:16px 0 0">하나씩 받은 zip 은 스킬 올리기에서 고르고, 전체 zip 은 스킬 폴더에 풀면 폴더 8개가 나옵니다. 「초안」 은 형식 검사만 통과했고 실제 업무 자료로 시험하지 않았습니다.</p>
     <ul class="docs">
       <li><a href="https://github.com/ktr218/dohwa-starter/blob/main/policies/security.md">보안 · 품질 기준</a><span>자료 반출 · 인증정보 · 결과 검증 · 위험 작업</span></li>
       <li><a href="https://github.com/ktr218/dohwa-starter/blob/main/policies/tool-review.md">외부 도구 설치 전 검토</a><span>확인할 것 7가지와 검토 기록. 지금은 모두 검토 전</span></li>
@@ -403,7 +420,7 @@
 
 <footer>
   <div class="wrap">
-    <span>DOHWA ONE Standard 1.2.0 · 도화엔지니어링 실무를 참고해 만든 초안이며 회사가 공식 배포하거나 승인한 자료가 아닙니다. MIT License</span>
+    <span>DOHWA ONE Standard 1.3.0 · 도화엔지니어링 실무를 참고해 만든 초안이며 회사가 공식 배포하거나 승인한 자료가 아닙니다. MIT License</span>
     <span><a href="https://github.com/ktr218/dohwa-starter">GitHub</a> · <a href="https://ktr218.github.io/civil-engineer-tone/">엔지니어 어투 AI</a></span>
   </div>
 </footer>

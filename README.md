@@ -12,13 +12,25 @@
 
 도화엔지니어링 실무를 참고해 만든 초안입니다. 회사가 공식 배포하거나 승인한 자료가 아니며, 정책 문서의 담당자 · 승인 칸은 비어 있습니다.
 
-## 시리즈
+## 스킬 (올인원)
 
-| 이름 | 하는 일 | 상태 |
-|---|---|---|
-| Standard · Starter ([dohwa-starter](skills/dohwa-starter/SKILL.md)) | 설치 점검 · 안내, 실무 문서 규칙, 첫 사용 예시, 영상 제작 안내 | 1.2.0 |
-| Standard · Tone ([civil-engineer-tone](https://github.com/ktr218/civil-engineer-tone)) | 보고서 · 검토의견 · 조치계획 · 공문의 어투와 용어 | 별도 저장소 |
-| Standard · 직무별 스킬 | PM · 설계 · 수량 내역 · 보고서 · 품질관리 · 개발지원 | 후보 ([목록](skills/README.md)) |
+| 스킬 | 직무 | 하는 일 | 상태 |
+|---|---|---|---|
+| [dohwa-starter](skills/dohwa-starter/SKILL.md) | 공통 | 설치 점검 · 안내, 실무 문서 규칙, 첫 사용 예시, 영상 제작 안내 | 1.3.0 |
+| [civil-engineer-tone](skills/civil-engineer-tone/SKILL.md) | 공통 | 보고서 · 검토의견 · 조치계획 · 공문의 어투 · 용어 · 표기 | 2.5.0 ([원본](https://github.com/ktr218/civil-engineer-tone)) |
+| [dohwa-pm](skills/dohwa-pm/SKILL.md) | PM | 과업 범위, 공정표 · 공정보고, 회의록, 조치사항 추적 | 초안 0.1.0 |
+| [dohwa-design-review](skills/dohwa-design-review/SKILL.md) | 설계 | 설계기준 검토, 계산서 검산, 도면 대조, GIS | 초안 0.1.0 |
+| [dohwa-quantity-cost](skills/dohwa-quantity-cost/SKILL.md) | 수량 · 내역 | 내역서 검산, 수량 대조, 불일치 탐지 | 초안 0.1.0 |
+| [dohwa-reporting](skills/dohwa-reporting/SKILL.md) | 보고서 | 목차, 장 초안, 표 · 본문 정합성, 의견 반영 | 초안 0.1.0 |
+| [dohwa-qa](skills/dohwa-qa/SKILL.md) | 품질관리 | 성과품 체크리스트, 출처 검증, 변경이력 | 초안 0.1.0 |
+| [dohwa-dev-support](skills/dohwa-dev-support/SKILL.md) | 개발지원 | 요구사항, 코드 검토, 시험, 배포 문서 | 초안 0.1.0 |
+
+직무별 6종은 형식 검사만 통과한 초안입니다. 실제 업무 자료로 시험하지 않았습니다.
+
+받는 법
+
+- 하나씩 : `https://ktr218.github.io/dohwa-starter/<스킬 이름>-skill.zip` 을 받아 Claude Desktop 설정의 스킬 올리기에서 고릅니다.
+- 한꺼번에 : [dohwa-one-standard-skills.zip](https://ktr218.github.io/dohwa-starter/dohwa-one-standard-skills.zip) 을 받아 스킬 폴더(`%USERPROFILE%\.claude\skills\` 등)에 풉니다. 스킬 폴더 8개가 나옵니다.
 
 ## 폴더
 
@@ -89,6 +101,7 @@ python -m unittest discover -s tests -v        저장소 점검
 ## 확인 범위
 
 - 스킬 형식 검사, 점검 스크립트 실행, 저장소 자동 점검은 윈도우 11 한 대에서 확인했습니다.
+- 직무별 스킬 6종은 실제 업무 자료로 시험하지 않은 초안입니다. 관리자도 정해지지 않았습니다.
 - `npx` 방식 연결 도구 실행, Higgsfield 연결 절차, Codex · Antigravity 에서 스킬이 읽히는지는 아직 다른 PC 에서 시험하지 않았습니다. 안 되는 곳을 찾으면 Issue 로 알려 주세요.
 - 윈도우만 다룹니다. 다른 OS 의 설치 절차는 없습니다.
 
