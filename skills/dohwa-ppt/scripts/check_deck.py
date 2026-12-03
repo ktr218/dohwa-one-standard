@@ -4,6 +4,7 @@
     python check_deck.py <파일.pptx>           요약과 지적
     python check_deck.py <파일.pptx> --json    기계가 읽는 결과
 
+장 본문 외에 슬라이드 마스터 · 배치(레이아웃)의 고정 글 · 작은 글씨도 읽고, [확인 필요] 가 남은 곳을 장마다 센다.
 파일을 고치지 않는다. 지적은 「정리 대상」 이지 오류가 아니다. 발주처가 준 서식은 그 서식이 먼저다.
 """
 import collections
@@ -18,9 +19,44 @@ SIZES = {(9906000, 6858000): "A4 가로(27.5×19.05cm)", (10691813, 7559675): "A
          (12192000, 6858000): "16:9", (9144000, 6858000): "4:3", (9144000, 5143500): "16:9(옛 크기)"}
 
 
+TODO = "[확인 필요]"
+# 끝 장에 인사말만 있는지 볼 때 쓰는 말(띄어쓰기 · 문장부호는 빼고 견줌)
+GREET = re.compile(r"(감사합니다|고맙습니다|경청해주셔서감사합니다|들어주셔서감사합니다|감사드립니다|thankyou|thanks|q&a|qna|질의응답|질의및응답|끝)+")
+
+
 def num(name):
     m = re.search(r"(\d+)\.xml$", name)
     return int(m.group(1)) if m else 0
+
+
+def para_texts(root):
+    """문단마다 글(필드 = 쪽 번호 · 날짜는 뺌)."""
+    out = []
+    for para in root.iter(A + "p"):
+        t = "".join(r.findtext(A + "t") or "" for r in para.findall(A + "r"))
+        if t.strip():
+            out.append(t.strip())
+    return out
+
+
+def scan_masters(z, ET):
+    """슬라이드 마스터 · 배치(레이아웃)를 읽는다. 자리표시자 안내문은 빼고 고정 글만 모은다."""
+    masters = sorted((n for n in z.namelist() if re.match(r"ppt/slideMasters/slideMaster\d+\.xml$", n)), key=num)
+    layouts = sorted((n for n in z.namelist() if re.match(r"ppt/slideLayouts/slideLayout\d+\.xml$", n)), key=num)
+    fixed, tiny = [], collections.Counter()
+    for n in masters + layouts:
+        root = ET.fromstring(z.read(n))
+        where = ("마스터 %d" if "Master" in n else "배치 %d") % num(n)
+        for sp in root.iter(P + "sp"):
+            if sp.find(P + "nvSpPr/" + P + "nvPr/" + P + "ph") is not None:
+                continue  # 자리표시자 : 안내문은 장에 나오지 않는다
+            for t in para_texts(sp):
+                fixed.append((where, t))
+            for el in sp.iter():
+                if el.tag in (A + "rPr", A + "defRPr", A + "endParaRPr") and el.get("sz"):
+                    if int(el.get("sz")) < 900:
+                        tiny[int(el.get("sz")) / 100] += 1
+    return {"masters": len(masters), "layouts": len(layouts), "fixed": fixed, "tiny": sorted(tiny.items())}
 
 
 def scan(path):
@@ -35,9 +71,18 @@ def scan(path):
     names = sorted((n for n in z.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)), key=num)
     fonts, sizes, fills = collections.Counter(), collections.Counter(), collections.Counter()
     slides, spaced, effects, tiny = [], [], [], []
+    todo, first_texts, last_texts = collections.OrderedDict(), [], []
     for i, n in enumerate(names, 1):
         root = ET.fromstring(z.read(n))
         chars, texts = 0, []
+        runs = para_texts(root)
+        if i == 1:
+            first_texts = runs
+        if i == len(names):
+            last_texts = runs
+        k = sum(t.count(TODO) for t in runs)
+        if k:
+            todo[i] = k
         for para in root.iter(A + "p"):
             t = "".join(x.text or "" for x in para.iter(A + "t"))
             if t.strip():
@@ -72,15 +117,21 @@ def scan(path):
     for sz_, c in sizes.items():
         if sz_ < 9:
             tiny.append((sz_, c))
+    m = scan_masters(z, ET)
+    # 표지 글(과업명 · 발주처 · 수행사)과 같은 고정 글은 자기 사업 것이므로 넘어간다
+    cover = set(first_texts)
+    m["fixed"] = [(wh, t) for wh, t in m["fixed"] if t not in cover]
+    hit = [bool(GREET.fullmatch(re.sub(r"[\s.!?,~·:\-]", "", t).lower())) for t in last_texts]
+    greet = len(names) > 1 and any(hit) and all(h_ or t.isdigit() for h_, t in zip(hit, last_texts))
     return {"w": w, "h": h, "size": SIZES.get((w, h), "%.1f×%.1fcm" % (w / 360000, h / 360000)), "n": len(names),
             "fonts": fonts.most_common(), "sizes": sorted(sizes.items(), key=lambda x: -x[1]), "fills": fills.most_common(),
-            "slides": slides, "spaced": spaced, "effects": effects, "tiny": tiny}
+            "slides": slides, "spaced": spaced, "effects": effects, "tiny": tiny, "masters": m, "greet": greet,
+            "todo": todo}
 
 
 def findings(r):
     out = []
-    screen = r["w"] / r["h"] > 1.6
-    limit = 260 if screen else 600
+    limit = 600  # 한 장 글 기준(인쇄 배포판). 쪽 크기로 스타일을 가르지 않는다
     main = [f for f, c in r["fonts"] if c >= 0.03 * max(sum(c for _, c in r["fonts"]), 1)]
     if len(main) > 2:
         out.append(("글꼴", "글꼴 %d가지(%s) → 한 가지(굵기만 다르게)로 줄인다. 다른 PC 에 없는 글꼴은 깨진다" % (len(main), " · ".join(main[:5]))))
@@ -108,8 +159,24 @@ def findings(r):
     soft = [i for i, f in r["effects"] if set(f) & {"그림자", "반사", "네온"}]
     if len(soft) > r["n"] // 3:
         out.append(("효과", "그림자 · 반사 · 네온 효과가 %d장에 있다 → 없애고 선 · 여백으로 구분한다" % len(soft)))
-    if r["size"] not in ("A4 가로(27.5×19.05cm)", "16:9"):
-        out.append(("크기", "쪽 크기 %s → 인쇄용은 A4 가로, 화면용은 16:9 로 맞춘다" % r["size"]))
+    grad = [i for i, f in r["effects"] if "그라데이션" in f]
+    if len(grad) * 3 > r["n"]:
+        out.append(("효과", "그라데이션이 %d장에 있다 → 인쇄하면 탁해진다. 한 가지 색으로 채운다" % len(grad)))
+    m = r["masters"]
+    if m["masters"] > 1:
+        out.append(("마스터", "슬라이드 마스터 %d벌 → 여러 파일을 합친 흔적. 한 벌로 맞춘다" % m["masters"]))
+    if m["fixed"]:
+        ex = " · ".join("%s 「%s」" % (wh, t[:24]) for wh, t in m["fixed"][:3])
+        out.append(("마스터에 남은 글", "마스터 · 배치에 고정 글 %d곳(%s) → 다른 사업의 이름 · 일자가 아닌지 열어서 확인한다"
+                    % (len(m["fixed"]), ex)))
+    if m["tiny"]:
+        out.append(("글씨 크기", "마스터 · 배치에 9pt 미만 글씨가 있다(%s) → 모든 장에 작게 찍힌다"
+                    % " · ".join("%gpt" % s for s, _ in m["tiny"][:4])))
+    if r["greet"]:
+        out.append(("끝 장", "끝 장(%d장)이 인사말뿐이다 → 빼고 향후 일정 · 요청사항으로 끝낸다" % r["n"]))
+    if r["size"] != "A4 가로(27.5×19.05cm)":
+        out.append(("크기", "쪽 크기 %s → 장표는 인쇄해서 나눠 보므로 A4 가로(27.5×19.05cm)로 맞춘다. "
+                            "16:9 · 4:3 을 A4 에 찍으면 여백이 남고 글씨가 작아진다" % r["size"]))
     return out
 
 
@@ -123,8 +190,12 @@ def main():
         print(r["error"])
         return 1
     f = findings(r)
+    todo = r["todo"]
     if "--json" in sys.argv:
         print(json.dumps({"size": r["size"], "slides": r["n"], "fonts": r["fonts"][:8], "sizes": r["sizes"][:8],
+                          "masters": r["masters"]["masters"], "layouts": r["masters"]["layouts"],
+                          "master_text": [{"where": a, "text": b} for a, b in r["masters"]["fixed"][:20]],
+                          "todo": {"total": sum(todo.values()), "slides": {str(k): v for k, v in todo.items()}},
                           "findings": [{"item": a, "text": b} for a, b in f]}, ensure_ascii=False, indent=1))
         return 0
     chars = sorted(s["chars"] for s in r["slides"]) or [0]
@@ -133,6 +204,11 @@ def main():
     print("글씨 크기 %s" % " · ".join("%gpt" % s for s, _ in r["sizes"][:6]))
     print("한 장 글  중앙 %d자 · 가장 많은 장 %d자" % (chars[len(chars) // 2], chars[-1]))
     print("그림 %d개 · 표 %d개" % (sum(s["pics"] for s in r["slides"]), sum(s["tables"] for s in r["slides"])))
+    print("마스터    %d벌 · 배치 %d개" % (r["masters"]["masters"], r["masters"]["layouts"]))
+    if todo:
+        print("%s %d곳 (%s)" % (TODO, sum(todo.values()), " · ".join("%d장 %d" % (k, v) for k, v in todo.items())))
+    else:
+        print("%s 없음" % TODO)
     print("정리할 곳 %d가지" % len(f))
     for a, b in f:
         print("  [%s] %s" % (a, b))
