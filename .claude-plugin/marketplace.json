@@ -6,7 +6,7 @@
       "name": "dohwa-starter",
       "source": "./",
       "description": "상하수도 엔지니어용 AI 입문 세팅 스킬 (설치 점검 · 실무 문서 규칙)",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ]
 }

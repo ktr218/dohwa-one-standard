@@ -1,4 +1,4 @@
-# 도화엔지니어링 Claude 입문 세팅 — 한 장 안내
+# DOHWA ONE Standard · Starter 한 장 안내
 
 상하수도 설계 실무자가 Claude 를 처음 깔고 그날 바로 업무 문서에 쓰기 위한 묶음이다. 걸리는 시간은 30분쯤. GPT Codex · Gemini Antigravity 에서도 같은 묶음을 쓸 수 있다(아래 해당 절).
 
@@ -7,6 +7,7 @@
 - 스킬 zip : https://ktr218.github.io/dohwa-starter/dohwa-starter-skill.zip (풀면 `dohwa-starter` 폴더가 나옴)
 - 안내 사이트 : https://ktr218.github.io/dohwa-starter/
 - 아래에서 `dohwa-starter\` 는 zip 을 푼 폴더를 가리킨다(저장소에서는 `skills\dohwa-starter\`).
+- 막히면 [FAQ](faq.md), 지킬 기준은 [보안 · 품질 기준](../policies/security.md)
 
 ## 1단계. Claude Desktop 설치 (5분)
 
@@ -45,6 +46,8 @@ winget install GitHub.cli
 ```
 
 ## 4단계. 연결 도구 세 가지 (10분)
+
+외부 도구는 내 PC 에서 내 권한으로 돈다. 부서에 배포하기 전에는 [설치 전 검토](../policies/tool-review.md)를 거치고, 검토한 판 번호를 붙여 쓴다. 지금 예시는 개인이 시험해 보는 용도다.
 
 | 도구 | 하는 일 | 준비물 |
 |---|---|---|

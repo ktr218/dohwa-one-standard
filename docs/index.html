@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>도화 AI 입문 세팅 · 상하수도 엔지니어용</title>
+<title>DOHWA ONE Standard · AI 입문 세팅</title>
 <meta name="description" content="AI 를 처음 깐 날 바로 업무 문서에 쓰는 기본 세팅. 한글 문서 · PPT · 엑셀 · 법령 · 깃허브 도구와 실무 문서 규칙을 Claude Desktop · Codex · Antigravity 에 한 번에. 영상 제작 도구 포함.">
 <meta name="theme-color" content="#061716">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
-<meta property="og:title" content="도화 AI 입문 세팅 · 상하수도 엔지니어용">
+<meta property="og:title" content="DOHWA ONE Standard · AI 입문 세팅">
 <meta property="og:description" content="스킬 하나로 설치 점검부터 보고서 · 심의 PPT · 내역 검토 · 법령 조회까지. Claude · Codex · Antigravity 공용.">
 <meta property="og:url" content="https://ktr218.github.io/dohwa-starter/">
 <meta property="og:locale" content="ko_KR">
@@ -129,6 +129,13 @@
   .card h3{font-size:20px;margin-bottom:4px}
   .card p{margin:0;font-size:15.5px;color:var(--muted)}
 
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid3 .card h3{margin:14px 0 6px}
+  .docs{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+  .docs li{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .docs a{font-weight:700}
+  .docs span{color:var(--muted)}
+
   /* 규칙 */
   .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;list-style:none;margin:0 0 36px;padding:0}
   .rules li{padding:18px 0;border-bottom:1px solid var(--line)}
@@ -149,7 +156,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
   @media (max-width:860px){
-    .steps,.grid2,.rules,.keep{grid-template-columns:1fr}
+    .steps,.grid2,.grid3,.rules,.keep{grid-template-columns:1fr}
     section{padding:64px 0}
     .hero{padding:112px 0 64px}
     .top nav{display:none}
@@ -171,13 +178,14 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/favicon.svg" alt="">도화 AI 입문 세팅</a>
+    <a class="brand" href="#top"><img src="img/favicon.svg" alt="">DOHWA ONE Standard</a>
     <nav aria-label="바로 가기">
       <a href="#start">시작</a>
       <a href="#tools">도구</a>
       <a href="#video">영상</a>
       <a href="#prompts">예시</a>
       <a href="#rules">문서 규칙</a>
+      <a href="#series">시리즈</a>
       <a href="https://github.com/ktr218/dohwa-starter">GitHub</a>
     </nav>
   </div>
@@ -186,7 +194,7 @@
 <main id="top">
 <div class="hero">
   <div class="wrap">
-    <span class="eyebrow">상하수도 엔지니어용 · 설치 30분</span>
+    <span class="eyebrow">DOHWA ONE Standard · Starter</span>
     <h1>AI 를 처음 깐 날,<br><span class="hl">업무 문서</span>까지 바로</h1>
     <p class="lede">스킬 하나를 넣으면 AI 가 내 PC 를 점검하고, 빠진 도구를 한 단계씩 안내합니다. 그다음부터는 보고서 · 심의 PPT · 내역 검토 · 법령 조회를 회사 실무 형식으로 쓰고, 홍보 · 시연 영상까지 만듭니다.</p>
     <div class="cta">
@@ -220,7 +228,7 @@
   <div class="wrap">
     <div class="kicker">도구 묶음</div>
     <h2>실무에서 쓰는 것만 골랐습니다</h2>
-    <p class="sub">꼭 필요한 것부터 깔고, 나머지는 필요해질 때 더합니다.</p>
+    <p class="sub">꼭 필요한 것부터 깔고, 나머지는 필요해질 때 더합니다. 외부 도구는 깔기 전에 출처와 하는 일을 확인하고, 부서에 배포할 때는 검토한 판 번호를 붙여 씁니다.</p>
     <div class="scroll">
     <table class="tbl">
       <thead><tr><th>구분</th><th>도구</th><th>하는 일</th><th>준비물</th></tr></thead>
@@ -359,6 +367,25 @@
   </div>
 </section>
 
+<section id="series">
+  <div class="wrap">
+    <div class="kicker">DOHWA ONE Standard</div>
+    <h2>개인의 사용법을 모두의 기준으로</h2>
+    <p class="sub">같은 설정 · 같은 스킬 · 같은 기준으로 쓰기 위한 시리즈입니다. 설정 예시와 스킬, 보안 · 검토 · 변경 관리 기준을 한 저장소에서 판 번호로 관리합니다.</p>
+    <div class="grid3">
+      <div class="card"><span class="label l1">지금 쓸 수 있음</span><h3>Starter</h3><p>설치 점검 · 안내, 실무 문서 규칙, 첫 사용 예시, 영상 제작 안내. 이 페이지가 Starter 입니다.</p></div>
+      <div class="card"><span class="label l1">지금 쓸 수 있음</span><h3>Tone</h3><p>보고서 · 검토의견 · 조치계획 · 공문의 어투와 용어. <a href="https://ktr218.github.io/civil-engineer-tone/">엔지니어 어투 AI</a></p></div>
+      <div class="card"><span class="label l3">후보</span><h3>직무별 스킬</h3><p>PM · 설계 · 수량 내역 · 보고서 · 품질관리 · 개발지원. <a href="https://github.com/ktr218/dohwa-starter/blob/main/skills/README.md">후보 목록</a></p></div>
+    </div>
+    <ul class="docs">
+      <li><a href="https://github.com/ktr218/dohwa-starter/blob/main/policies/security.md">보안 · 품질 기준</a><span>자료 반출 · 인증정보 · 결과 검증 · 위험 작업</span></li>
+      <li><a href="https://github.com/ktr218/dohwa-starter/blob/main/policies/tool-review.md">외부 도구 설치 전 검토</a><span>확인할 것 7가지와 검토 기록. 지금은 모두 검토 전</span></li>
+      <li><a href="https://github.com/ktr218/dohwa-starter/blob/main/policies/change-management.md">변경 검토 · 배포 · 되돌리기</a><span>바꾸는 차례와 판 번호, 되돌리는 법</span></li>
+      <li><a href="https://github.com/ktr218/dohwa-starter/blob/main/onboarding/faq.md">FAQ</a><span>설치 · 스킬 · 한글 문서 · 법령 · 영상에서 자주 막히는 곳</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="dark">
   <div class="wrap">
     <div class="kicker">꼭 지킬 것</div>
@@ -376,7 +403,7 @@
 
 <footer>
   <div class="wrap">
-    <span>도화엔지니어링 실무를 참고해 만든 자료이며 회사가 공식 배포하는 자료는 아닙니다. MIT License</span>
+    <span>DOHWA ONE Standard 1.2.0 · 도화엔지니어링 실무를 참고해 만든 초안이며 회사가 공식 배포하거나 승인한 자료가 아닙니다. MIT License</span>
     <span><a href="https://github.com/ktr218/dohwa-starter">GitHub</a> · <a href="https://ktr218.github.io/civil-engineer-tone/">엔지니어 어투 AI</a></span>
   </div>
 </footer>
