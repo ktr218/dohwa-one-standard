@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DOHWA ONE Standard · AI 입문 세팅</title>
-<meta name="description" content="AI 를 처음 깐 날 바로 업무 문서에 쓰는 기본 세팅. 한글 문서 · PPT · 엑셀 · 법령 · 깃허브 도구와 실무 문서 규칙을 Claude Desktop · Codex · Antigravity 에 한 번에. 영상 제작 도구 포함.">
+<meta name="description" content="AI 를 처음 깐 날 바로 업무 문서에 쓰는 기본 세팅. 장표 · 보고서 · 내역 검토 · 설계 검토 · 납품 점검 스킬 9종과 회사 양식의 장표 템플릿 · 한글 보고자료 틀. Claude Desktop · Codex · Antigravity 공용.">
 <meta name="theme-color" content="#061716">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
@@ -23,22 +23,26 @@
     --grid-1:rgba(52,217,179,.07); --grid-2:rgba(52,217,179,.2);
     --paper:#F2F5F4; --paper-2:#E6ECEA; --white:#fff;
     --ink:#0B2422; --body:#41514D; --muted:#5F6E6A; --line:#DBE3E0; --line-2:#C3CFCA;
-    --teal:#00605C; --teal-2:#0A7A72; --mint:#34D9B3; --mint-2:#A4F3DF; --on-mint:#05231F;
+    --teal:#00605C; --teal-2:#0A7A72; --teal-tint:#E3F1EE; --mint:#34D9B3; --mint-2:#A4F3DF; --on-mint:#05231F;
     --on-dark:#E9F3F0; --on-dark-2:#C9DAD5; --on-dark-3:#A9BFB9;
     --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     --mono:Consolas,ui-monospace,"D2Coding",monospace;
     --ease:cubic-bezier(.2,.7,.2,1);
-    --wrap:1080px;
+    --wrap:1120px;
+    --r:14px;
+    --shadow:0 1px 2px rgba(11,36,34,.06),0 4px 14px rgba(11,36,34,.06);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{margin:0;font-family:var(--sans);color:var(--body);background:var(--paper);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+  img{max-width:100%;height:auto;display:block}
   a{color:var(--teal);text-underline-offset:3px}
   a:hover{color:var(--teal-2)}
   h1,h2,h3{color:var(--ink);line-height:1.25;margin:0;letter-spacing:-.02em}
   code,pre{font-family:var(--mono)}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
   :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
+  [hidden]{display:none!important}
 
   /* 위쪽 띠 */
   .top{position:absolute;inset:0 0 auto 0;z-index:2}
@@ -50,7 +54,7 @@
   .top nav a:hover{color:var(--white)}
 
   /* 첫 화면 */
-  .hero{position:relative;background:var(--night);color:var(--on-dark);padding:132px 0 88px;overflow:hidden}
+  .hero{position:relative;background:var(--night);color:var(--on-dark);padding:128px 0 72px;overflow:hidden}
   .hero::before{content:"";position:absolute;inset:0;
     background-image:
       linear-gradient(var(--grid-2) 1px,transparent 1px),linear-gradient(90deg,var(--grid-2) 1px,transparent 1px),
@@ -58,12 +62,12 @@
     background-size:120px 120px,120px 120px,24px 24px,24px 24px;
     -webkit-mask-image:radial-gradient(120% 90% at 70% 0%,#000 30%,transparent 78%);mask-image:radial-gradient(120% 90% at 70% 0%,#000 30%,transparent 78%)}
   .hero .wrap{position:relative}
-  .eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--mint-2);letter-spacing:.04em;border:1px solid rgba(52,217,179,.45);border-radius:999px;padding:5px 14px;margin-bottom:26px}
-  .hero h1{color:var(--white);font-size:clamp(38px,6.2vw,68px);font-weight:800;max-width:14em}
+  .eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--mint-2);letter-spacing:.04em;border:1px solid rgba(52,217,179,.45);border-radius:999px;padding:5px 14px;margin-bottom:24px}
+  .hero h1{color:var(--white);font-size:clamp(36px,5.8vw,64px);font-weight:800;max-width:14em}
   .hero h1 .hl{color:var(--mint)}
-  .lede{font-size:clamp(17px,2vw,20px);color:var(--on-dark-2);max-width:36em;margin:26px 0 36px}
+  .lede{font-size:clamp(17px,2vw,19px);color:var(--on-dark-2);max-width:38em;margin:22px 0 30px}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:17px;padding:14px 24px;border-radius:12px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:16.5px;padding:13px 22px;border-radius:12px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
   .btn:active{transform:translateY(1px)}
   .btn-mint{background:var(--mint);color:var(--on-mint)}
   .btn-mint:hover{background:var(--mint-2);color:var(--on-mint)}
@@ -71,110 +75,221 @@
   .btn-dark:hover{background:var(--teal);color:var(--white)}
   .btn-line{border-color:rgba(255,255,255,.3);color:var(--on-dark)}
   .btn-line:hover{background:rgba(255,255,255,.08);color:var(--white)}
-  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:44px;color:var(--on-dark-3);font-size:15px}
+  .btn-ghost{border-color:var(--line-2);color:var(--ink);background:var(--white)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+  /* 첫 화면 세 단계 */
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:44px 0 0;padding:0;counter-reset:q}
+  .quick li{counter-increment:q;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);border-radius:var(--r);padding:20px 20px 22px;display:flex;flex-direction:column}
+  .quick .n{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--mint-2);letter-spacing:.04em;margin-bottom:8px}
+  .quick .n::before{content:counter(q);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--on-mint);font-size:13.5px}
+  .quick h2{font-size:19px;color:var(--white);margin-bottom:6px;letter-spacing:-.01em}
+  .quick p{margin:0;font-size:15px;color:var(--on-dark-2)}
+  .quick a{color:var(--mint-2)}
+  .quick .copy{margin-top:auto;padding-top:0}
+  .quick li > .copy{margin-top:12px}
+  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:30px;color:var(--on-dark-3);font-size:14.5px}
   .tools span.t{display:inline-flex;align-items:center;gap:8px;color:var(--on-dark)}
-  .tools img{width:24px;height:24px;border-radius:6px;background:var(--white);padding:2px}
+  .tools img{width:22px;height:22px;border-radius:6px;background:var(--white);padding:2px}
 
   section{padding:88px 0}
   section.alt{background:var(--white)}
-  .kicker{font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.06em;margin-bottom:12px}
-  h2{font-size:clamp(28px,3.8vw,42px);font-weight:800;margin-bottom:16px}
-  .sub{max-width:40em;margin:0 0 40px;color:var(--body)}
+  .kicker{font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.06em;margin-bottom:10px}
+  h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+  .sub{max-width:42em;margin:0 0 36px;color:var(--body)}
+  .note{font-size:14.5px;color:var(--muted);margin:16px 0 0}
 
-  /* 3단계 */
+  /* 단계 */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:0;padding:0;counter-reset:s}
-  .steps li{counter-increment:s;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px 26px}
+  .steps li{counter-increment:s;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
   .alt .steps li{background:var(--paper)}
-  .steps li::before{content:counter(s);display:block;font-size:54px;font-weight:800;line-height:1;color:var(--mint);-webkit-text-stroke:1px var(--teal-2);margin-bottom:18px}
-  .steps h3{font-size:21px;margin-bottom:8px}
+  .steps li::before{content:counter(s);display:block;font-size:48px;font-weight:800;line-height:1;color:var(--mint);-webkit-text-stroke:1px var(--teal-2);margin-bottom:16px}
+  .steps h3{font-size:20px;margin-bottom:8px}
   .steps p{margin:0;font-size:16px}
 
   /* 복사 칸 */
   .copy{position:relative;background:var(--night-2);color:var(--on-dark);border-radius:12px;margin:14px 0 0}
-  .copy pre{margin:0;padding:16px 92px 16px 18px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-all}
-  .copy.say pre{font-family:var(--sans);font-size:16px;word-break:keep-all}
-  .copy button{position:absolute;top:10px;right:10px;font:inherit;font-size:13.5px;font-weight:700;color:var(--on-mint);background:var(--mint);border:0;border-radius:8px;padding:7px 12px;cursor:pointer}
+  .copy pre{margin:0;padding:15px 88px 15px 18px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-all}
+  .copy.say pre{font-family:var(--sans);font-size:15.5px;word-break:keep-all}
+  .copy button{position:absolute;top:10px;right:10px;font:inherit;font-size:13.5px;font-weight:700;color:var(--on-mint);background:var(--mint);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
   .copy button:hover{background:var(--mint-2)}
   .copy button.ok{background:var(--white)}
+  .quick .copy{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
 
-  /* 도구 표 */
-  .tbl{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:16px}
+  /* 표 */
+  .tbl{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:16px}
   .alt .tbl{background:var(--paper)}
-  .tbl th,.tbl td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th,.tbl td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
   .tbl tr:last-child td{border-bottom:0}
   .tbl th{font-size:14px;color:var(--muted);font-weight:700;background:var(--paper-2)}
   .tbl td:first-child{white-space:nowrap}
   .tbl b{color:var(--ink)}
-  .label{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap}
+  .label{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap;line-height:1.5}
   .l1{background:var(--teal);color:var(--white)}
   .l2{background:var(--mint-2);color:var(--on-mint)}
   .l3{background:var(--paper-2);color:var(--muted);border:1px solid var(--line-2)}
-  .scroll{overflow-x:auto;border-radius:16px}
+  .scroll{overflow-x:auto;border-radius:var(--r)}
 
-  /* 도구별 탭 */
+  /* 탭 · 거르기 단추 */
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-  .tabs button{display:inline-flex;align-items:center;gap:9px;font:inherit;font-weight:700;font-size:16px;color:var(--body);background:var(--white);border:1px solid var(--line-2);border-radius:12px;padding:11px 18px;cursor:pointer}
+  .tabs button,.chips button{display:inline-flex;align-items:center;gap:9px;font:inherit;font-weight:700;font-size:15.5px;color:var(--body);background:var(--white);border:1px solid var(--line-2);border-radius:12px;padding:10px 17px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .tabs button:hover,.chips button:hover{border-color:var(--teal)}
   .tabs button img{width:22px;height:22px;border-radius:5px}
-  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .tabs button[aria-selected="true"],.chips button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
   .tabs button[aria-selected="true"] img{background:var(--white);padding:1px}
-  .pane{display:none;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:30px 28px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+  .chips button{font-size:14.5px;padding:7px 15px;border-radius:999px}
+  .pane{display:none;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px}
   .pane.on{display:block}
   .pane h3{font-size:19px;margin:26px 0 6px}
   .pane h3:first-child{margin-top:0}
   .pane p{margin:0;font-size:16px}
   .pane code{background:var(--paper-2);border-radius:6px;padding:2px 7px;font-size:14.5px;color:var(--ink)}
+  .gpane{display:none}
+  .gpane.on{display:block}
 
-  /* 예시 */
+  /* 카드 */
   .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
   .alt .card{background:var(--paper)}
-  .card h3{font-size:20px;margin-bottom:4px}
+  .card h3{font-size:19px;margin-bottom:4px}
   .card p{margin:0;font-size:15.5px;color:var(--muted)}
 
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .grid3 .card h3{margin:14px 0 6px}
-  .docs{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
-  .docs li{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
-  .docs a{font-weight:700}
-  .docs span{color:var(--muted)}
+  /* 스킬 한눈에 보기 */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .sk{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px}
+  .sk-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+  .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--teal-tint);color:var(--teal);display:grid;place-items:center}
+  .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .sk-title{flex:1;min-width:0}
+  .sk h3{font-size:18.5px;margin:1px 0 2px}
+  .sk .id{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .sk .label{margin-left:auto;flex:none}
+  .sk .when{font-size:15px;margin:0 0 12px}
+  .sk .when b{color:var(--ink);font-weight:700;margin-right:6px}
+  .ask{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:14.5px;line-height:1.6;margin:0 0 12px}
+  .ask .say{display:block;color:var(--ink);font-weight:600}
+  .ask .out{display:block;color:var(--body);margin-top:4px}
+  .ask .out::before{content:"→ ";color:var(--teal);font-weight:700}
+  .peek{margin-top:auto;border:1px solid var(--line);border-radius:10px;background:#FBFCFC;padding:11px 13px;font-size:13.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;font-family:var(--sans)}
+  .peek .k{color:var(--muted)}
+  .peek .bad{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(95,110,106,.5)}
+  .mini{margin-top:auto;width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;color:var(--ink);background:#FBFCFC;border:1px solid var(--line);border-radius:10px;overflow:hidden;border-style:hidden;box-shadow:0 0 0 1px var(--line)}
+  .mini th,.mini td{padding:6px 9px;text-align:left;border-bottom:1px solid var(--line)}
+  .mini tr:last-child td{border-bottom:0}
+  .mini th{background:var(--paper-2);color:var(--muted);font-weight:700;font-size:12.5px}
+  .thumbs{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-decoration:none;color:var(--teal);font-size:14px;font-weight:700}
+  .thumbs img{border:1px solid var(--line);border-radius:8px;background:var(--white);aspect-ratio:1600/1110;object-fit:cover;object-position:top}
+  .thumbs.portrait img{aspect-ratio:3/2}
+  .thumbs span{grid-column:1/-1}
+  .thumbs:hover img{border-color:var(--teal-2)}
+  .more{margin-top:20px}
+  .more summary{cursor:pointer;font-weight:700;color:var(--ink);padding:10px 0}
+  .more[open] summary{margin-bottom:12px}
+
+  /* 갤러리 */
+  .gal-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+  .gal-head h3{font-size:22px}
+  .gal-head p{margin:4px 0 0;font-size:15.5px;color:var(--muted)}
+  .gal-head .tabs{margin:0}
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+  .gal figure{margin:0}
+  .shot{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--white);transition:border-color .15s,box-shadow .2s var(--ease),transform .2s var(--ease)}
+  .shot:hover{border-color:var(--teal-2);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .shot img{width:100%}
+  .gal figcaption{font-size:14px;color:var(--ink);font-weight:600;margin-top:8px}
+  .gal figcaption span{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+  .pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 28px;list-style:none;margin:0;padding:0}
+  .pair{margin:0}
+  .pair .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pair figcaption{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .pair small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;text-align:center}
+  .style-note{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 22px}
+  .style-note div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+  .style-note b{display:block;color:var(--ink);font-size:16px}
+  .types{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+  .types li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .types b{color:var(--ink)}
+  .types span{color:var(--muted);font-size:14px;white-space:nowrap}
+  .gal-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+  .gal-foot p{margin:0;font-size:14.5px;color:var(--muted)}
+  .forms{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;margin:0;padding:0}
+  .forms li{display:flex;flex-direction:column}
+  .forms .wide{grid-column:span 2}
+  .forms .shot img{aspect-ratio:900/1080;object-fit:cover;object-position:top}
+  .forms .wide .shot img{aspect-ratio:1200/700;object-fit:cover;object-position:top}
+  .forms h4{margin:10px 0 2px;font-size:16px;color:var(--ink)}
+  .forms p{margin:0;font-size:14px;color:var(--muted)}
+  .forms .extra{font-size:13.5px;margin-top:4px}
+  .split{height:1px;background:var(--line);margin:64px 0}
+
+  /* 크게 보기 */
+  .viewer{position:fixed;inset:0;z-index:50;background:rgba(4,14,13,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 64px 24px}
+  .viewer figure{margin:0;max-width:min(1200px,100%);display:flex;flex-direction:column;align-items:center;min-height:0}
+  .viewer img{max-height:calc(100vh - 150px);width:auto;max-width:100%;background:var(--white);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .viewer figcaption{color:var(--on-dark);font-size:15px;margin-top:12px;text-align:center}
+  .viewer figcaption span{color:var(--on-dark-3);margin-left:10px;font-size:13.5px}
+  .viewer button{position:absolute;font:inherit;font-size:15px;font-weight:700;color:var(--on-dark);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;cursor:pointer;padding:8px 14px}
+  .viewer button:hover{background:rgba(255,255,255,.16)}
+  .viewer .x{top:14px;right:16px}
+  .viewer .prev,.viewer .next{top:50%;transform:translateY(-50%);width:44px;height:64px;padding:0;font-size:22px}
+  .viewer .prev{left:12px}.viewer .next{right:12px}
 
   /* 규칙 */
   .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;list-style:none;margin:0 0 36px;padding:0}
-  .rules li{padding:18px 0;border-bottom:1px solid var(--line)}
-  .rules b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+  .rules li{padding:17px 0;border-bottom:1px solid var(--line)}
+  .rules b{display:block;color:var(--ink);font-size:17.5px;margin-bottom:2px}
   .rules span{font-size:16px}
-  .sample{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px 26px;font-size:16px;line-height:1.9;color:var(--ink);white-space:pre-wrap}
+  .sample{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;font-size:16px;line-height:1.9;color:var(--ink);white-space:pre-wrap}
+
+  .docs{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
+  .docs li{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .docs a{font-weight:700}
+  .docs span{color:var(--muted)}
 
   /* 지킬 것 */
   .dark{background:var(--night);color:var(--on-dark-2)}
   .dark h2{color:var(--white)}
   .dark .kicker{color:var(--mint)}
   .keep{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;list-style:none;margin:0;padding:0}
-  .keep li{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:22px 22px;font-size:16px}
-  .keep b{display:block;color:var(--white);font-size:18px;margin-bottom:4px}
+  .keep li{border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:20px 22px;font-size:16px}
+  .keep b{display:block;color:var(--white);font-size:17.5px;margin-bottom:4px}
 
   footer{background:var(--night);color:var(--on-dark-3);font-size:14.5px;padding:34px 0 46px;border-top:1px solid rgba(255,255,255,.1)}
   footer a{color:var(--on-dark-2)}
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
+  @media (max-width:1000px){
+    .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .gal{grid-template-columns:repeat(3,1fr)}
+    .forms{grid-template-columns:repeat(3,1fr)}
+    .types{grid-template-columns:repeat(2,1fr)}
+  }
   @media (max-width:860px){
-    .steps,.grid2,.grid3,.rules,.keep{grid-template-columns:1fr}
-    section{padding:64px 0}
-    .hero{padding:112px 0 64px}
+    .steps,.grid2,.rules,.keep,.quick,.skills-grid,.style-note,.pairs,.types{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .hero{padding:104px 0 56px}
     .top nav{display:none}
+    .gal{grid-template-columns:repeat(2,1fr);gap:12px}
+    .forms{grid-template-columns:repeat(2,1fr);gap:14px}
+    .forms .wide{grid-column:1/-1}
     .tbl thead{display:none}
     .tbl,.tbl tbody{display:block}
-    .tbl tr{display:block;padding:18px 20px;border-bottom:1px solid var(--line)}
+    .tbl tr{display:block;padding:16px 18px;border-bottom:1px solid var(--line)}
     .tbl tr:last-child{border-bottom:0}
     .tbl td{display:block;padding:0;border:0}
-    .tbl td:nth-child(2){font-size:19px;margin:8px 0 2px}
+    .tbl td:nth-child(2){font-size:18.5px;margin:8px 0 2px}
     .tbl td:nth-child(4){font-size:14.5px;color:var(--muted);margin-top:4px}
     .tbl td:nth-child(4)::before{content:"준비물 : "}
     .tbl.skills td:nth-child(4)::before{content:""}
-    .pane{padding:24px 18px}
+    .pane{padding:22px 18px}
     .copy pre{padding:44px 16px 14px}
+    .viewer{padding:56px 10px 20px}
+    .viewer .prev,.viewer .next{top:auto;bottom:14px;transform:none;height:44px}
+    .viewer img{max-height:calc(100vh - 170px)}
+    .viewer figcaption{margin-bottom:52px}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.shot{transition:none}.shot:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -184,11 +299,11 @@
     <a class="brand" href="#top"><img src="img/favicon.svg" alt="">DOHWA ONE Standard</a>
     <nav aria-label="바로 가기">
       <a href="#start">시작</a>
+      <a href="#skills">스킬</a>
+      <a href="#samples">샘플</a>
       <a href="#tools">도구</a>
-      <a href="#video">영상</a>
       <a href="#prompts">예시</a>
       <a href="#rules">문서 규칙</a>
-      <a href="#series">스킬 목록</a>
       <a href="https://github.com/ktr218/dohwa-starter">GitHub</a>
     </nav>
   </div>
@@ -199,11 +314,19 @@
   <div class="wrap">
     <span class="eyebrow">DOHWA ONE Standard · Starter</span>
     <h1>AI 를 처음 깐 날,<br><span class="hl">업무 문서</span>까지 바로</h1>
-    <p class="lede">스킬 하나를 넣으면 AI 가 내 PC 를 점검하고, 빠진 도구를 한 단계씩 안내합니다. 그다음부터는 보고서 · 심의 PPT · 내역 검토 · 법령 조회를 회사 실무 형식으로 쓰고, 홍보 · 시연 영상까지 만듭니다.</p>
+    <p class="lede">스킬을 넣으면 AI 가 장표 · 보고서 · 내역 검토 · 설계 검토 · 납품 점검을 회사 실무 형식으로 해 줍니다. 장표와 한글 보고자료는 회사 양식을 따른 틀이 함께 들어 있습니다.</p>
     <div class="cta">
-      <a class="btn btn-mint" href="dohwa-starter-skill.zip" download>스킬 받기 (zip)</a>
-      <a class="btn btn-line" href="#start">3단계로 시작하기</a>
+      <a class="btn btn-mint" href="dohwa-one-standard-skills.zip" download>전체 스킬 받기 (zip)</a>
+      <a class="btn btn-line" href="#samples">샘플 먼저 보기</a>
     </div>
+
+    <ol class="quick" id="start" aria-label="시작하는 세 단계">
+      <li><span class="n">무엇을</span><h2>필요한 스킬을 고릅니다</h2><p>장표 만들기, 보고서 문장 다듬기, 내역서 검산 등 9종입니다. 처음이면 입문 세팅 하나로 시작해도 됩니다. <a href="#skills">스킬 한눈에 보기</a></p></li>
+      <li><span class="n">어떻게 받아</span><h2>zip 을 앱에 올립니다</h2><p>Claude Desktop 설정의 스킬 올리기에서 받은 zip 을 고릅니다. Codex · Antigravity 는 폴더에 복사합니다. <a href="#where">도구별 안내</a></p></li>
+      <li><span class="n">첫 부탁</span><h2>한마디 합니다</h2><p>AI 가 내 PC 를 점검하고 빠진 도구를 차례로 안내합니다. 점검은 읽기만 합니다.</p>
+        <div class="copy say"><pre>도화 입문 세팅 점검해 줘</pre><button type="button">복사</button></div></li>
+    </ol>
+
     <div class="tools">
       <span>세 도구 공용</span>
       <span class="t"><img src="img/claude.png" alt="">Claude Desktop</span>
@@ -213,21 +336,255 @@
   </div>
 </div>
 
-<section id="start">
+<section id="skills">
   <div class="wrap">
-    <div class="kicker">시작</div>
-    <h2>세 단계면 준비 끝</h2>
-    <p class="sub">개발자가 아니어도 됩니다. 명령은 복사해 붙여 넣기만 하고, 막히면 AI 에게 그대로 물어보면 됩니다.</p>
-    <ol class="steps">
-      <li><h3>앱을 깐다</h3><p>Claude Desktop을 설치하고 회사에서 받은 계정으로 로그인합니다. PPT · 엑셀 · 워드 · PDF 기능은 앱에 들어 있습니다.</p></li>
-      <li><h3>스킬을 넣는다</h3><p>받은 zip 을 설정의 스킬 올리기에서 고르거나, 압축을 풀어 스킬 폴더에 복사합니다. 폴더 위치는 아래 도구별 안내에 있습니다.</p></li>
-      <li><h3>한마디 한다</h3><p>아래 문장을 붙여 넣으면 AI 가 점검표를 보여 주고 빠진 것을 차례로 안내합니다. 점검은 읽기만 하고 PC 를 고치지 않습니다.</p>
-        <div class="copy say"><pre>도화 입문 세팅 점검해 줘</pre><button type="button">복사</button></div></li>
-    </ol>
+    <div class="kicker">스킬 한눈에 보기</div>
+    <h2>이렇게 말하면, 이게 나옵니다</h2>
+    <p class="sub">스킬 이름을 몰라도 됩니다. 평소 말로 부탁하면 AI 가 맞는 스킬을 골라 읽습니다. 자료에 없는 값은 지어내지 않고 [확인 필요] 로 남깁니다.</p>
+
+    <div class="chips" role="group" aria-label="직무로 거르기">
+      <button type="button" aria-pressed="true" data-f="all">전체</button>
+      <button type="button" aria-pressed="false" data-f="common">공통</button>
+      <button type="button" aria-pressed="false" data-f="report">보고서</button>
+      <button type="button" aria-pressed="false" data-f="pm">PM</button>
+      <button type="button" aria-pressed="false" data-f="design">설계</button>
+      <button type="button" aria-pressed="false" data-f="qty">수량 · 내역</button>
+      <button type="button" aria-pressed="false" data-f="qa">품질</button>
+      <button type="button" aria-pressed="false" data-f="dev">개발</button>
+    </div>
+
+    <div class="skills-grid">
+      <article class="sk" data-role="common">
+        <div class="sk-head">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8.5l1.5 1.5L12 7.5M8 14.5l1.5 1.5 2.5-2.5M14.5 9h2.5M14.5 15h2.5"/></svg></span>
+          <div class="sk-title"><h3>입문 세팅 · 문서 규칙</h3><span class="id">dohwa-starter</span></div>
+          <span class="label l1">공통</span>
+        </div>
+        <p class="when"><b>이럴 때</b>AI 를 처음 깔고, 빠진 도구를 점검하고, 회사 문서 형식으로 쓰게 할 때</p>
+        <p class="ask"><span class="say">「도화 입문 세팅 점검해 줘」</span><span class="out">꼭 필요 · 있으면 좋음 · 고급으로 나눈 점검표와, 빠진 도구의 설치 안내 한 단계씩</span></p>
+        <div class="peek" aria-label="결과 미리 보기"><span class="k">꼭 필요</span>   kordoc            있음
+<span class="k">꼭 필요</span>   korean-law-mcp    없음 → 설치 안내
+<span class="k">있으면 좋음</span> korean-land-mcp   없음</div>
+      </article>
+
+      <article class="sk" data-role="common">
+        <div class="sk-head">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4M14 20h6"/></svg></span>
+          <div class="sk-title"><h3>보고서 문장 다듬기</h3><span class="id">civil-engineer-tone</span></div>
+          <span class="label l1">공통</span>
+        </div>
+        <p class="when"><b>이럴 때</b>메모 · 일반 문장을 보고서 · 검토의견 · 조치계획 · 공문 어투로 바꾸거나 용어 · 단위를 점검할 때</p>
+        <p class="ask"><span class="say">「이 문단 검토의견 말투로 바꿔 줘」</span><span class="out">수치 · 사실은 그대로 두고 문서 유형에 맞는 끝맺음 · 기호 · 단위로 고친 글</span></p>
+        <div class="peek" aria-label="고치기 전과 고친 뒤"><span class="k">고치기 전</span>
+<span class="bad">계산서랑 도면 관경이 달라서 확인이 좀 필요할 것 같습니다.</span>
+<span class="k">고친 뒤</span>
+∘ 수리계산서와 도면의 관경 불일치, 적용 관경 확인 후 제시 필요</div>
+      </article>
+
+      <article class="sk" data-role="common">
+        <div class="sk-head">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12.5l3-3 2 2 4.5-4.5"/></svg></span>
+          <div class="sk-title"><h3>장표(PPT) 만들기</h3><span class="id">dohwa-ppt</span></div>
+          <span class="label l1">공통</span>
+        </div>
+        <p class="when"><b>이럴 때</b>착수 · 중간 · 최종보고, 심의, 주민설명회, 제안 장표를 회사 틀로 만들거나 기존 장표를 정리할 때</p>
+        <p class="ask"><span class="say">「중간보고 장표를 양식형으로 만들어 줘」</span><span class="out">A4 가로 PPTX. 보고 유형 9가지 × 양식형 · 디자인형 템플릿</span></p>
+        <a class="thumbs" href="#gallery-ppt"><img src="img/samples/ppt/form_compare_s.webp" alt="양식형 장표 대안 비교 장 미리 보기" loading="lazy" width="640" height="444"><img src="img/samples/ppt/design_numbers_s.webp" alt="디자인형 장표 큰 숫자 장 미리 보기" loading="lazy" width="640" height="444"><span>장표 샘플 보기 ↓</span></a>
+      </article>
+
+      <article class="sk" data-role="report">
+        <div class="sk-head">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 11.5h6M9 15h6M9 18.5h3.5"/></svg></span>
+          <div class="sk-title"><h3>보고서 · 보고자료 쓰기</h3><span class="id">dohwa-reporting</span></div>
+          <span class="label l2">보고서</span>
+        </div>
+        <p class="when"><b>이럴 때</b>보고서 목차와 장 초안을 HWPX 로 쓰고, 표와 본문의 수치 · 번호 · 단위가 맞는지 볼 때</p>
+        <p class="ask"><span class="say">「3장 표랑 본문 수치 맞는지 봐 줘」</span><span class="out">위치 / 현재 / 문제 / 고칠 안 / 근거 점검표. 고친 판은 HWPX 사본으로</span></p>
+        <a class="thumbs portrait" href="#gallery-hwpx"><img src="img/samples/hwpx/brief_s.webp" alt="업무보고 한글 틀 미리 보기" loading="lazy" width="460" height="651"><img src="img/samples/hwpx/review_s.webp" alt="검토보고 한글 틀 미리 보기" loading="lazy" width="460" height="651"><span>한글 보고자료 틀 7종 보기 ↓</span></a>
+      </article>
+
+      <article class="sk" data-role="pm">
+        <div class="sk-head">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h6M10 17.5h7"/></svg></span>
+          <div class="sk-title"><h3>사업관리 문서</h3><span class="id">dohwa-pm</span></div>
+          <span class="label l2">PM</span>
+        </div>
+        <p class="when"><b>이럴 때</b>과업지시서에서 범위 · 성과품 · 기한을 뽑거나, 공정보고 · 회의록 · 조치사항을 정리할 때</p>
+        <p class="ask"><span class="say">「이 회의 메모로 회의록이랑 조치사항 표 만들어 줘」</span><span class="out">회의록 HWPX와 조치사항 추적표 XLSX. 담당 · 기한을 모르면 [확인 필요]</span></p>
+        <table class="mini" aria-label="결과 미리 보기"><tr><th>번호</th><th>조치사항</th><th>담당</th><th>기한</th></tr><tr><td>1</td><td>[결정 사항]</td><td>[확인 필요]</td><td>[확인 필요]</td></tr><tr><td>2</td><td>[결정 사항]</td><td>[담당]</td><td>[기한]</td></tr></table>
+      </article>
+
+      <article class="sk" data-role="design">
+        <div class="sk-head">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20M7.5 10h5M10 7.5v5"/></svg></span>
+          <div class="sk-title"><h3>설계기준 · 계산서 검토</h3><span class="id">dohwa-design-review</span></div>
+          <span class="label l2">설계</span>
+        </div>
+        <p class="when"><b>이럴 때</b>설계 값이 기준 범위 안인지, 계산서 · 도면 · 수량이 서로 같은 값을 말하는지 볼 때</p>
+        <p class="ask"><span class="say">「이 수리계산서 유속 · 손실수두를 기준과 대조해 줘」</span><span class="out">항목 / 설계 값 / 기준 값 / 근거 / 판정(기준 안 · 기준 밖 · 판단 필요) 표</span></p>
+        <table class="mini" aria-label="결과 미리 보기"><tr><th>항목</th><th>설계 값</th><th>기준 값</th><th>판정</th></tr><tr><td>유속</td><td>[값]m/s</td><td>[원문 범위]</td><td>기준 안</td></tr><tr><td>관경</td><td>D[값]mm</td><td>[확인 필요]</td><td>판단 필요</td></tr></table>
+      </article>
+
+      <article class="sk" data-role="qty">
+        <div class="sk-head">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/></svg></span>
+          <div class="sk-title"><h3>내역서 · 수량 검산</h3><span class="id">dohwa-quantity-cost</span></div>
+          <span class="label l2">수량 · 내역</span>
+        </div>
+        <p class="when"><b>이럴 때</b>내역서 수백 줄에서 계산 오류 · 값으로 굳은 합계 · 문서 간 수량 차이를 찾을 때</p>
+        <p class="ask"><span class="say">「이 내역서에서 수량 × 단가 = 금액 안 맞는 줄 찾아 줘」</span><span class="out">시트 · 칸 / 현재 값 / 문제 / 고칠 값 표. 원본 파일은 건드리지 않음</span></p>
+        <table class="mini" aria-label="결과 미리 보기"><tr><th>시트 · 칸</th><th>문제</th></tr><tr><td>[시트]![칸]</td><td>계산 불일치</td></tr><tr><td>[시트]![칸]</td><td>굳은 수식(합계가 값)</td></tr><tr><td>[시트]![칸]</td><td>문서 간 불일치</td></tr></table>
+      </article>
+
+      <article class="sk" data-role="qa">
+        <div class="sk-head">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div class="sk-title"><h3>납품 전 점검</h3><span class="id">dohwa-qa</span></div>
+          <span class="label l2">품질</span>
+        </div>
+        <p class="when"><b>이럴 때</b>성과품을 내기 전에 빠진 것 · 틀린 인용 · 설명 없는 변경을 찾을 때</p>
+        <p class="ask"><span class="say">「과업지시서 기준으로 납품 체크리스트 만들어 줘」</span><span class="out">항목 / 형식 / 부수 / 근거 / 상태 표와 점검 요약(점검한 것 · 못 한 것)</span></p>
+        <table class="mini" aria-label="결과 미리 보기"><tr><th>항목</th><th>근거</th><th>상태</th></tr><tr><td>[성과품 1]</td><td>[쪽 · 조항]</td><td>있음</td></tr><tr><td>[성과품 2]</td><td>[쪽 · 조항]</td><td>없음</td></tr><tr><td>[성과품 3]</td><td>[쪽 · 조항]</td><td>확인 필요</td></tr></table>
+      </article>
+
+      <article class="sk" data-role="dev">
+        <div class="sk-head">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span>
+          <div class="sk-title"><h3>업무 자동화 도구</h3><span class="id">dohwa-dev-support</span></div>
+          <span class="label l2">개발</span>
+        </div>
+        <p class="when"><b>이럴 때</b>손으로 하는 엑셀 · 문서 작업을 스크립트 · 매크로로 만들고, 다른 사람도 받아 쓰게 할 때</p>
+        <p class="ask"><span class="say">「매달 하는 집계를 자동화하고 싶어. 요구사항부터 정리해 줘」</span><span class="out">요구사항서(마크다운). 맞는 결과를 아는 예시는 나중에 시험이 됨</span></p>
+        <div class="peek" aria-label="결과 미리 보기"><span class="k">목적</span>  [하려는 일]
+<span class="k">입력</span>  [파일]   <span class="k">결과</span>  [새 파일]
+<span class="k">규칙 · 예외</span>  [ ]   <span class="k">하지 않는 것</span>  [ ]</div>
+      </article>
+    </div>
+
+    <details class="more" id="series">
+      <summary>판 번호와 하나씩 받기</summary>
+      <div class="scroll">
+      <table class="tbl skills">
+        <thead><tr><th>상태</th><th>스킬</th><th>하는 일</th><th>받기 · 직무</th></tr></thead>
+        <tbody>
+          <tr><td><span class="label l1">1.3.0</span></td><td><b>dohwa-starter</b></td><td>설치 점검 · 안내, 실무 문서 규칙, 첫 사용 예시, 영상 제작 안내</td><td><a href="dohwa-starter-skill.zip" download>zip</a> · 공통</td></tr>
+          <tr><td><span class="label l1">2.5.0</span></td><td><b>civil-engineer-tone</b></td><td>보고서 · 검토의견 · 조치계획 · 공문의 어투 · 용어 · 표기</td><td><a href="civil-engineer-tone-skill.zip" download>zip</a> · 공통</td></tr>
+          <tr><td><span class="label l3">초안</span></td><td><b>dohwa-ppt</b></td><td>장표(PPT) : 보고 유형 9가지 장 구성, 회사 양식 뼈대의 A4 템플릿, 기존 장표 정리</td><td><a href="dohwa-ppt-skill.zip" download>zip</a> · 공통</td></tr>
+          <tr><td><span class="label l3">초안</span></td><td><b>dohwa-pm</b></td><td>과업 범위, 공정표 · 공정보고, 회의록, 조치사항 추적</td><td><a href="dohwa-pm-skill.zip" download>zip</a> · PM</td></tr>
+          <tr><td><span class="label l3">초안</span></td><td><b>dohwa-design-review</b></td><td>설계기준 검토, 계산서 검산, 도면 대조, GIS</td><td><a href="dohwa-design-review-skill.zip" download>zip</a> · 설계</td></tr>
+          <tr><td><span class="label l3">초안</span></td><td><b>dohwa-quantity-cost</b></td><td>내역서 검산, 수량 대조, 불일치 탐지</td><td><a href="dohwa-quantity-cost-skill.zip" download>zip</a> · 수량 · 내역</td></tr>
+          <tr><td><span class="label l3">초안</span></td><td><b>dohwa-reporting</b></td><td>목차, 장 초안, 표 · 본문 정합성, 의견 반영, 한글 보고자료 틀 7종</td><td><a href="dohwa-reporting-skill.zip" download>zip</a> · 보고서</td></tr>
+          <tr><td><span class="label l3">초안</span></td><td><b>dohwa-qa</b></td><td>성과품 체크리스트, 출처 검증, 변경이력</td><td><a href="dohwa-qa-skill.zip" download>zip</a> · 품질관리</td></tr>
+          <tr><td><span class="label l3">초안</span></td><td><b>dohwa-dev-support</b></td><td>요구사항, 코드 검토, 시험, 배포 문서</td><td><a href="dohwa-dev-support-skill.zip" download>zip</a> · 개발지원</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">하나씩 받은 zip 은 스킬 올리기에서 고르고, 전체 zip 은 스킬 폴더에 풀면 폴더 9개가 나옵니다. 「초안」 은 형식 검사만 통과했고 실제 업무 자료로 시험하지 않았습니다.</p>
+    </details>
+    <div class="cta" style="margin-top:20px">
+      <a class="btn btn-dark" href="dohwa-one-standard-skills.zip" download>전체 스킬 한꺼번에 받기 (zip)</a>
+    </div>
   </div>
 </section>
 
-<section id="tools" class="alt">
+<section id="samples" class="alt">
+  <div class="wrap">
+    <div class="kicker">샘플</div>
+    <h2>받으면 이런 틀이 들어 있습니다</h2>
+    <p class="sub">회사 장표 · 보고자료 양식을 따른 빈 틀입니다. 자리 글([과업명] 등)만 채우면 되고, AI 에게 부탁하면 같은 틀로 채운 파일이 나옵니다. 그림을 누르면 크게 보입니다.</p>
+
+    <div id="gallery-ppt">
+      <div class="gal-head">
+        <div><h3>장표 템플릿</h3><p>A4 가로 · 맑은 고딕 한 가지. 패턴 15가지 가운데 8가지</p></div>
+        <div class="tabs" role="tablist" aria-label="장표 스타일">
+          <button role="tab" aria-selected="true" aria-controls="g-form" id="gt-form">양식형</button>
+          <button role="tab" aria-selected="false" aria-controls="g-design" id="gt-design">디자인형</button>
+          <button role="tab" aria-selected="false" aria-controls="g-compare" id="gt-compare">나란히 비교</button>
+        </div>
+      </div>
+      <div class="style-note">
+        <div><b>양식형</b>빽빽한 인쇄 배포판. 보고 · 심의 자료를 한 장에 채워 담음. 본문 12pt, 한 장 600자 안팎</div>
+        <div><b>디자인형</b>발표 · 출력 겸용판. 글씨를 키우고 한 장에 한 가지 말, 간지 있음. 본문 16pt, 한 장 260자 안팎</div>
+      </div>
+
+      <div class="gpane on" id="g-form" role="tabpanel" aria-labelledby="gt-form" data-lb>
+        <ul class="gal">
+          <li><figure><a class="shot lb" href="img/samples/ppt/form_cover.webp" data-cap="양식형 · 표지"><img src="img/samples/ppt/form_cover_s.webp" alt="양식형 장표 표지 : 과업명 · 보고 일자 · 발주처와 수행사 자리" loading="lazy" width="640" height="444"></a><figcaption>표지</figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/form_toc.webp" data-cap="양식형 · 목차"><img src="img/samples/ppt/form_toc_s.webp" alt="양식형 장표 목차 : 로마 숫자 장 번호와 쪽 번호" loading="lazy" width="640" height="444"></a><figcaption>목차</figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/form_overview.webp" data-cap="양식형 · 개요 (라벨 · 값 + 위치도)"><img src="img/samples/ppt/form_overview_s.webp" alt="양식형 장표 개요 : 과업명 · 목적 · 기간 · 범위 칸과 위치도 자리" loading="lazy" width="640" height="444"></a><figcaption>개요<span>라벨 · 값 + 위치도</span></figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/form_compare.webp" data-cap="양식형 · 대안 비교"><img src="img/samples/ppt/form_compare_s.webp" alt="양식형 장표 대안 비교 : 1안 2안 3안 표와 선정 결론 띠" loading="lazy" width="640" height="444"></a><figcaption>대안 비교<span>표 + 결론 띠</span></figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/form_issue.webp" data-cap="양식형 · 쟁점 (현황 → 방향 → 결론)"><img src="img/samples/ppt/form_issue_s.webp" alt="양식형 장표 쟁점 : 현황 및 문제점, 검토 방향 두 상자와 결론 띠" loading="lazy" width="640" height="444"></a><figcaption>쟁점<span>현황 → 방향 → 결론</span></figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/form_flow.webp" data-cap="양식형 · 절차 흐름"><img src="img/samples/ppt/form_flow_s.webp" alt="양식형 장표 절차 흐름 : 네 단계 상자와 단계별 유의사항" loading="lazy" width="640" height="444"></a><figcaption>절차 흐름</figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/form_numbers.webp" data-cap="양식형 · 큰 숫자"><img src="img/samples/ppt/form_numbers_s.webp" alt="양식형 장표 큰 숫자 : 지표 세 개와 숫자가 뜻하는 것" loading="lazy" width="640" height="444"></a><figcaption>큰 숫자</figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/form_schedule.webp" data-cap="양식형 · 공정표"><img src="img/samples/ppt/form_schedule_s.webp" alt="양식형 장표 공정표 : 작업별 12개월 막대와 보고 시점" loading="lazy" width="640" height="444"></a><figcaption>공정표</figcaption></figure></li>
+        </ul>
+      </div>
+
+      <div class="gpane" id="g-design" role="tabpanel" aria-labelledby="gt-design" data-lb>
+        <ul class="gal">
+          <li><figure><a class="shot lb" href="img/samples/ppt/design_cover.webp" data-cap="디자인형 · 표지"><img src="img/samples/ppt/design_cover_s.webp" alt="디자인형 장표 표지 : 과업명 · 보고 일자 · 발주처와 수행사 자리" loading="lazy" width="640" height="444"></a><figcaption>표지</figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/design_toc.webp" data-cap="디자인형 · 목차"><img src="img/samples/ppt/design_toc_s.webp" alt="디자인형 장표 목차" loading="lazy" width="640" height="444"></a><figcaption>목차</figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/design_overview.webp" data-cap="디자인형 · 개요 (라벨 · 값 + 위치도)"><img src="img/samples/ppt/design_overview_s.webp" alt="디자인형 장표 개요 : 상자 없이 라벨 · 값 줄과 위치도 자리" loading="lazy" width="640" height="444"></a><figcaption>개요<span>라벨 · 값 + 위치도</span></figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/design_compare.webp" data-cap="디자인형 · 대안 비교"><img src="img/samples/ppt/design_compare_s.webp" alt="디자인형 장표 대안 비교 : 선정안 열을 옅게 칠한 표와 결론 한 줄" loading="lazy" width="640" height="444"></a><figcaption>대안 비교<span>표 + 결론 한 줄</span></figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/design_issue.webp" data-cap="디자인형 · 쟁점 (현황 → 방향 → 결론)"><img src="img/samples/ppt/design_issue_s.webp" alt="디자인형 장표 쟁점 : 현황과 검토 방향 두 단, 결론 한 줄" loading="lazy" width="640" height="444"></a><figcaption>쟁점<span>현황 → 방향 → 결론</span></figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/design_flow.webp" data-cap="디자인형 · 절차 흐름"><img src="img/samples/ppt/design_flow_s.webp" alt="디자인형 장표 절차 흐름 : 번호 붙은 네 단계" loading="lazy" width="640" height="444"></a><figcaption>절차 흐름</figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/design_numbers.webp" data-cap="디자인형 · 큰 숫자"><img src="img/samples/ppt/design_numbers_s.webp" alt="디자인형 장표 큰 숫자 : 크게 쓴 지표 세 개" loading="lazy" width="640" height="444"></a><figcaption>큰 숫자</figcaption></figure></li>
+          <li><figure><a class="shot lb" href="img/samples/ppt/design_schedule.webp" data-cap="디자인형 · 공정표"><img src="img/samples/ppt/design_schedule_s.webp" alt="디자인형 장표 공정표 : 칸 선을 줄인 12개월 막대" loading="lazy" width="640" height="444"></a><figcaption>공정표</figcaption></figure></li>
+        </ul>
+      </div>
+
+      <div class="gpane" id="g-compare" role="tabpanel" aria-labelledby="gt-compare" data-lb>
+        <ul class="pairs">
+          <li><figure class="pair"><figcaption>표지</figcaption><div class="two"><div><a class="shot lb" href="img/samples/ppt/form_cover.webp" data-cap="양식형 · 표지"><img src="img/samples/ppt/form_cover_s.webp" alt="양식형 표지" loading="lazy" width="640" height="444"></a><small>양식형</small></div><div><a class="shot lb" href="img/samples/ppt/design_cover.webp" data-cap="디자인형 · 표지"><img src="img/samples/ppt/design_cover_s.webp" alt="디자인형 표지" loading="lazy" width="640" height="444"></a><small>디자인형</small></div></div></figure></li>
+          <li><figure class="pair"><figcaption>개요</figcaption><div class="two"><div><a class="shot lb" href="img/samples/ppt/form_overview.webp" data-cap="양식형 · 개요"><img src="img/samples/ppt/form_overview_s.webp" alt="양식형 개요" loading="lazy" width="640" height="444"></a><small>양식형</small></div><div><a class="shot lb" href="img/samples/ppt/design_overview.webp" data-cap="디자인형 · 개요"><img src="img/samples/ppt/design_overview_s.webp" alt="디자인형 개요" loading="lazy" width="640" height="444"></a><small>디자인형</small></div></div></figure></li>
+          <li><figure class="pair"><figcaption>대안 비교</figcaption><div class="two"><div><a class="shot lb" href="img/samples/ppt/form_compare.webp" data-cap="양식형 · 대안 비교"><img src="img/samples/ppt/form_compare_s.webp" alt="양식형 대안 비교" loading="lazy" width="640" height="444"></a><small>양식형</small></div><div><a class="shot lb" href="img/samples/ppt/design_compare.webp" data-cap="디자인형 · 대안 비교"><img src="img/samples/ppt/design_compare_s.webp" alt="디자인형 대안 비교" loading="lazy" width="640" height="444"></a><small>디자인형</small></div></div></figure></li>
+          <li><figure class="pair"><figcaption>쟁점</figcaption><div class="two"><div><a class="shot lb" href="img/samples/ppt/form_issue.webp" data-cap="양식형 · 쟁점"><img src="img/samples/ppt/form_issue_s.webp" alt="양식형 쟁점" loading="lazy" width="640" height="444"></a><small>양식형</small></div><div><a class="shot lb" href="img/samples/ppt/design_issue.webp" data-cap="디자인형 · 쟁점"><img src="img/samples/ppt/design_issue_s.webp" alt="디자인형 쟁점" loading="lazy" width="640" height="444"></a><small>디자인형</small></div></div></figure></li>
+          <li><figure class="pair"><figcaption>절차 흐름</figcaption><div class="two"><div><a class="shot lb" href="img/samples/ppt/form_flow.webp" data-cap="양식형 · 절차 흐름"><img src="img/samples/ppt/form_flow_s.webp" alt="양식형 절차 흐름" loading="lazy" width="640" height="444"></a><small>양식형</small></div><div><a class="shot lb" href="img/samples/ppt/design_flow.webp" data-cap="디자인형 · 절차 흐름"><img src="img/samples/ppt/design_flow_s.webp" alt="디자인형 절차 흐름" loading="lazy" width="640" height="444"></a><small>디자인형</small></div></div></figure></li>
+          <li><figure class="pair"><figcaption>큰 숫자</figcaption><div class="two"><div><a class="shot lb" href="img/samples/ppt/form_numbers.webp" data-cap="양식형 · 큰 숫자"><img src="img/samples/ppt/form_numbers_s.webp" alt="양식형 큰 숫자" loading="lazy" width="640" height="444"></a><small>양식형</small></div><div><a class="shot lb" href="img/samples/ppt/design_numbers.webp" data-cap="디자인형 · 큰 숫자"><img src="img/samples/ppt/design_numbers_s.webp" alt="디자인형 큰 숫자" loading="lazy" width="640" height="444"></a><small>디자인형</small></div></div></figure></li>
+        </ul>
+      </div>
+
+      <ul class="types" aria-label="보고 유형 9가지">
+        <li><b>착수보고</b><span>15~25장 · 양식형</span></li>
+        <li><b>중간보고</b><span>20~30장 · 양식형</span></li>
+        <li><b>최종보고</b><span>20~35장 · 양식형</span></li>
+        <li><b>기술심의 · 자문</b><span>15~30장 · 양식형</span></li>
+        <li><b>도로관리심의</b><span>구간마다 3~4장 · 양식형</span></li>
+        <li><b>주민설명회</b><span>8~12장 · 디자인형</span></li>
+        <li><b>업무 · 현안보고</b><span>5~10장 · 양식형</span></li>
+        <li><b>공정보고</b><span>8~15장 · 양식형</span></li>
+        <li><b>제안 · 사업설명</b><span>10~20장 · 디자인형</span></li>
+      </ul>
+      <div class="gal-foot">
+        <a class="btn btn-dark" href="dohwa-ppt-skill.zip" download>장표 스킬 받기 (zip)</a>
+        <p>유형 9가지 × 양식형 · 디자인형 빈 템플릿 18개와 패턴 모음 2개가 들어 있습니다. 오른쪽 숫자는 권장 분량과 스타일입니다.</p>
+      </div>
+    </div>
+
+    <div class="split" role="presentation"></div>
+
+    <div id="gallery-hwpx" data-lb>
+      <div class="gal-head">
+        <div><h3>한글 보고자료 틀</h3><p>HWPX 7종 · 결재란 없음 · □ → ○ → - → ※ 순서</p></div>
+      </div>
+      <ul class="forms">
+        <li><a class="shot lb" href="img/samples/hwpx/brief.webp" data-cap="업무 · 현안보고 (A4 세로)"><img src="img/samples/hwpx/brief_s.webp" alt="업무 · 현안보고 틀 1쪽 : 검토배경 상자, 현황, 문제점 및 검토내용, 향후 추진계획" loading="lazy" width="460" height="651"></a><h4>업무 · 현안보고</h4><p>간부에게 현안을 1~2쪽으로. 검토배경 상자 → 현황 → 문제점 → 향후계획</p></li>
+        <li><a class="shot lb" href="img/samples/hwpx/summary.webp" data-cap="요약보고 · 사업개요 (A4 세로)"><img src="img/samples/hwpx/summary_s.webp" alt="요약보고 틀 1쪽 : 사업개요 표, 위치도 및 시설현황, 사업내용, 사업비" loading="lazy" width="460" height="651"></a><h4>요약보고</h4><p>사업개요 · 위치 · 사업내용 · 사업비 · 효과를 한눈에</p></li>
+        <li><a class="shot lb" href="img/samples/hwpx/progress.webp" data-cap="공정보고(월간) 본문 (A4 세로)"><img src="img/samples/hwpx/progress_s.webp" alt="공정보고 틀 본문 : 과업개요, 공정현황 표, 세부공정표, 금월 추진 및 익월 예정" loading="lazy" width="460" height="651"></a><h4>공정보고(월간)</h4><p>달마다 계획 대비 실적과 다음 달 할 일. 표지 + 본문</p><a class="extra lb" href="img/samples/hwpx/progress_cover.webp" data-cap="공정보고(월간) 표지" data-alt="공정보고 표지 : 위아래 검은 띠 사이 사업명과 공정보고 제목">표지 보기</a></li>
+        <li><a class="shot lb" href="img/samples/hwpx/review.webp" data-cap="검토보고 · 검토서 (A4 세로)"><img src="img/samples/hwpx/review_s.webp" alt="검토보고 틀 1쪽 : 검토 배경 및 목적, 검토 조건, 검토 내용, 검토 결과, 결론 및 건의" loading="lazy" width="460" height="651"></a><h4>검토보고 · 검토서</h4><p>검토 조건 · 내용 · 결과 · 결론 및 건의. 기준 이름 · 조항 · 연도를 적음</p></li>
+        <li class="wide"><a class="shot lb" href="img/samples/hwpx/action.webp" data-cap="검토의견 조치결과서 본문 (A4 가로)"><img src="img/samples/hwpx/action_s.webp" alt="검토의견 조치결과서 틀 본문 : 구분, 검토의견, 조치결과, 반영 · 미반영, 비고 표" loading="lazy" width="640" height="452"></a><h4>검토의견 조치계획 · 조치결과 <span class="label l3">A4 가로</span></h4><p>받은 의견마다 조치결과와 반영여부. 미반영은 사유와 대안을 함께. 표지 + 본문</p><a class="extra lb" href="img/samples/hwpx/action_cover.webp" data-cap="검토의견 조치결과서 표지 (A4 가로)" data-alt="조치결과서 표지 : 상자 안 사업명과 제목, 날짜, 발주처">표지 보기</a></li>
+        <li><a class="shot lb" href="img/samples/hwpx/minutes.webp" data-cap="회의록 (A4 세로)"><img src="img/samples/hwpx/minutes_s.webp" alt="회의록 틀 1쪽 : 과업명 · 일시 · 장소, 참석자와 회의 내용 표" loading="lazy" width="460" height="651"></a><h4>회의록</h4><p>과업명 · 일시 · 장소 · 참석자와 안건별 논의 · 결정</p></li>
+        <li><a class="shot lb" href="img/samples/hwpx/consult.webp" data-cap="협의자료 (A4 세로)"><img src="img/samples/hwpx/consult_s.webp" alt="협의자료 틀 1쪽 : 협의 배경 및 목적, 현황, 협의 요청 사항, 검토 방안" loading="lazy" width="460" height="651"></a><h4>협의자료</h4><p>기관 협의 요청 사항과 근거 법령, 저감 · 대책 방안</p></li>
+      </ul>
+      <div class="gal-foot">
+        <a class="btn btn-dark" href="dohwa-reporting-skill.zip" download>보고서 스킬 받기 (zip)</a>
+        <p>그림은 대체 글꼴로 그린 미리 보기입니다. 한글에서 열면 회사 글꼴(휴먼명조 · HY헤드라인M · 한양중고딕)로 보입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
   <div class="wrap">
     <div class="kicker">도구 묶음</div>
     <h2>실무에서 쓰는 것만 골랐습니다</h2>
@@ -249,7 +606,7 @@
     </table>
     </div>
 
-    <h2 style="margin-top:72px">바탕 프로그램</h2>
+    <h2 style="margin-top:64px;font-size:clamp(24px,3vw,32px)">바탕 프로그램</h2>
     <p class="sub">PowerShell 에 한 줄씩 붙여 넣습니다. 회사 보안 프로그램이 막으면 전산 담당자에게 허용을 요청합니다.</p>
     <div class="copy"><pre>winget install OpenJS.NodeJS.LTS</pre><button type="button">복사</button></div>
     <div class="copy"><pre>winget install Git.Git</pre><button type="button">복사</button></div>
@@ -257,7 +614,7 @@
   </div>
 </section>
 
-<section id="where">
+<section id="where" class="alt">
   <div class="wrap">
     <div class="kicker">도구별 안내</div>
     <h2>같은 묶음, 두는 곳만 다릅니다</h2>
@@ -299,30 +656,6 @@
       <h3>연결 도구</h3>
       <p>Customizations → Installed → MCP Servers 에서 설정 파일을 열고, Claude 탭의 설정과 같은 내용을 <code>mcp_config.json</code> 에 옮겨 적습니다.</p>
     </div>
-  </div>
-</section>
-
-<section id="video" class="alt">
-  <div class="wrap">
-    <div class="kicker">영상 제작</div>
-    <h2>발표 자료에서 영상까지</h2>
-    <p class="sub">쉬운 길부터 씁니다. 5분짜리 영상도 PPT 내보내기 · 화면 녹화 · 내레이션이면 충분합니다.</p>
-    <ol class="steps">
-      <li><h3>콘티와 원고</h3><p>장면 번호 · 화면 · 내레이션 문장 · 길이를 표 한 장으로 먼저 정합니다. 목소리는 원고를 확정한 뒤에 만듭니다.</p></li>
-      <li><h3>화면과 목소리</h3><p>화면은 PowerPoint 내보내기나 녹화로, 내레이션과 실사 컷은 Higgsfield 로 만듭니다. 생성마다 크레딧이 들어 AI 가 먼저 묻습니다.</p></li>
-      <li><h3>편집과 확인</h3><p>ffmpeg 로 이어 붙이고 본판과 가벼운 판을 함께 냅니다. 소리는 사람이 직접 듣고 정합니다.</p></li>
-    </ol>
-    <div class="grid2" style="margin-top:28px">
-      <div class="card"><h3>Higgsfield 연결</h3><p>Claude Desktop → 설정 → 커넥터 → 사용자 지정 커넥터 추가에 아래 주소를 넣고 로그인합니다. 유료 구독이 필요합니다.</p>
-        <div class="copy"><pre>https://mcp.higgsfield.ai/mcp</pre><button type="button">복사</button></div></div>
-      <div class="card"><h3>ffmpeg 설치</h3><p>자르기 · 이어 붙이기 · 용량 맞추기에 씁니다.</p>
-        <div class="copy"><pre>winget install Gyan.FFmpeg</pre><button type="button">복사</button></div></div>
-      <div class="card"><h3>콘티 만들기</h3><p>발표 자료에서 장면 표로</p>
-        <div class="copy say"><pre>〔사업설명.pptx〕 로 3분 영상 콘티를 만들어 줘. 표로 : 장면 번호 / 화면 / 내레이션 문장 / 길이(초). 보는 사람은 발주처 실무자야.</pre><button type="button">복사</button></div></div>
-      <div class="card"><h3>실사 컷</h3><p>요금부터 보고 생성</p>
-        <div class="copy say"><pre>정수장 전경을 드론으로 천천히 지나가는 5초 실사 컷을 만들고 싶어. 프롬프트 초안과 모델 · 해상도별 예상 크레딧을 먼저 보여 줘.</pre><button type="button">복사</button></div></div>
-    </div>
-    <p class="sub" style="margin:28px 0 0">화면에 사업명 · 단가가 찍히지 않게 하고, 사내 도면 · 사진은 외부 생성 서비스에 올리지 않습니다. AI 로 만든 컷에는 「AI 생성 연출 컷」 표시를 넣습니다.</p>
   </div>
 </section>
 
@@ -370,31 +703,28 @@
   </div>
 </section>
 
-<section id="series">
+<section id="video">
   <div class="wrap">
-    <div class="kicker">DOHWA ONE Standard</div>
-    <h2>스킬 9종을 한 묶음으로</h2>
-    <p class="sub">입문 세팅, 실무 어투, 직무별 스킬을 한 저장소에서 판 번호로 관리합니다. 개인의 사용법을 누구나 받아 쓰는 공통 기준으로 옮기는 것이 목적입니다.</p>
-    <div class="scroll">
-    <table class="tbl skills">
-      <thead><tr><th>상태</th><th>스킬</th><th>하는 일</th><th>받기 · 직무</th></tr></thead>
-      <tbody>
-        <tr><td><span class="label l1">1.3.0</span></td><td><b>dohwa-starter</b></td><td>설치 점검 · 안내, 실무 문서 규칙, 첫 사용 예시, 영상 제작 안내</td><td><a href="dohwa-starter-skill.zip" download>zip</a> · 공통</td></tr>
-        <tr><td><span class="label l1">2.5.0</span></td><td><b>civil-engineer-tone</b></td><td>보고서 · 검토의견 · 조치계획 · 공문의 어투 · 용어 · 표기</td><td><a href="civil-engineer-tone-skill.zip" download>zip</a> · 공통</td></tr>
-        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-ppt</b></td><td>장표(PPT) : 보고 유형 9가지 장 구성, 회사 양식 뼈대의 A4 템플릿, 기존 장표 정리</td><td><a href="dohwa-ppt-skill.zip" download>zip</a> · 공통</td></tr>
-        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-pm</b></td><td>과업 범위, 공정표 · 공정보고, 회의록, 조치사항 추적</td><td><a href="dohwa-pm-skill.zip" download>zip</a> · PM</td></tr>
-        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-design-review</b></td><td>설계기준 검토, 계산서 검산, 도면 대조, GIS</td><td><a href="dohwa-design-review-skill.zip" download>zip</a> · 설계</td></tr>
-        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-quantity-cost</b></td><td>내역서 검산, 수량 대조, 불일치 탐지</td><td><a href="dohwa-quantity-cost-skill.zip" download>zip</a> · 수량 · 내역</td></tr>
-        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-reporting</b></td><td>목차, 장 초안, 표 · 본문 정합성, 의견 반영</td><td><a href="dohwa-reporting-skill.zip" download>zip</a> · 보고서</td></tr>
-        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-qa</b></td><td>성과품 체크리스트, 출처 검증, 변경이력</td><td><a href="dohwa-qa-skill.zip" download>zip</a> · 품질관리</td></tr>
-        <tr><td><span class="label l3">초안</span></td><td><b>dohwa-dev-support</b></td><td>요구사항, 코드 검토, 시험, 배포 문서</td><td><a href="dohwa-dev-support-skill.zip" download>zip</a> · 개발지원</td></tr>
-      </tbody>
-    </table>
+    <div class="kicker">영상 제작</div>
+    <h2>발표 자료에서 영상까지</h2>
+    <p class="sub">쉬운 길부터 씁니다. 5분짜리 영상도 PPT 내보내기 · 화면 녹화 · 내레이션이면 충분합니다.</p>
+    <ol class="steps">
+      <li><h3>콘티와 원고</h3><p>장면 번호 · 화면 · 내레이션 문장 · 길이를 표 한 장으로 먼저 정합니다. 목소리는 원고를 확정한 뒤에 만듭니다.</p></li>
+      <li><h3>화면과 목소리</h3><p>화면은 PowerPoint 내보내기나 녹화로, 내레이션과 실사 컷은 Higgsfield 로 만듭니다. 생성마다 크레딧이 들어 AI 가 먼저 묻습니다.</p></li>
+      <li><h3>편집과 확인</h3><p>ffmpeg 로 이어 붙이고 본판과 가벼운 판을 함께 냅니다. 소리는 사람이 직접 듣고 정합니다.</p></li>
+    </ol>
+    <div class="grid2" style="margin-top:28px">
+      <div class="card"><h3>Higgsfield 연결</h3><p>Claude Desktop → 설정 → 커넥터 → 사용자 지정 커넥터 추가에 아래 주소를 넣고 로그인합니다. 유료 구독이 필요합니다.</p>
+        <div class="copy"><pre>https://mcp.higgsfield.ai/mcp</pre><button type="button">복사</button></div></div>
+      <div class="card"><h3>ffmpeg 설치</h3><p>자르기 · 이어 붙이기 · 용량 맞추기에 씁니다.</p>
+        <div class="copy"><pre>winget install Gyan.FFmpeg</pre><button type="button">복사</button></div></div>
+      <div class="card"><h3>콘티 만들기</h3><p>발표 자료에서 장면 표로</p>
+        <div class="copy say"><pre>〔사업설명.pptx〕 로 3분 영상 콘티를 만들어 줘. 표로 : 장면 번호 / 화면 / 내레이션 문장 / 길이(초). 보는 사람은 발주처 실무자야.</pre><button type="button">복사</button></div></div>
+      <div class="card"><h3>실사 컷</h3><p>요금부터 보고 생성</p>
+        <div class="copy say"><pre>정수장 전경을 드론으로 천천히 지나가는 5초 실사 컷을 만들고 싶어. 프롬프트 초안과 모델 · 해상도별 예상 크레딧을 먼저 보여 줘.</pre><button type="button">복사</button></div></div>
     </div>
-    <div class="cta" style="margin-top:24px">
-      <a class="btn btn-dark" href="dohwa-one-standard-skills.zip" download>전체 스킬 한꺼번에 받기 (zip)</a>
-    </div>
-    <p class="sub" style="margin:16px 0 0">하나씩 받은 zip 은 스킬 올리기에서 고르고, 전체 zip 은 스킬 폴더에 풀면 폴더 9개가 나옵니다. 「초안」 은 형식 검사만 통과했고 실제 업무 자료로 시험하지 않았습니다.</p>
+    <p class="sub" style="margin:28px 0 0">화면에 사업명 · 단가가 찍히지 않게 하고, 사내 도면 · 사진은 외부 생성 서비스에 올리지 않습니다. AI 로 만든 컷에는 「AI 생성 연출 컷」 표시를 넣습니다.</p>
+
     <ul class="docs">
       <li><a href="https://github.com/ktr218/dohwa-starter/blob/main/policies/security.md">보안 · 품질 기준</a><span>자료 반출 · 인증정보 · 결과 검증 · 위험 작업</span></li>
       <li><a href="https://github.com/ktr218/dohwa-starter/blob/main/policies/tool-review.md">외부 도구 설치 전 검토</a><span>확인할 것 7가지와 검토 기록. 지금은 모두 검토 전</span></li>
@@ -426,6 +756,13 @@
   </div>
 </footer>
 
+<div class="viewer" id="lb" role="dialog" aria-modal="true" aria-label="그림 크게 보기" hidden>
+  <button type="button" class="x" data-act="close">닫기 (Esc)</button>
+  <button type="button" class="prev" data-act="prev" aria-label="이전 그림">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption><b id="lb-cap"></b><span id="lb-n"></span></figcaption></figure>
+  <button type="button" class="next" data-act="next" aria-label="다음 그림">›</button>
+</div>
+
 <script>
 (function(){
   // 복사 버튼
@@ -436,13 +773,61 @@
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else{fallback()}
     function fallback(){var t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(_){ }document.body.removeChild(t)}
   });
-  // 탭
-  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
-  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on?"true":"false");x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).classList.toggle("on",on)})}
-  tabs.forEach(function(t,i){
-    t.addEventListener("click",function(){pick(t)});
-    t.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()});
+
+  // 탭 (탭 묶음마다 따로)
+  [].forEach.call(document.querySelectorAll('[role="tablist"]'),function(list){
+    var tabs=[].slice.call(list.querySelectorAll('[role="tab"]'));
+    function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on?"true":"false");x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).classList.toggle("on",on)})}
+    tabs.forEach(function(t,i){
+      t.tabIndex=t.getAttribute("aria-selected")==="true"?0:-1;
+      t.addEventListener("click",function(){pick(t)});
+      t.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()});
+    });
   });
+
+  // 직무로 거르기
+  var chips=[].slice.call(document.querySelectorAll(".chips button")), cards=[].slice.call(document.querySelectorAll(".sk"));
+  chips.forEach(function(c){c.addEventListener("click",function(){
+    var f=c.getAttribute("data-f");
+    chips.forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false")});
+    cards.forEach(function(k){k.hidden=!(f==="all"||k.getAttribute("data-role")===f)});
+  })});
+
+  // 크게 보기
+  var lb=document.getElementById("lb"), img=document.getElementById("lb-img"), cap=document.getElementById("lb-cap"), num=document.getElementById("lb-n");
+  var items=[], cur=0, back=null;
+  function show(){
+    var a=items[cur], t=a.querySelector("img");
+    img.src=a.getAttribute("href"); img.alt=t?t.alt:(a.getAttribute("data-alt")||"");
+    cap.textContent=a.getAttribute("data-cap")||img.alt;
+    num.textContent=items.length>1?(cur+1)+" / "+items.length:"";
+  }
+  function open(a){
+    var g=a.closest("[data-lb]");
+    items=[].slice.call(g.querySelectorAll("a.lb")).filter(function(x){return x.offsetParent!==null});
+    cur=Math.max(0,items.indexOf(a)); back=a; show();
+    lb.hidden=false; document.body.style.overflow="hidden"; lb.querySelector(".x").focus();
+  }
+  function close(){lb.hidden=true; document.body.style.overflow=""; img.removeAttribute("src"); if(back) back.focus()}
+  function go(d){cur=(cur+d+items.length)%items.length; show()}
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a.lb"); if(a){e.preventDefault(); open(a); return}
+    if(lb.hidden) return;
+    var b=e.target.closest("[data-act]");
+    if(b){var act=b.getAttribute("data-act"); if(act==="close")close(); else go(act==="next"?1:-1); return}
+    if(e.target===lb||e.target.tagName==="FIGURE") close();
+  });
+  document.addEventListener("keydown",function(e){
+    if(lb.hidden) return;
+    if(e.key==="Escape"){e.preventDefault();close()}
+    else if(e.key==="ArrowRight"){e.preventDefault();go(1)}
+    else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}
+    else if(e.key==="Tab"){
+      var f=[].slice.call(lb.querySelectorAll("button")), i=f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+    }
+  });
+
   // 설정 예시는 스킬에 든 파일을 그대로 보여 준다
   var pre=document.getElementById("cfg-json");
   fetch("mcp_config_example.json").then(function(r){return r.text()}).then(function(t){pre.textContent=t.trim()}).catch(function(){pre.textContent="예시 파일 받기 링크를 눌러 내용을 확인하세요."});
