@@ -153,7 +153,16 @@
     section{padding:64px 0}
     .hero{padding:112px 0 64px}
     .top nav{display:none}
-    .tbl td:first-child{white-space:normal}
+    .tbl thead{display:none}
+    .tbl,.tbl tbody{display:block}
+    .tbl tr{display:block;padding:18px 20px;border-bottom:1px solid var(--line)}
+    .tbl tr:last-child{border-bottom:0}
+    .tbl td{display:block;padding:0;border:0}
+    .tbl td:nth-child(2){font-size:19px;margin:8px 0 2px}
+    .tbl td:nth-child(4){font-size:14.5px;color:var(--muted);margin-top:4px}
+    .tbl td:nth-child(4)::before{content:"준비물 : "}
+    .pane{padding:24px 18px}
+    .copy pre{padding:44px 16px 14px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
