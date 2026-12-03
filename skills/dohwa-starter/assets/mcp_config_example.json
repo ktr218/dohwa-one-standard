@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "kordoc": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "-p", "kordoc", "kordoc-mcp"]
+    },
+    "hwp-file": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "hwp-mcp"]
+    },
+    "korean-law-mcp": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "korean-law-mcp"],
+      "env": {
+        "LAW_OC": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Codex 연결 도구 설정 예시
+# 아래 내용을 %USERPROFILE%\.codex\config.toml 끝에 덧붙인다(먼저 파일을 복사해 둘 것).
+# 이미 같은 이름의 [mcp_servers.○○] 가 있으면 덧붙이지 않는다.
+
+[mcp_servers.kordoc]
+command = "cmd"
+args = ["/c", "npx", "-y", "-p", "kordoc", "kordoc-mcp"]
+startup_timeout_sec = 120
+
+[mcp_servers.hwp-file]
+command = "cmd"
+args = ["/c", "npx", "-y", "hwp-mcp"]
+startup_timeout_sec = 120
+
+[mcp_servers.korean-law-mcp]
+command = "cmd"
+args = ["/c", "npx", "-y", "korean-law-mcp"]
+startup_timeout_sec = 120
+
+[mcp_servers.korean-law-mcp.env]
+LAW_OC = ""
