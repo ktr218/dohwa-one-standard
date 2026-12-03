@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - name: python-pptx (장표 만들기 시험용)
+        run: python -m pip install --quiet python-pptx
       - name: Unit tests
         env:
           PYTHONIOENCODING: utf-8

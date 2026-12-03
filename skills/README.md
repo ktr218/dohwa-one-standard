@@ -6,6 +6,7 @@ DOHWA ONE Standard 의 스킬 목록이다. 스킬 하나는 폴더 하나이고
 |---|---|---|---|---|
 | [dohwa-starter](dohwa-starter/SKILL.md) | 공통 | 설치 점검 · 안내, 실무 문서 규칙, 첫 사용 예시, 영상 제작 안내 | 1.3.0 | 한 PC 에서 확인 |
 | [civil-engineer-tone](civil-engineer-tone/SKILL.md) | 공통 | 보고서 · 장표 · 검토의견 · 조치계획 · 공문의 어투 · 용어 · 표기 작성 · 윤문 · 점검 | 2.5.0 | 원본 저장소에서 시험 |
+| [dohwa-ppt](dohwa-ppt/SKILL.md) | 공통 | 장표(PPT) 만들기 · 정리 : 보고 유형 9가지 장 구성, 양식형 · 디자인형 템플릿 18개, 장표 점검 | 0.1.0 | 초안 |
 | [dohwa-pm](dohwa-pm/SKILL.md) | PM | 과업 범위 정리, 업무계획 · 공정표, 공정보고, 외주 관리, 회의록, 조치사항 추적 | 0.1.0 | 초안 |
 | [dohwa-design-review](dohwa-design-review/SKILL.md) | 설계 | 설계기준 검토, 계산서 검산, 수리계산 초안, 도면 · 계산서 대조, GIS 기초 처리 | 0.1.0 | 초안 |
 | [dohwa-quantity-cost](dohwa-quantity-cost/SKILL.md) | 수량 · 내역 | 내역서 검산, 수량산출서 검토, 문서 간 수량 대조, 변경 전후 비교 | 0.1.0 | 초안 |
@@ -21,6 +22,7 @@ DOHWA ONE Standard 의 스킬 목록이다. 스킬 하나는 폴더 하나이고
 ## 서로 맡는 일
 
 - 문서 형식(HWPX · 기호 · 단위)은 `dohwa-starter`, 문장의 어투 · 용어는 `civil-engineer-tone` 이 맡는다. 직무별 스킬은 이를 되풀이해 적지 않고 따른다.
+- 장표(PPT)의 틀 · 장 구성은 `dohwa-ppt`, 한글 보고자료의 종류 · 기본 구성은 `dohwa-reporting` 의 `references/report-forms.md` 가 맡는다.
 - 설계 내용은 `dohwa-design-review`, 내역은 `dohwa-quantity-cost`, 보고서 구조 · 정합성은 `dohwa-reporting` 이 맡고, `dohwa-qa` 는 납품 전에 빠진 점검이 없는지 모아서 본다.
 
 ## civil-engineer-tone 사본

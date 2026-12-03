@@ -68,6 +68,7 @@ DOHWA ONE Standard 묶음에는 이 스킬 말고도 아래 스킬이 있다. �
 | 일 | 스킬 |
 |---|---|
 | 문장의 어투 · 용어 다듬기, AI 말투 점검 | `civil-engineer-tone` |
+| 장표(PPT) 만들기 · 템플릿 고르기 · 기존 장표 정리 | `dohwa-ppt` |
 | 공정표 · 공정보고 · 회의록 · 조치사항 | `dohwa-pm` |
 | 설계기준 검토 · 계산서 검산 · 도면 대조 · GIS | `dohwa-design-review` |
 | 내역서 · 수량산출서 검토와 대조 | `dohwa-quantity-cost` |

@@ -1,0 +1,218 @@
+{
+  "styles": {
+    "form": {"name": "양식형", "size": "A4 가로(27.5×19.05cm)", "divider": false, "use": "인쇄해서 나눠 주는 보고 · 심의 자료. 한 장에 내용을 채워 담는다."},
+    "design": {"name": "디자인형", "size": "16:9(33.87×19.05cm)", "divider": true, "use": "화면에 띄워 발표하는 자료. 한 장에 한 가지 말만 크게 담는다."}
+  },
+  "types": [
+    {
+      "key": "kickoff", "name": "착수보고", "kind": "착수보고", "pages": "15~25장", "style": "form",
+      "when": "과업을 시작하며 발주처에 과업 이해 · 수행 방법 · 일정을 보고할 때",
+      "chapters": [
+        {"title": "과업의 개요", "slides": [
+          {"t": "과업의 개요", "p": "overview"},
+          {"t": "과업의 배경 및 목적", "p": "split"}
+        ]},
+        {"title": "현황 및 관련계획 검토", "slides": [
+          {"t": "시설 현황", "p": "tablefig"},
+          {"t": "관련계획 검토", "p": "table"},
+          {"t": "문제점 및 개선 방향", "p": "issue"}
+        ]},
+        {"title": "중점 검토사항", "slides": [
+          {"t": "중점 검토사항 1", "p": "issue"},
+          {"t": "중점 검토사항 2", "p": "compare"}
+        ]},
+        {"title": "과업수행계획", "slides": [
+          {"t": "과업수행 조직", "p": "org"},
+          {"t": "과업수행 절차", "p": "flow"},
+          {"t": "세부 수행 방법", "p": "bullets2"}
+        ]},
+        {"title": "추진일정 및 협조 요청", "slides": [
+          {"t": "예정공정표", "p": "schedule"},
+          {"t": "협조 요청사항", "p": "request"}
+        ]}
+      ]
+    },
+    {
+      "key": "interim", "name": "중간보고", "kind": "중간보고", "pages": "20~30장", "style": "form",
+      "when": "조사 · 검토 결과를 보고하고 발주처의 결정을 받아야 할 때",
+      "chapters": [
+        {"title": "과업의 개요", "slides": [
+          {"t": "과업의 개요", "p": "overview"},
+          {"t": "그간 추진 경위", "p": "table"}
+        ]},
+        {"title": "조사 및 분석 결과", "slides": [
+          {"t": "현황 조사 결과", "p": "tablefig"},
+          {"t": "분석 결과 요약", "p": "numbers"}
+        ]},
+        {"title": "주요 검토 결과", "slides": [
+          {"t": "대안 비교", "p": "compare"},
+          {"t": "선정안 계획", "p": "split"},
+          {"t": "개략 사업비", "p": "table"}
+        ]},
+        {"title": "현안 및 결정 요청사항", "slides": [
+          {"t": "현안사항", "p": "issue"},
+          {"t": "결정 요청사항", "p": "request"}
+        ]},
+        {"title": "향후 계획", "slides": [
+          {"t": "향후 추진일정", "p": "schedule"}
+        ]}
+      ]
+    },
+    {
+      "key": "final", "name": "최종보고", "kind": "최종보고", "pages": "20~35장", "style": "form",
+      "when": "과업 성과를 종합해 보고할 때",
+      "chapters": [
+        {"title": "과업의 개요", "slides": [
+          {"t": "과업의 개요", "p": "overview"},
+          {"t": "과업의 핵심 성과", "p": "numbers"}
+        ]},
+        {"title": "지표 및 계획기준", "slides": [
+          {"t": "계획 지표", "p": "table"},
+          {"t": "적용 기준", "p": "table"}
+        ]},
+        {"title": "시설계획", "slides": [
+          {"t": "시설계획 총괄", "p": "tablefig"},
+          {"t": "분야별 시설계획 1", "p": "split"},
+          {"t": "분야별 시설계획 2", "p": "split"}
+        ]},
+        {"title": "사업비 및 재원계획", "slides": [
+          {"t": "총사업비", "p": "table"},
+          {"t": "단계별 투자계획", "p": "schedule"}
+        ]},
+        {"title": "시행효과 및 향후 일정", "slides": [
+          {"t": "사업 시행효과", "p": "numbers"},
+          {"t": "향후 추진일정", "p": "flow"}
+        ]}
+      ]
+    },
+    {
+      "key": "review", "name": "기술심의 · 자문", "kind": "기술심의 설명자료", "pages": "15~30장 + 조치계획", "style": "form",
+      "when": "건설기술심의 · 설계자문 · 공법심의 위원에게 설계 내용을 설명할 때",
+      "chapters": [
+        {"title": "과업의 개요", "slides": [
+          {"t": "과업의 개요", "p": "overview"}
+        ]},
+        {"title": "현황", "slides": [
+          {"t": "시설 및 주변 현황", "p": "tablefig"}
+        ]},
+        {"title": "주요 검토사항", "slides": [
+          {"t": "전체 계획 평면", "p": "figure"},
+          {"t": "공법 비교", "p": "compare"},
+          {"t": "주요 자재 검토", "p": "compare"},
+          {"t": "시공 중 안전 · 교통 대책", "p": "bullets2"}
+        ]},
+        {"title": "공사기간 및 사업비", "slides": [
+          {"t": "공사기간 산정", "p": "schedule"},
+          {"t": "소요 사업비", "p": "table"}
+        ]},
+        {"title": "사전검토 의견 조치계획", "slides": [
+          {"t": "사전검토 의견 조치계획", "p": "action"}
+        ]}
+      ]
+    },
+    {
+      "key": "road", "name": "도로관리심의", "kind": "도로관리심의회 심의자료", "pages": "구간마다 3~4장", "style": "form",
+      "when": "도로 굴착 · 점용을 위해 도로관리심의회에 낼 때. 기관이 준 서식이 있으면 그 서식이 먼저다",
+      "chapters": [
+        {"title": "사업계획", "slides": [
+          {"t": "사업 개요", "p": "overview"},
+          {"t": "위치도", "p": "figure"}
+        ]},
+        {"title": "구간별 추진계획", "slides": [
+          {"t": "1구간 위성사진 및 현장사진", "p": "photos"},
+          {"t": "1구간 굴착 및 복구계획", "p": "tablefig"},
+          {"t": "1구간 지하시설물 매설 현황", "p": "tablefig"},
+          {"t": "표준단면도", "p": "figure"}
+        ]},
+        {"title": "교통처리 및 안전대책", "slides": [
+          {"t": "교통처리계획", "p": "split"}
+        ]},
+        {"title": "관계기관 사전협의", "slides": [
+          {"t": "관계기관 사전협의 결과", "p": "action"}
+        ]}
+      ]
+    },
+    {
+      "key": "resident", "name": "주민설명회", "kind": "주민설명회 자료", "pages": "8~12장", "style": "design",
+      "when": "주민에게 사업 내용 · 공사 일정 · 불편 대책을 알릴 때. 전문 용어를 풀어 쓴다",
+      "chapters": [
+        {"title": "사업 소개", "slides": [
+          {"t": "어떤 사업인가", "p": "overview"},
+          {"t": "무엇이 달라지나", "p": "numbers"}
+        ]},
+        {"title": "공사 내용", "slides": [
+          {"t": "공사 구간", "p": "figure"},
+          {"t": "공사 순서", "p": "flow"},
+          {"t": "공사 일정", "p": "schedule"}
+        ]},
+        {"title": "불편 대책과 협조 요청", "slides": [
+          {"t": "공사 중 불편과 대책", "p": "bullets2"},
+          {"t": "협조 요청 및 문의처", "p": "request"}
+        ]}
+      ]
+    },
+    {
+      "key": "brief", "name": "업무 · 현안보고", "kind": "업무보고", "pages": "5~10장", "style": "form",
+      "when": "발주처 간부 · 사내 임원에게 현안과 결정할 것을 짧게 보고할 때. 결론이 먼저다",
+      "chapters": [
+        {"title": "보고 요지", "slides": [
+          {"t": "보고 요지", "p": "request"}
+        ]},
+        {"title": "현황", "slides": [
+          {"t": "사업 개요 및 추진 현황", "p": "overview"}
+        ]},
+        {"title": "현안사항", "slides": [
+          {"t": "현안 1", "p": "issue"},
+          {"t": "대안 검토", "p": "compare"}
+        ]},
+        {"title": "요청사항 및 일정", "slides": [
+          {"t": "결정 요청사항 및 향후 일정", "p": "flow"}
+        ]}
+      ]
+    },
+    {
+      "key": "progress", "name": "공정보고", "kind": "공정보고", "pages": "8~15장", "style": "form",
+      "when": "월간 · 분기 공정회의에서 계획 대비 진행과 다음 달 할 일을 보고할 때",
+      "chapters": [
+        {"title": "과업의 개요", "slides": [
+          {"t": "과업의 개요", "p": "overview"}
+        ]},
+        {"title": "그간 추진 경위", "slides": [
+          {"t": "그간 추진 경위", "p": "table"}
+        ]},
+        {"title": "공정 현황", "slides": [
+          {"t": "계획 대비 공정", "p": "numbers"},
+          {"t": "분야별 공정표", "p": "schedule"}
+        ]},
+        {"title": "금회 수행 내용", "slides": [
+          {"t": "금회 수행 내용", "p": "split"}
+        ]},
+        {"title": "차회 계획 및 현안", "slides": [
+          {"t": "차회 수행 계획", "p": "table"},
+          {"t": "현안 및 협조 요청", "p": "request"}
+        ]}
+      ]
+    },
+    {
+      "key": "proposal", "name": "제안 · 사업설명", "kind": "사업설명", "pages": "10~20장", "style": "design",
+      "when": "기술제안 발표, 사업설명회, 사내 · 외부 행사 발표처럼 듣는 사람을 설득해야 할 때",
+      "chapters": [
+        {"title": "사업의 이해", "slides": [
+          {"t": "이 사업의 핵심", "p": "numbers"},
+          {"t": "현황과 과제", "p": "split"}
+        ]},
+        {"title": "수행 전략", "slides": [
+          {"t": "핵심 과제와 해법", "p": "compare"},
+          {"t": "수행 절차", "p": "flow"}
+        ]},
+        {"title": "조직 및 일정", "slides": [
+          {"t": "수행 조직", "p": "org"},
+          {"t": "추진 일정", "p": "schedule"}
+        ]},
+        {"title": "기대효과", "slides": [
+          {"t": "기대효과", "p": "numbers"}
+        ]}
+      ]
+    }
+  ]
+}
