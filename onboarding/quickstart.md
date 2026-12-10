@@ -4,8 +4,8 @@
 
 들어 있는 것
 
-- 스킬 zip : https://ktr218.github.io/dohwa-starter/dohwa-starter-skill.zip (풀면 `dohwa-starter` 폴더가 나옴)
-- 안내 사이트 : https://ktr218.github.io/dohwa-starter/
+- 스킬 zip : https://ktr218.github.io/dohwa-one-standard/dohwa-starter-skill.zip (풀면 `dohwa-starter` 폴더가 나옴)
+- 안내 사이트 : https://ktr218.github.io/dohwa-one-standard/
 - 아래에서 `dohwa-starter\` 는 zip 을 푼 폴더를 가리킨다(저장소에서는 `skills\dohwa-starter\`).
 - 막히면 [FAQ](faq.md), 지킬 기준은 [보안 · 품질 기준](../policies/security.md)
 
@@ -33,7 +33,7 @@ Claude 가 점검 스크립트를 돌려 무엇이 있고 없는지 표로 보�
 
 입문 세팅 말고도 실무 어투, PM, 설계 검토, 수량 · 내역, 보고서, 품질관리, 개발지원 스킬이 있다.
 
-- 한꺼번에 : https://ktr218.github.io/dohwa-starter/dohwa-one-standard-skills.zip 을 받아 `C:\Users\〔내 계정〕\.claude\skills\` 에 푼다.
+- 한꺼번에 : https://ktr218.github.io/dohwa-one-standard/dohwa-one-standard-skills.zip 을 받아 `C:\Users\〔내 계정〕\.claude\skills\` 에 푼다.
 - 하나씩 : 안내 사이트의 스킬 목록에서 필요한 것만 받아 스킬 올리기에서 고른다.
 - 직무별 스킬은 초안이다. 결과를 꼭 확인하고, 이상한 점은 알려 준다.
 

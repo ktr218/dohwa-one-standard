@@ -4,7 +4,7 @@
 
 > ## 가장 쉬운 시작 (30분)
 >
-> 1. **[안내 사이트 열기](https://ktr218.github.io/dohwa-starter/)** → **스킬 받기 (zip)**
+> 1. **[안내 사이트 열기](https://ktr218.github.io/dohwa-one-standard/)** → **스킬 받기 (zip)**
 > 2. Claude Desktop 설정의 스킬 올리기에서 받은 zip 을 고릅니다.
 > 3. 채팅창에 `도화 입문 세팅 점검해 줘` 라고 보냅니다.
 >
@@ -30,8 +30,8 @@
 
 받는 법
 
-- 하나씩 : `https://ktr218.github.io/dohwa-starter/<스킬 이름>-skill.zip` 을 받아 Claude Desktop 설정의 스킬 올리기에서 고릅니다.
-- 한꺼번에 : [dohwa-one-standard-skills.zip](https://ktr218.github.io/dohwa-starter/dohwa-one-standard-skills.zip) 을 받아 스킬 폴더(`%USERPROFILE%\.claude\skills\` 등)에 풉니다. 스킬 폴더 9개가 나옵니다.
+- 하나씩 : `https://ktr218.github.io/dohwa-one-standard/<스킬 이름>-skill.zip` 을 받아 Claude Desktop 설정의 스킬 올리기에서 고릅니다.
+- 한꺼번에 : [dohwa-one-standard-skills.zip](https://ktr218.github.io/dohwa-one-standard/dohwa-one-standard-skills.zip) 을 받아 스킬 폴더(`%USERPROFILE%\.claude\skills\` 등)에 풉니다. 스킬 폴더 9개가 나옵니다.
 
 ## 장표 템플릿 고르기
 
