@@ -22,7 +22,7 @@
 | [dohwa-pm](skills/dohwa-pm/SKILL.md) | PM | 과업 범위, 공정표 · 공정보고, 회의록, 조치사항 추적 | 초안 0.1.0 |
 | [dohwa-design-review](skills/dohwa-design-review/SKILL.md) | 설계 | 설계기준 검토, 계산서 검산, 도면 대조, GIS | 초안 0.1.0 |
 | [dohwa-quantity-cost](skills/dohwa-quantity-cost/SKILL.md) | 수량 · 내역 | 내역서 검산, 수량 대조, 불일치 탐지 | 초안 0.1.0 |
-| [dohwa-reporting](skills/dohwa-reporting/SKILL.md) | 보고서 | 목차, 장 초안, 표 · 본문 정합성, 의견 반영 | 초안 0.1.0 |
+| [dohwa-reporting](skills/dohwa-reporting/SKILL.md) | 보고서 | 목차, 장 초안, 표 · 본문 정합성, 보고자료 한글 틀 23개(A · B · C 3형 · 설계VE 별지), 표지 틀 13종(세로 · 가로 · A3 도면 · 책등 · 라벨 · CD), 심의 · 검토의견 점검표 | 초안 0.3.0 |
 | [dohwa-qa](skills/dohwa-qa/SKILL.md) | 품질관리 | 성과품 체크리스트, 출처 검증, 변경이력 | 초안 0.1.0 |
 | [dohwa-dev-support](skills/dohwa-dev-support/SKILL.md) | 개발지원 | 요구사항, 코드 검토, 시험, 배포 문서 | 초안 0.1.0 |
 
@@ -64,19 +64,22 @@
 
 ### 보고자료 틀
 
-한글(HWPX)로 내는 짧은 보고자료의 뼈대입니다. 회사 공식 양식이 아니라 양식이 없을 때 쓰는 틀입니다. `skills/dohwa-reporting/assets/forms/` 에 있습니다.
+한글(HWPX)로 내는 보고자료의 뼈대입니다. 회사 보고자료 양식을 따라 7종 × A · B · C 3형(21개)과 설계VE 별지 2종을 `skills/dohwa-reporting/assets/forms/` 에 두었습니다. 발주처 서식이 정해진 자료는 그 서식을 씁니다.
 
-| 자료 | 파일 |
-|---|---|
-| 업무보고 · 현안보고 | [brief](skills/dohwa-reporting/assets/forms/brief.hwpx) |
-| 요약보고 | [summary](skills/dohwa-reporting/assets/forms/summary.hwpx) |
-| 공정보고(월간) | [progress](skills/dohwa-reporting/assets/forms/progress.hwpx) |
-| 검토보고 · 검토서 | [review](skills/dohwa-reporting/assets/forms/review.hwpx) |
-| 검토의견 조치계획 · 조치결과 | [action](skills/dohwa-reporting/assets/forms/action.hwpx) |
-| 회의록 | [minutes](skills/dohwa-reporting/assets/forms/minutes.hwpx) |
-| 협의자료 | [consult](skills/dohwa-reporting/assets/forms/consult.hwpx) |
+| 자료 | A형 (기본) | B형 | C형 |
+|---|---|---|---|
+| 업무보고 · 현안보고 | [brief](skills/dohwa-reporting/assets/forms/brief.hwpx) 보고서형 | [brief_b](skills/dohwa-reporting/assets/forms/brief_b.hwpx) 한 장 보고형 | [brief_c](skills/dohwa-reporting/assets/forms/brief_c.hwpx) 표지 + 본문형 |
+| 요약보고 | [summary](skills/dohwa-reporting/assets/forms/summary.hwpx) 남색 막대 | [summary_b](skills/dohwa-reporting/assets/forms/summary_b.hwpx) 파랑 띠형 | [summary_c](skills/dohwa-reporting/assets/forms/summary_c.hwpx) 표지형 |
+| 공정보고(월간) | [progress](skills/dohwa-reporting/assets/forms/progress.hwpx) 표지 + 전체 | [progress_b](skills/dohwa-reporting/assets/forms/progress_b.hwpx) 한 장형 | [progress_c](skills/dohwa-reporting/assets/forms/progress_c.hwpx) 9칸 공정현황형 |
+| 검토보고 · 검토서 | [review](skills/dohwa-reporting/assets/forms/review.hwpx) Ⅰ 막대 보고서형 | [review_b](skills/dohwa-reporting/assets/forms/review_b.hwpx) 붙임형 | [review_c](skills/dohwa-reporting/assets/forms/review_c.hwpx) 한 장 표 검토형(가로) |
+| 검토의견 조치계획 · 결과 | [action](skills/dohwa-reporting/assets/forms/action.hwpx) 재원협의형(가로) | [action_b](skills/dohwa-reporting/assets/forms/action_b.hwpx) 보완사항형 | [action_c](skills/dohwa-reporting/assets/forms/action_c.hwpx) 건설기술심의형(가로) |
+| 회의록 | [minutes](skills/dohwa-reporting/assets/forms/minutes.hwpx) 머리 항목 + 표 | [minutes_b](skills/dohwa-reporting/assets/forms/minutes_b.hwpx) 한 장 표 양식 | [minutes_c](skills/dohwa-reporting/assets/forms/minutes_c.hwpx) 공동업무 착수 회의록 |
+| 협의자료 | [consult](skills/dohwa-reporting/assets/forms/consult.hwpx) Ⅰ 막대 본문형 | [consult_b](skills/dohwa-reporting/assets/forms/consult_b.hwpx) 현장사진형 | [consult_c](skills/dohwa-reporting/assets/forms/consult_c.hwpx) 인허가 담당기관표(가로) |
+| 설계VE 별지(가로) | [ve4](skills/dohwa-reporting/assets/forms/ve4.hwpx) 별지 제4호 서식 | [ve11](skills/dohwa-reporting/assets/forms/ve11.hwpx) 별지 제11호 서식 | - |
 
-- 틀은 그림으로 바꾼 1쪽만 확인했습니다. 한글 프로그램에서 연 모양은 아직 확인하지 못했습니다.
+- 심의 · 검토 단계별 조치서 틀 대응과 검토의견 점검표 안내 : [review-comments.md](skills/dohwa-reporting/references/review-comments.md)
+- 성과품 · 도면 · 책등 · 라벨 · CD 표지 틀 13종(`skills/dohwa-reporting/assets/covers/`) 안내 : [covers.md](skills/dohwa-reporting/references/covers.md)
+- 틀은 한글 프로그램에서 연 모양을 모두 확인하지는 못했습니다.
 
 ## 폴더
 

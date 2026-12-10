@@ -1,5 +1,17 @@
 # 변경 이력
 
+## 1.6.0 (2026-12-10)
+
+보고자료 한글 틀 A · B · C 3형 다양화, 설계VE 별지 서식, 검토의견 점검표 추가.
+
+- `dohwa-reporting` 0.3.0 :
+  - 보고자료 한글(HWPX) 틀 7종을 A · B · C 3형(21개)으로 확장 : 업무보고(보고서형 · 한 장 보고형 · 표지형), 사업 요약(남색 막대 · 파랑 띠형 · 표지형), 월간 공정보고(전체형 · 한 장형 · 9칸 공정현황형), 검토보고(보고서형 · 붙임형 · 한 장 표 검토형), 조치계획 · 결과서(재원협의형 · 보완사항형 · 건설기술심의형), 회의록(기본형 · 한 장 표 양식 · 공동업무 착수 회의록), 협의자료(본문형 · 현장사진형 · 인허가 담당기관표)
+  - 설계VE 별지 2종 추가(`ve4.hwpx` 설계의 경제성검토 조치내용 · `ve11.hwpx` 설계VE 제안의 설계반영결과 보고, 모두 A4 가로). 회사 보고자료 양식을 따르며 기존 A형 7개 파일 이름과 바이트는 그대로 유지
+  - 검토의견 점검표 추가 : `assets/review_types.json`, `scripts/review_check.py`(단계 · 분야 · 시설별 개조식 점검표 생성, 표준 라이브러리만), `references/review-comments.md`(심의 · 검토 단계별 조치서 틀 대응과 조치 유형 안내)
+  - `assets/forms.json` 모든 항목에 `kind` · `variant` · `variant_name` · `when` 메타데이터를 추가하고 `tests/test_forms.py` · `tests/test_review_check.py` 자동 점검 확장
+  - 맨 위 제목 모양 8가지(`heads.hwpx` 견본, `--head` 로 골라 다시 만듦)
+  - 표지 틀 13종(세로 · 가로 · A3 도면 · 책등 · 라벨 · CD) 추가(`assets/covers/*.hwpx` · `assets/covers.json` · `references/covers.md`, `make_forms.py --covers` 지원)
+
 ## 1.5.0 (2026-12-03)
 
 회사 양식으로 맞춘 보고자료 한글(HWPX) 틀과 장표 틀. 출력용이라 모두 A4.

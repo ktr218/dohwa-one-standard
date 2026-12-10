@@ -1,0 +1,661 @@
+{
+  "about": "성과품 · 보고자료 · 도면 · 책등 · 라벨 · CD 자켓 표지 한글(HWPX) 틀 13종의 구성. 회사 표지 양식을 따른다. 고친 뒤 scripts/make_forms.py --covers 로 다시 만든다.",
+  "rules": [
+    "각 항목에 key · name · group(세로 · 가로 · 도면 · 책등 · 라벨 · CD) · paper(A4 · A3) · landscape · when 을 둔다",
+    "글꼴은 HY헤드라인M(HY) · 휴먼명조(MJ) · 한양중고딕(JG) · 맑은 고딕(MG) · HY울릉도M(UL) 다섯 가지만 쓰며, 한 표지의 사업명 · 성과품 이름 · 날짜 · 발주처는 하나로 통일한다",
+    "배분 정렬 대신 가운데 정렬과 글자 사이 띄어 쓰기를 쓰고, 쪽 번호 · 그라데이션 · 로고 그림은 넣지 않는다",
+    "자리 글은 대괄호([사업명] · [발주처] · [연도] · [월] · [금액] 등)만 쓰고 실명 · 날짜 · 금액을 넣지 않는다"
+  ],
+  "covers": [
+    {
+      "key": "cover_v1",
+      "name": "성과품 본표지 · 표준 무테",
+      "group": "세로",
+      "paper": "A4",
+      "landscape": false,
+      "when": "보고서 · 시방서 · 수량산출서 · 구조계산서 등 기본 지자체 성과품 세로 제본 본표지",
+      "margin": [20, 20, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {
+          "grid_box": {
+            "cols_mm": [128, 42],
+            "rows_mm": [9],
+            "cells": [
+              {"r": 0, "c": 1, "t": "[제출 단계]", "font": "UL", "size": 11, "a": "c", "b": {"all": "thin"}}
+            ]
+          }
+        },
+        {"vgap": 20},
+        {
+          "grid_box": {
+            "cols_mm": [170],
+            "rows_mm": [16, 22, 14],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[사업명]", "font": "UL", "size": 20, "bold": true, "a": "c"},
+              {"r": 1, "c": 0, "t": "보   고   서", "font": "UL", "size": 36, "bold": true, "a": "c"},
+              {"r": 2, "c": 0, "t": "([공종] · [권 번호])", "font": "UL", "size": 20, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 56},
+        {
+          "grid_box": {
+            "cols_mm": [170],
+            "rows_mm": [16],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[연도]. [월].", "font": "UL", "size": 22, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 62},
+        {
+          "grid_box": {
+            "cols_mm": [30, 34, 6, 70, 30],
+            "rows_mm": [18],
+            "cells": [
+              {"r": 0, "c": 1, "t": "[발주처 로고]", "font": "JG", "size": 9, "a": "c", "b": {"all": "dot"}},
+              {"r": 0, "c": 3, "t": "[발주처]", "font": "UL", "size": 26, "bold": true, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cover_v2",
+      "name": "성과품 본표지 · 위아래 굵은 선",
+      "group": "세로",
+      "paper": "A4",
+      "landscape": false,
+      "when": "검토보고서 · 부록 · 계산서 · 계획서 등 제목 영역을 위아래 이중선으로 또렷하게 나눌 때",
+      "margin": [20, 20, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 20},
+        {
+          "grid_box": {
+            "cols_mm": [170],
+            "rows_mm": [1.8, 1.2, 40, 1.2, 1.8, 16],
+            "cells": [
+              {"r": 0, "c": 0, "fill": "#000000"},
+              {"r": 1, "c": 0, "b": {"b": ["SOLID", 0.4, "#7F7F7F"]}},
+              {
+                "r": 2,
+                "c": 0,
+                "t": [
+                  {"t": "[사업명]", "font": "UL", "size": 20, "bold": true, "a": "c", "next_pt": 10},
+                  {"t": "보   고   서", "font": "UL", "size": 36, "bold": true, "a": "c"}
+                ]
+              },
+              {"r": 3, "c": 0, "b": {"t": ["SOLID", 0.4, "#7F7F7F"]}},
+              {"r": 4, "c": 0, "fill": "#000000"},
+              {"r": 5, "c": 0, "t": "- [부제] -", "font": "UL", "size": 20, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 52},
+        {
+          "grid_box": {
+            "cols_mm": [170],
+            "rows_mm": [16],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[연도]. [월].", "font": "UL", "size": 22, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 60},
+        {
+          "grid_box": {
+            "cols_mm": [30, 34, 6, 70, 30],
+            "rows_mm": [18],
+            "cells": [
+              {"r": 0, "c": 1, "t": "[발주처 로고]", "font": "JG", "size": 9, "a": "c", "b": {"all": "dot"}},
+              {"r": 0, "c": 3, "t": "[발주처]", "font": "UL", "size": 26, "bold": true, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cover_v3",
+      "name": "성과품 본표지 · 관리번호 테두리",
+      "group": "세로",
+      "paper": "A4",
+      "landscape": false,
+      "when": "공기업 · 관리번호가 붙는 성과품이나 외곽 테두리 · 사업명 상자가 필요한 본표지",
+      "margin": [18, 18, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {
+          "grid_box": {
+            "cols_mm": [22, 24, 18, 46, 20, 22, 22],
+            "rows_mm": [14, 14, 14, 10, 26, 28, 20, 16, 68, 16, 12, 8],
+            "outer": "med",
+            "cells": [
+              {"r": 0, "c": 0, "t": ["관 리", "번 호"], "font": "HY", "size": 11, "bold": true, "a": "c", "b": {"r": "thin", "b": "thin"}},
+              {"r": 0, "c": 1, "t": "[번호]", "font": "HY", "size": 11, "a": "c", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 2, "c": 1, "cs": 5, "t": "[연도]. [월].", "font": "HY", "size": 20, "bold": true, "a": "l", "u": true},
+              {"r": 4, "c": 1, "cs": 5, "t": ["[사업명]", "[과업 구분]"], "font": "HY", "size": 17, "bold": true, "a": "c", "ls": 150, "b": {"all": "thin"}},
+              {"r": 6, "c": 1, "cs": 5, "t": "보   고   서", "font": "HY", "size": 32, "bold": true, "a": "c", "b": {"b": "dbl"}},
+              {"r": 7, "c": 1, "cs": 5, "t": "[ 부 록 ]", "font": "HY", "size": 24, "bold": true, "a": "c"},
+              {"r": 9, "c": 3, "t": "[발주처 로고]", "font": "JG", "size": 9, "a": "c", "b": {"all": "dot"}},
+              {"r": 10, "c": 1, "cs": 5, "t": "[발주처]", "font": "HY", "size": 20, "bold": true, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cover_v4",
+      "name": "보고자료 표지 · 수행사 나열",
+      "group": "세로",
+      "paper": "A4",
+      "landscape": false,
+      "when": "월간 공정보고 · 착수신고서 · 평가자료 등 공동수급사 이름을 아래에 나열하는 보고자료 표지",
+      "margin": [20, 20, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 18},
+        {
+          "grid_box": {
+            "cols_mm": [170],
+            "rows_mm": [3, 44, 3],
+            "cells": [
+              {"r": 0, "c": 0, "fill": "#1F3864"},
+              {
+                "r": 1,
+                "c": 0,
+                "t": [
+                  {"t": "[사업명]", "font": "UL", "size": 18, "bold": true, "a": "c", "next_pt": 10},
+                  {"t": "[월] 월 간 공 정 보 고", "font": "UL", "size": 30, "bold": true, "a": "c"}
+                ]
+              },
+              {"r": 2, "c": 0, "fill": "#1F3864"}
+            ]
+          }
+        },
+        {"vgap": 66},
+        {
+          "grid_box": {
+            "cols_mm": [170],
+            "rows_mm": [16],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[연도]. [월]. [일].", "font": "UL", "size": 22, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 50},
+        {
+          "grid_box": {
+            "cols_mm": [22, 92],
+            "rows_mm": [11, 11, 11],
+            "cells": [
+              {"r": 0, "c": 0, "t": "(주)", "font": "UL", "size": 18, "bold": true, "a": "c"},
+              {"r": 0, "c": 1, "t": "[수행사 1]", "font": "UL", "size": 18, "bold": true, "a": "c"},
+              {"r": 1, "c": 0, "t": "(주)", "font": "UL", "size": 18, "bold": true, "a": "c"},
+              {"r": 1, "c": 1, "t": "[수행사 2]", "font": "UL", "size": 18, "bold": true, "a": "c"},
+              {"r": 2, "c": 0, "t": "(주)", "font": "UL", "size": 18, "bold": true, "a": "c"},
+              {"r": 2, "c": 1, "t": "[수행사 3]", "font": "UL", "size": 18, "bold": true, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cover_h1",
+      "name": "가로 본표지 · 표준 무테",
+      "group": "가로",
+      "paper": "A4",
+      "landscape": true,
+      "when": "설계예산서 · 수량산출서 · 일위대가표 등 가로 제본 성과품의 기본 무테 표지",
+      "margin": [25, 25, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 18},
+        {
+          "grid_box": {
+            "cols_mm": [247],
+            "rows_mm": [16, 22, 16],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[사업명]", "font": "UL", "size": 20, "bold": true, "a": "c"},
+              {"r": 1, "c": 0, "t": "설   계   예   산   서", "font": "UL", "size": 38, "bold": true, "a": "c"},
+              {"r": 2, "c": 0, "t": "([공종])", "font": "UL", "size": 22, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 20},
+        {
+          "grid_box": {
+            "cols_mm": [247],
+            "rows_mm": [14],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[연도]. [월].", "font": "UL", "size": 22, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 24},
+        {
+          "grid_box": {
+            "cols_mm": [68, 34, 6, 71, 68],
+            "rows_mm": [18],
+            "cells": [
+              {"r": 0, "c": 1, "t": "[발주처 로고]", "font": "JG", "size": 9, "a": "c", "b": {"all": "dot"}},
+              {"r": 0, "c": 3, "t": "[발주처]", "font": "UL", "size": 24, "bold": true, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cover_h2",
+      "name": "가로 본표지 · 위아래 선",
+      "group": "가로",
+      "paper": "A4",
+      "landscape": true,
+      "when": "설계예산서 · 수량산출서 제목 위아래를 굵은 실선으로 강조하는 가로 제본 표지",
+      "margin": [25, 25, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 14},
+        {
+          "grid_box": {
+            "cols_mm": [247],
+            "rows_mm": [14, 24, 16],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[사업명]", "font": "UL", "size": 20, "bold": true, "a": "c"},
+              {"r": 1, "c": 0, "t": "설   계   예   산   서", "font": "UL", "size": 38, "bold": true, "a": "c", "b": {"t": "thick", "b": "thick"}},
+              {"r": 2, "c": 0, "t": "([공종])", "font": "UL", "size": 22, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 22},
+        {
+          "grid_box": {
+            "cols_mm": [247],
+            "rows_mm": [14],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[연도]. [월].", "font": "UL", "size": 22, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 24},
+        {
+          "grid_box": {
+            "cols_mm": [68, 34, 6, 71, 68],
+            "rows_mm": [18],
+            "cells": [
+              {"r": 0, "c": 1, "t": "[발주처 로고]", "font": "JG", "size": 9, "a": "c", "b": {"all": "dot"}},
+              {"r": 0, "c": 3, "t": "[발주처]", "font": "UL", "size": 24, "bold": true, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cover_h3",
+      "name": "설계예산서 속표지(갑지)",
+      "group": "가로",
+      "paper": "A4",
+      "landscape": true,
+      "when": "설계예산서 본표지 다음 쪽에 결재란 · 공사개요 · 총공사비 요약을 담는 갑지",
+      "margin": [22, 22, 22, 22, 0, 0],
+      "page_number": false,
+      "body": [
+        {
+          "grid_box": {
+            "cols_mm": [45, 68, 35, 35, 35, 35],
+            "rows_mm": [8, 14, 9, 14, 18, 42, 8, 11, 11, 11, 6],
+            "outer": "med",
+            "cells": [
+              {"r": 0, "c": 0, "rs": 2, "cs": 2, "t": "[연도]년  [월]월  [일]일", "font": "JG", "size": 11, "bold": true, "a": "c", "b": {"r": "thin", "b": "thin"}},
+              {"r": 0, "c": 2, "t": "설 계 자", "font": "JG", "size": 11, "bold": true, "a": "c", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 0, "c": 3, "t": "심 사 자", "font": "JG", "size": 11, "bold": true, "a": "c", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 0, "c": 4, "t": "담 당", "font": "JG", "size": 11, "bold": true, "a": "c", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 0, "c": 5, "t": "과 장", "font": "JG", "size": 11, "bold": true, "a": "c", "b": {"l": "thin", "b": "thin"}},
+              {"r": 1, "c": 2, "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 1, "c": 3, "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 1, "c": 4, "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 1, "c": 5, "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 2, "c": 0, "cs": 6, "t": "위 치 : [위치]", "font": "JG", "size": 11, "bold": true, "a": "r", "b": {"t": "thin"}},
+              {"r": 3, "c": 0, "cs": 6, "t": "공 사 명 : [사업명]", "font": "HY", "size": 18, "bold": true, "a": "c"},
+              {"r": 4, "c": 0, "cs": 6, "t": "설   계   예   산   서", "font": "HY", "size": 32, "bold": true, "a": "c"},
+              {
+                "r": 5,
+                "c": 0,
+                "cs": 6,
+                "t": [
+                  {"t": "공사개요", "font": "JG", "size": 12, "bold": true, "a": "l", "left_mm": 12, "ls": 150},
+                  {"t": "- [주요 공종 1] : [규격 · 연장]", "font": "JG", "size": 12, "a": "l", "left_mm": 16, "ls": 150},
+                  {"t": "- [주요 공종 2] : [규격 · 개소]", "font": "JG", "size": 12, "a": "l", "left_mm": 16, "ls": 150},
+                  {"t": "- [주요 공종 3] : [내용]", "font": "JG", "size": 12, "a": "l", "left_mm": 16, "ls": 150}
+                ]
+              },
+              {"r": 7, "c": 0, "t": "총 공 사 비", "font": "JG", "size": 12, "bold": true, "a": "c", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 7, "c": 1, "cs": 3, "t": "일금 [금액 한글]원정", "font": "JG", "size": 12, "bold": true, "a": "l", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 7, "c": 4, "cs": 2, "t": "(￦ [금액])", "font": "JG", "size": 12, "bold": true, "a": "r", "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 8, "c": 0, "t": "도 급 액", "font": "JG", "size": 12, "bold": true, "a": "c", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 8, "c": 1, "cs": 3, "t": "일금 [금액 한글]원정", "font": "JG", "size": 12, "bold": true, "a": "l", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 8, "c": 4, "cs": 2, "t": "(￦ [금액])", "font": "JG", "size": 12, "bold": true, "a": "r", "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 9, "c": 0, "t": "관 급 자 재 대", "font": "JG", "size": 12, "bold": true, "a": "c", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 9, "c": 1, "cs": 3, "t": "일금 [금액 한글]원정", "font": "JG", "size": 12, "bold": true, "a": "l", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 9, "c": 4, "cs": 2, "t": "(￦ [금액])", "font": "JG", "size": 12, "bold": true, "a": "r", "b": {"l": "thin", "t": "thin", "b": "thin"}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cover_d1",
+      "name": "설계도면 표지 · 표준",
+      "group": "도면",
+      "paper": "A3",
+      "landscape": true,
+      "when": "기본 · 실시설계도면 A3 가로 제본철의 기본 무테 본표지",
+      "margin": [30, 30, 35, 35, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 20},
+        {
+          "grid_box": {
+            "cols_mm": [360],
+            "rows_mm": [20, 28, 20],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[사업명]", "font": "HY", "size": 28, "bold": true, "a": "c"},
+              {"r": 1, "c": 0, "t": "설   계   도   면", "font": "HY", "size": 48, "bold": true, "a": "c"},
+              {"r": 2, "c": 0, "t": "([공종] · [권 번호])", "font": "HY", "size": 28, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 39},
+        {
+          "grid_box": {
+            "cols_mm": [360],
+            "rows_mm": [20],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[연도]. [월].", "font": "HY", "size": 28, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 48},
+        {
+          "grid_box": {
+            "cols_mm": [100, 44, 10, 106, 100],
+            "rows_mm": [24],
+            "cells": [
+              {"r": 0, "c": 1, "t": "[발주처 로고]", "font": "JG", "size": 10, "a": "c", "b": {"all": "dot"}},
+              {"r": 0, "c": 3, "t": "[발주처]", "font": "HY", "size": 30, "bold": true, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cover_d2",
+      "name": "설계도면 표지 · 이중선 + 수행사",
+      "group": "도면",
+      "paper": "A3",
+      "landscape": true,
+      "when": "제목 위아래 이중선과 아래 발주처 · 수행사 표기가 함께 필요한 A3 도면 표지",
+      "margin": [30, 30, 35, 35, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 17},
+        {
+          "grid_box": {
+            "cols_mm": [360],
+            "rows_mm": [20, 32, 20],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[사업명]", "font": "HY", "size": 26, "bold": true, "a": "c"},
+              {
+                "r": 1,
+                "c": 0,
+                "t": "설   계   도   면",
+                "font": "HY",
+                "size": 48,
+                "bold": true,
+                "a": "c",
+                "b": {"t": ["DOUBLE_SLIM", 0.7, "#000000"], "b": ["DOUBLE_SLIM", 0.7, "#000000"]}
+              },
+              {"r": 2, "c": 0, "t": "([공종] · [권 번호])", "font": "HY", "size": 26, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 36},
+        {
+          "grid_box": {
+            "cols_mm": [360],
+            "rows_mm": [20],
+            "cells": [
+              {"r": 0, "c": 0, "t": "[연도]. [월].", "font": "HY", "size": 28, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {"vgap": 34},
+        {
+          "grid_box": {
+            "cols_mm": [12, 44, 8, 116, 30, 24, 126],
+            "rows_mm": [11, 11, 11],
+            "cells": [
+              {"r": 0, "c": 1, "rs": 2, "t": "[발주처 로고]", "font": "JG", "size": 10, "a": "c", "b": {"all": "dot"}},
+              {"r": 0, "c": 3, "rs": 2, "t": "[발주처]", "font": "HY", "size": 28, "bold": true, "a": "l"},
+              {"r": 0, "c": 5, "t": "(주)", "font": "HY", "size": 18, "bold": true, "a": "c"},
+              {"r": 0, "c": 6, "t": "[수행사 1]", "font": "HY", "size": 18, "bold": true, "a": "c"},
+              {"r": 1, "c": 5, "t": "(주)", "font": "HY", "size": 18, "bold": true, "a": "c"},
+              {"r": 1, "c": 6, "t": "[수행사 2]", "font": "HY", "size": 18, "bold": true, "a": "c"},
+              {"r": 2, "c": 5, "t": "(주)", "font": "HY", "size": 18, "bold": true, "a": "c"},
+              {"r": 2, "c": 6, "t": "[수행사 3]", "font": "HY", "size": 18, "bold": true, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "spine",
+      "name": "책등(세네카)",
+      "group": "책등",
+      "paper": "A4",
+      "landscape": false,
+      "when": "제본 두께(15 · 20 · 30 · 40mm)에 맞춰 골라 오려 붙이는 성과품 책등(세네카) 시트",
+      "margin": [15, 15, 10, 10, 0, 0],
+      "page_number": false,
+      "body": [
+        {
+          "grid_box": {
+            "cols_mm": [15, 15, 15, 20, 15, 30, 15, 40, 15],
+            "rows_mm": [86, 72, 24, 34, 50, 7],
+            "margin_mm": [0.8, 0.8, 0.5, 0.5],
+            "cells": [
+              {"r": 0, "c": 1, "t": "[사업명]", "font": "UL", "size": 9, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "thin", "r": "thin", "t": "thin"}},
+              {"r": 1, "c": 1, "t": ["보", "고", "서"], "font": "UL", "size": 14, "bold": true, "a": "c", "ls": 150, "b": {"l": "thin", "r": "thin"}},
+              {"r": 2, "c": 1, "t": "([권 번호])", "font": "UL", "size": 9, "a": "c", "b": {"l": "thin", "r": "thin"}},
+              {"r": 3, "c": 1, "t": ["[연도].", "[월]."], "font": "UL", "size": 9, "a": "c", "b": {"l": "thin", "r": "thin"}},
+              {"r": 4, "c": 1, "t": "[발주처]", "font": "UL", "size": 10, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 5, "c": 1, "t": "15mm", "font": "JG", "size": 9, "a": "c"},
+
+              {"r": 0, "c": 3, "t": "[사업명]", "font": "UL", "size": 10, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "thin", "r": "thin", "t": "thin"}},
+              {"r": 1, "c": 3, "t": ["보", "고", "서"], "font": "UL", "size": 16, "bold": true, "a": "c", "ls": 150, "b": {"l": "thin", "r": "thin"}},
+              {"r": 2, "c": 3, "t": "([권 번호])", "font": "UL", "size": 10, "a": "c", "b": {"l": "thin", "r": "thin"}},
+              {"r": 3, "c": 3, "t": ["[연도].", "[월]."], "font": "UL", "size": 10, "a": "c", "b": {"l": "thin", "r": "thin"}},
+              {"r": 4, "c": 3, "t": "[발주처]", "font": "UL", "size": 11, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 5, "c": 3, "t": "20mm", "font": "JG", "size": 9, "a": "c"},
+
+              {"r": 0, "c": 5, "t": "[사업명]", "font": "UL", "size": 12, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "thin", "r": "thin", "t": "thin"}},
+              {"r": 1, "c": 5, "t": ["보", "고", "서"], "font": "UL", "size": 20, "bold": true, "a": "c", "ls": 150, "b": {"l": "thin", "r": "thin"}},
+              {"r": 2, "c": 5, "t": "([권 번호])", "font": "UL", "size": 12, "a": "c", "b": {"l": "thin", "r": "thin"}},
+              {"r": 3, "c": 5, "t": ["[연도].", "[월]."], "font": "UL", "size": 12, "a": "c", "b": {"l": "thin", "r": "thin"}},
+              {"r": 4, "c": 5, "t": "[발주처]", "font": "UL", "size": 13, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 5, "c": 5, "t": "30mm", "font": "JG", "size": 9, "a": "c"},
+
+              {"r": 0, "c": 7, "t": "[사업명]", "font": "UL", "size": 13, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "thin", "r": "thin", "t": "thin"}},
+              {"r": 1, "c": 7, "t": ["보", "고", "서"], "font": "UL", "size": 24, "bold": true, "a": "c", "ls": 150, "b": {"l": "thin", "r": "thin"}},
+              {"r": 2, "c": 7, "t": "([권 번호])", "font": "UL", "size": 14, "a": "c", "b": {"l": "thin", "r": "thin"}},
+              {"r": 3, "c": 7, "t": ["[연도].", "[월]."], "font": "UL", "size": 13, "a": "c", "b": {"l": "thin", "r": "thin"}},
+              {"r": 4, "c": 7, "t": "[발주처]", "font": "UL", "size": 15, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 5, "c": 7, "t": "40mm", "font": "JG", "size": 9, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "label",
+      "name": "바인더 · 박스 라벨",
+      "group": "라벨",
+      "paper": "A4",
+      "landscape": false,
+      "when": "성과품 납품 상자 앞면 목록 라벨과 바인더 · 행정철 등 라벨을 한 장에 출력할 때",
+      "margin": [15, 15, 15, 15, 0, 0],
+      "page_number": false,
+      "body": [
+        {
+          "grid_box": {
+            "cols_mm": [24, 34, 6, 66, 40],
+            "rows_mm": [18, 12, 10, 12, 12, 12, 14, 16, 4],
+            "outer": "med",
+            "cells": [
+              {"r": 0, "c": 0, "cs": 5, "t": "[사업명]", "font": "UL", "size": 16, "bold": true, "a": "c", "b": {"b": "med"}},
+              {"r": 1, "c": 0, "cs": 5, "t": "성과품 목록", "font": "UL", "size": 14, "bold": true, "a": "c", "fill": "#F2F2F2", "b": {"t": "med", "b": "thin"}},
+              {"r": 2, "c": 0, "t": "구 분", "font": "JG", "size": 11, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 2, "c": 1, "cs": 3, "t": "성 과 품", "font": "JG", "size": 11, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 2, "c": 4, "t": "부 수", "font": "JG", "size": 11, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 3, "c": 0, "t": "[구분]", "font": "JG", "size": 11, "a": "c", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 3, "c": 1, "cs": 3, "t": "[성과품]", "font": "JG", "size": 11, "a": "l", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 3, "c": 4, "t": "[부수]", "font": "JG", "size": 11, "a": "c", "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 4, "c": 0, "t": "[구분]", "font": "JG", "size": 11, "a": "c", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 4, "c": 1, "cs": 3, "t": "[성과품]", "font": "JG", "size": 11, "a": "l", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 4, "c": 4, "t": "[부수]", "font": "JG", "size": 11, "a": "c", "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 5, "c": 0, "t": "[구분]", "font": "JG", "size": 11, "a": "c", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 5, "c": 1, "cs": 3, "t": "[성과품]", "font": "JG", "size": 11, "a": "l", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 5, "c": 4, "t": "[부수]", "font": "JG", "size": 11, "a": "c", "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 6, "c": 0, "cs": 5, "t": "[연도]. [월].", "font": "UL", "size": 14, "bold": true, "a": "c"},
+              {"r": 7, "c": 1, "t": "[발주처 로고]", "font": "JG", "size": 9, "a": "c", "b": {"all": "dot"}},
+              {"r": 7, "c": 3, "cs": 2, "t": "[발주처]", "font": "UL", "size": 18, "bold": true, "a": "l"}
+            ]
+          }
+        },
+        {"vgap": 14},
+        {
+          "grid_box": {
+            "cols_mm": [30, 40, 30, 40, 30],
+            "rows_mm": [3, 40, 32, 14, 14, 18, 3, 6],
+            "margin_mm": [1.0, 1.0, 0.5, 0.5],
+            "cells": [
+              {"r": 0, "c": 1, "fill": "#000000"},
+              {"r": 1, "c": 1, "t": "[사업명]", "font": "UL", "size": 11, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "med", "r": "med"}},
+              {"r": 2, "c": 1, "t": "[성과품]", "font": "UL", "size": 16, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "med", "r": "med"}},
+              {"r": 3, "c": 1, "t": "([권 번호])", "font": "UL", "size": 11, "a": "c", "b": {"l": "med", "r": "med"}},
+              {"r": 4, "c": 1, "t": "[연도]. [월].", "font": "UL", "size": 11, "a": "c", "b": {"l": "med", "r": "med"}},
+              {"r": 5, "c": 1, "t": "[발주처]", "font": "UL", "size": 12, "bold": true, "a": "c", "b": {"l": "med", "r": "med"}},
+              {"r": 6, "c": 1, "fill": "#000000"},
+              {"r": 7, "c": 1, "t": "바인더 등 라벨 (40mm)", "font": "JG", "size": 9, "a": "c"},
+
+              {"r": 0, "c": 3, "fill": "#000000"},
+              {"r": 1, "c": 3, "t": "[사업명]", "font": "UL", "size": 11, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "med", "r": "med"}},
+              {"r": 2, "c": 3, "t": "[성과품]", "font": "UL", "size": 16, "bold": true, "a": "c", "dir": "VERTICALALL", "b": {"l": "med", "r": "med"}},
+              {"r": 3, "c": 3, "t": "([권 번호])", "font": "UL", "size": 11, "a": "c", "b": {"l": "med", "r": "med"}},
+              {"r": 4, "c": 3, "t": "[연도]. [월].", "font": "UL", "size": 11, "a": "c", "b": {"l": "med", "r": "med"}},
+              {"r": 5, "c": 3, "t": "[발주처]", "font": "UL", "size": 12, "bold": true, "a": "c", "b": {"l": "med", "r": "med"}},
+              {"r": 6, "c": 3, "fill": "#000000"},
+              {"r": 7, "c": 3, "t": "바인더 등 라벨 (40mm)", "font": "JG", "size": 9, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cd1",
+      "name": "CD 자켓 · 단면",
+      "group": "CD",
+      "paper": "A4",
+      "landscape": false,
+      "when": "전자성과품 CD · USB 케이스 앞면(120×120mm)에 끼우는 정사각 단면 표지",
+      "margin": [20, 20, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 65},
+        {
+          "grid_box": {
+            "cols_mm": [20, 28, 4, 48, 20],
+            "rows_mm": [14, 22, 22, 12, 16, 12, 14, 8],
+            "outer": "thin",
+            "cells": [
+              {"r": 1, "c": 0, "cs": 5, "t": "[사업명]", "font": "UL", "size": 14, "bold": true, "a": "c"},
+              {"r": 2, "c": 0, "cs": 5, "t": "[성과품] 전자파일", "font": "UL", "size": 18, "bold": true, "a": "c"},
+              {"r": 4, "c": 0, "cs": 5, "t": "[연도]. [월].", "font": "UL", "size": 14, "bold": true, "a": "c"},
+              {"r": 6, "c": 1, "t": "[발주처 로고]", "font": "JG", "size": 8, "a": "c", "b": {"all": "dot"}},
+              {"r": 6, "c": 3, "t": "[발주처]", "font": "UL", "size": 16, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {
+          "grid_box": {
+            "cols_mm": [120],
+            "rows_mm": [8],
+            "cells": [
+              {"r": 0, "c": 0, "t": "자르는 선 (120×120mm)", "font": "JG", "size": 9, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "cd2",
+      "name": "CD 자켓 · 펼침 + 수록목록",
+      "group": "CD",
+      "paper": "A4",
+      "landscape": true,
+      "when": "뒷면 수록목록(120mm) · 세로 책등(6mm) · 앞면 표지(120mm)를 한 장에 인쇄하는 양면 펼침 CD 자켓",
+      "margin": [20, 20, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 22},
+        {
+          "grid_box": {
+            "cols_mm": [8, 16, 62, 26, 8, 6, 20, 28, 4, 48, 20],
+            "rows_mm": [12, 14, 11, 13, 13, 13, 13, 15, 16],
+            "outer": "thin",
+            "margin_mm": [0.8, 0.8, 0.4, 0.4],
+            "cells": [
+              {"r": 1, "c": 0, "cs": 5, "t": "■ 수록 목록", "font": "HY", "size": 12, "bold": true, "a": "c"},
+              {"r": 2, "c": 1, "t": "번호", "font": "JG", "size": 9, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"all": "thin"}},
+              {"r": 2, "c": 2, "t": "수록 내용", "font": "JG", "size": 9, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"all": "thin"}},
+              {"r": 2, "c": 3, "t": "파일 형식", "font": "JG", "size": 9, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"all": "thin"}},
+              {"r": 3, "c": 1, "t": "1", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+              {"r": 3, "c": 2, "t": "[수록 내용]", "font": "JG", "size": 9, "a": "l", "b": {"all": "thin"}},
+              {"r": 3, "c": 3, "t": "[파일 형식]", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+              {"r": 4, "c": 1, "t": "2", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+              {"r": 4, "c": 2, "t": "[수록 내용]", "font": "JG", "size": 9, "a": "l", "b": {"all": "thin"}},
+              {"r": 4, "c": 3, "t": "[파일 형식]", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+              {"r": 5, "c": 1, "t": "3", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+              {"r": 5, "c": 2, "t": "[수록 내용]", "font": "JG", "size": 9, "a": "l", "b": {"all": "thin"}},
+              {"r": 5, "c": 3, "t": "[파일 형식]", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+              {"r": 6, "c": 1, "t": "4", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+              {"r": 6, "c": 2, "t": "[수록 내용]", "font": "JG", "size": 9, "a": "l", "b": {"all": "thin"}},
+              {"r": 6, "c": 3, "t": "[파일 형식]", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+              {"r": 7, "c": 1, "t": "5", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+              {"r": 7, "c": 2, "t": "[수록 내용]", "font": "JG", "size": 9, "a": "l", "b": {"all": "thin"}},
+              {"r": 7, "c": 3, "t": "[파일 형식]", "font": "JG", "size": 9, "a": "c", "b": {"all": "thin"}},
+
+              {"r": 0, "c": 5, "rs": 9, "t": "[사업명]  [성과품]  [연도].[월].", "font": "HY", "size": 8, "bold": true, "a": "c", "dir": "VERTICALALL", "margin_mm": [0.4, 0.4, 1.0, 1.0], "b": {"all": "thin"}},
+
+              {"r": 1, "c": 6, "rs": 2, "cs": 5, "t": "[사업명]", "font": "HY", "size": 14, "bold": true, "a": "c"},
+              {"r": 3, "c": 6, "rs": 2, "cs": 5, "t": "[성과품] 전자파일", "font": "HY", "size": 18, "bold": true, "a": "c"},
+              {"r": 5, "c": 6, "rs": 2, "cs": 5, "t": "[연도]. [월].", "font": "HY", "size": 14, "bold": true, "a": "c"},
+              {"r": 7, "c": 7, "t": "[발주처 로고]", "font": "JG", "size": 8, "a": "c", "b": {"all": "dot"}},
+              {"r": 7, "c": 9, "t": "[발주처]", "font": "HY", "size": 15, "bold": true, "a": "c"}
+            ]
+          }
+        },
+        {
+          "grid_box": {
+            "cols_mm": [246],
+            "rows_mm": [8],
+            "cells": [
+              {"r": 0, "c": 0, "t": "자르는 선 · 접는 선 (뒷면 120mm + 책등 6mm + 앞면 120mm)", "font": "JG", "size": 9, "a": "c"}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

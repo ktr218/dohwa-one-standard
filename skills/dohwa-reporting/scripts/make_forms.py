@@ -1,13 +1,16 @@
 # -*- coding: utf-8 -*-
-"""보고자료 한글(HWPX) 틀을 만든다. Python 표준 라이브러리만 쓴다.
+"""보고자료 · 표지 한글(HWPX) 틀을 만든다. Python 표준 라이브러리만 쓴다.
 
-    python make_forms.py               assets/forms.json 의 틀을 모두 assets/forms/ 에 만든다
-    python make_forms.py --out <폴더>   다른 폴더에 만든다(시험 · 견주기용)
-    python make_forms.py --list        틀 목록만 보인다
+    python make_forms.py                           forms.json 과 covers.json 의 틀을 모두 만든다
+    python make_forms.py --covers                  assets/covers.json 의 표지 틀만 assets/covers/ 에 만든다
+    python make_forms.py --out <폴더>               다른 폴더에 만든다(시험 · 견주기용)
+    python make_forms.py --form brief_b --head skybox --out <폴더>  틀 하나를 지정한 제목 모양으로 만든다
+    python make_forms.py --list                    틀 목록만 보인다 (--covers 와 함께 쓰면 표지 목록)
+    python make_forms.py --list-heads              맨 위 제목 모양 8가지 목록을 보인다
 
-같은 forms.json 이면 같은 바이트의 파일이 나온다(zip 시각 · 순서 고정).
-쪽 모양 · 글꼴 · 표 선은 회사 보고자료 양식을 따른다(references/report-forms.md 2장).
-글꼴 : HY헤드라인M(제목 · 큰 제목 · □), 휴먼명조(본문 · 표), 한양중고딕(※ · 주) · 단위), 맑은 고딕(조치결과서 표지 · □).
+같은 JSON 이면 같은 바이트의 파일이 나온다(zip 시각 · 순서 고정).
+쪽 모양 · 글꼴 · 표 선은 회사 보고자료 · 표지 양식을 따른다(references/report-forms.md · references/covers.md).
+글꼴 : HY헤드라인M · 휴먼명조 · 한양중고딕 · 맑은 고딕 (표지만 HY울릉도M 추가 허용).
 """
 import argparse
 import json
@@ -19,18 +22,42 @@ from xml.sax.saxutils import escape
 HERE = Path(__file__).resolve().parent
 SPEC = HERE.parent / "assets" / "forms.json"
 OUT = HERE.parent / "assets" / "forms"
+COVER_SPEC = HERE.parent / "assets" / "covers.json"
+COVERS_OUT = HERE.parent / "assets" / "covers"
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 AUTHOR = "DOHWA ONE Standard"
 MM = 283.465  # 1mm = 283.465 HWPUNIT
 A4_W, A4_H = 59528, 84188
+A3_W, A3_H = 84188, 119055
 FONTS = ["HY헤드라인M", "휴먼명조", "한양중고딕", "맑은 고딕"]
-HY, MJ, JG, MG = range(4)
+COVER_FONTS = FONTS + ["HY울릉도M"]
+HY, MJ, JG, MG, UL = range(5)
+FONT_KEY = {"HY": HY, "MJ": MJ, "JG": JG, "MG": MG, "UL": UL}
 ROMAN = "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ"
 BAR_COLOR = "#000066"   # 큰 제목 막대 번호 칸
+BAR_BLUE = "#315F97"    # 파랑 띠형 막대 번호 칸
+BAR_BLUE_BG = "#EBF1F8" # 파랑 띠형 막대 제목 칸 바탕
 BAR_LINE = "#A6A6A6"    # 큰 제목 막대 제목 칸 밑줄
 HEAD_FILL = "#D6D6D6"   # 표 머리 줄
 BOX_FILL = "#F2F2F2"    # 요약 상자
 SHADOW = "#204C00"      # 조치결과서 표지 상자 그림자
+SKY_FILL = "#E8F1FA"    # 하늘 띠 상자 바탕
+SKY_LINE = "#2E75B6"    # 하늘 띠 상자 선
+NAVY_DARK = "#1F3864"   # 그림자 · 색 줄 · 짧은 막대 남색
+TRI_ORANGE = "#ED7D31"  # 색 줄 주황
+TRI_GREEN = "#70AD47"   # 색 줄 초록
+
+HEAD_STYLES = [
+    ("line", "위아래 굵은 선"),
+    ("blackbar", "검정 굵은 띠"),
+    ("skybox", "하늘 띠 상자"),
+    ("underline", "밑줄 제목"),
+    ("shadow", "그림자 상자"),
+    ("tricolor", "색 줄"),
+    ("navytop", "짧은 막대 + 이중 선"),
+    ("label", "라벨 + 상자"),
+]
+HEAD_KEYS = [k for k, _ in HEAD_STYLES]
 
 NS = ('xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" '
       'xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" '
@@ -77,6 +104,18 @@ CHAR = {
 }
 CHAR_ID = {k: i for i, k in enumerate(CHAR)}
 
+# 새 형(B · C · VE) · 제목 모양에서만 필요할 때 header.xml 뒤에 덧붙이는 글자 모양 (기존 A형 바이트 유지)
+EXTRA_CHAR = {
+    "mg_th": (MG, 12, True, "#000000"),
+    "mg_td": (MG, 12, False, "#000000"),
+    "ve_form": (MJ, 11, False, "#000000"),
+    "ve_title": (HY, 18, True, "#000000"),
+    "head_title_lg": (HY, 24, False, "#000000"),
+    "head_title_wide": (HY, 22, False, "#000000", 20),
+    "head_label_tag": (HY, 14, False, "#FFFFFF"),
+    "head_caption": (JG, 10, False, "#000000"),
+}
+
 # 문단 모양 : 이름 → (정렬, 왼쪽 여백, 내어쓰기, 위 간격, 아래 간격, 줄 간격 %)  (길이 HWPUNIT, 1pt = 100)
 PARA = {
     "body": ("JUSTIFY", 0, 0, 0, 0, 160),
@@ -103,6 +142,15 @@ PARA = {
     "a_h1": ("JUSTIFY", 0, 0, 0, 200, 130),
 }
 PARA_ID = {k: i for i, k in enumerate(PARA)}
+
+# 제목 모양에서만 필요할 때 header.xml 뒤에 덧붙이는 문단 모양 (기존 A형 바이트 유지)
+EXTRA_PARA = {
+    "head_right": ("RIGHT", 0, 0, 80, 0, 130),
+    "head_left": ("LEFT", 0, 0, 0, 80, 130),
+    "head_center": ("CENTER", 0, 0, 0, 60, 130),
+    "head_cap": ("LEFT", 0, 0, 0, 570, 120),
+    "head_gap": ("LEFT", 0, 0, 300, 400, 160),
+}
 CELL_H = 1900
 
 
@@ -135,19 +183,20 @@ class Fills:
         return '<hh:borderFills itemCnt="%d">%s</hh:borderFills>' % (len(self.items), "".join(out))
 
 
-def char_pr(i, font, size, bold, color):
+def char_pr(i, font, size, bold, color, spacing=0, underline=False):
     langs = ("hangul", "latin", "hanja", "japanese", "other", "symbol", "user")
 
     def all7(v):
         return " ".join('%s="%s"' % (k, v) for k in langs)
 
+    u_type = "BOTTOM" if underline else "NONE"
     return ('<hh:charPr id="%d" height="%d" textColor="%s" shadeColor="none" useFontSpace="0" useKerning="0" '
             'symMark="NONE" borderFillIDRef="1"><hh:fontRef %s/><hh:ratio %s/><hh:spacing %s/><hh:relSz %s/>'
-            '<hh:offset %s/>%s<hh:underline type="NONE" shape="SOLID" color="#000000"/>'
+            '<hh:offset %s/>%s<hh:underline type="%s" shape="SOLID" color="#000000"/>'
             '<hh:strikeout shape="NONE" color="#000000"/><hh:outline type="NONE"/>'
             '<hh:shadow type="NONE" color="#B2B2B2" offsetX="10" offsetY="10"/></hh:charPr>'
-            % (i, round(size * 100), color, all7(font), all7(100), all7(0), all7(100), all7(0),
-               "<hh:bold/>" if bold else ""))
+            % (i, round(size * 100), color, all7(font), all7(100), all7(spacing), all7(100), all7(0),
+               "<hh:bold/>" if bold else "", u_type))
 
 
 def para_pr(i, align, left, hang, prev, nxt, ls):
@@ -171,13 +220,18 @@ def para_pr(i, align, left, hang, prev, nxt, ls):
             'connect="0" ignoreMargin="0"/></hh:paraPr>' % (i, align, margin(1), margin(2)))
 
 
-def header_xml(fills):
+def header_xml(fills, extra_chars=(), extra_paras=()):
+    resolved_chars = [EXTRA_CHAR[k] if isinstance(k, str) else k for k in extra_chars]
+    resolved_paras = [EXTRA_PARA[k] if isinstance(k, str) else k for k in extra_paras]
+    font_list = COVER_FONTS if any(spec[0] >= len(FONTS) for spec in resolved_chars) else FONTS
     faces = "".join('<hh:fontface lang="%s" fontCnt="%d">%s</hh:fontface>'
-                    % (lang, len(FONTS), "".join('<hh:font id="%d" face="%s" type="TTF" isEmbedded="0"/>' % (i, f)
-                                                 for i, f in enumerate(FONTS)))
+                    % (lang, len(font_list), "".join('<hh:font id="%d" face="%s" type="TTF" isEmbedded="0"/>' % (i, f)
+                                                     for i, f in enumerate(font_list)))
                     for lang in ("HANGUL", "LATIN", "HANJA", "JAPANESE", "OTHER", "SYMBOL", "USER"))
     chars = "".join(char_pr(CHAR_ID[k], *v) for k, v in CHAR.items())
+    chars += "".join(char_pr(len(CHAR) + i, *spec) for i, spec in enumerate(resolved_chars))
     paras = "".join(para_pr(PARA_ID[k], *v) for k, v in PARA.items())
+    paras += "".join(para_pr(len(PARA) + i, *spec) for i, spec in enumerate(resolved_paras))
     return (XML + '<hh:head %s version="1.4" secCnt="1">'
             '<hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList>'
             '<hh:fontfaces itemCnt="7">%s</hh:fontfaces>%s'
@@ -189,19 +243,34 @@ def header_xml(fills):
             '</hh:refList><hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/>'
             '</hh:compatibleDocument><hh:docOption><hh:linkinfo path="" pageInherit="0" footnoteInherit="0"/>'
             '</hh:docOption><hh:trackchageConfig flags="0"/></hh:head>'
-            % (NS, faces, fills.xml(), len(CHAR), chars, len(PARA), paras))
+            % (NS, faces, fills.xml(), len(CHAR) + len(resolved_chars), chars, len(PARA) + len(resolved_paras), paras))
 
 
 # ---- 본문(section0.xml) ---------------------------------------------------
+def paper_size(form):
+    """쪽 크기(세로 기준 폭, 높이 HWPUNIT). A4 · A3 또는 사용자 크기 [폭mm, 높이mm]."""
+    p = form.get("paper", "A4")
+    if isinstance(p, (list, tuple)) and len(p) == 2:
+        w, h = round(MM * p[0]), round(MM * p[1])
+        return (w, h) if w <= h else (h, w)
+    if p == "A3":
+        return A3_W, A3_H
+    if p == "A4":
+        return A4_W, A4_H
+    raise ValueError("알 수 없는 종이 크기 : %r" % (p,))
+
+
 def page_of(form):
     m = form["margin"]  # mm : 왼 · 오른 · 위 · 아래 · 머리말 · 꼬리말
     land = form.get("landscape", False)
-    text_w = (A4_H if land else A4_W) - round(MM * m[0]) - round(MM * m[1])
+    pw, ph = paper_size(form)
+    text_w = (ph if land else pw) - round(MM * m[0]) - round(MM * m[1])
     return land, [round(MM * v) for v in m], text_w
 
 
 def sec_pr(form):
     land, m, _ = page_of(form)
+    pw, ph = paper_size(form)
     return ('<hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" outlineShapeIDRef="0" '
             'memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0">'
             '<hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/>'
@@ -224,7 +293,7 @@ def sec_pr(form):
             'fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>'
             '</hp:secPr><hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" '
             'sameGap="0"/></hp:ctrl>'
-            % ("NARROWLY" if land else "WIDELY", A4_W, A4_H, m[4], m[5], m[0], m[1], m[2], m[3]))
+            % ("NARROWLY" if land else "WIDELY", pw, ph, m[4], m[5], m[0], m[1], m[2], m[3]))
 
 
 S = lambda w, c="#000000": ("SOLID", w, c)  # noqa: E731
@@ -234,7 +303,7 @@ THIN = S(0.12)
 
 def cell_kind(text):
     """칸 안 줄 맨 앞 기호 → 문단 모양"""
-    if text.startswith(("○", "◦", "❍", "▣")):
+    if text.startswith(("○", "◦", "❍", "▣", "▷")):
         return "t2"
     if text.startswith("- "):
         return "t3"
@@ -258,6 +327,35 @@ class Doc:
         self.text_w = page_of(form)[2]
         self.next_break = False
         self.next_ctrl = ""
+        self.extra_chars = []
+        self.extra_paras = []
+        self.sid = 0
+
+    def cid(self, name):
+        if isinstance(name, tuple):
+            if name not in self.extra_chars:
+                self.extra_chars.append(name)
+            return len(CHAR) + self.extra_chars.index(name)
+        if name in CHAR_ID:
+            return CHAR_ID[name]
+        if name in EXTRA_CHAR:
+            if name not in self.extra_chars:
+                self.extra_chars.append(name)
+            return len(CHAR) + self.extra_chars.index(name)
+        raise KeyError(name)
+
+    def pid_of(self, name):
+        if isinstance(name, tuple):
+            if name not in self.extra_paras:
+                self.extra_paras.append(name)
+            return len(PARA) + self.extra_paras.index(name)
+        if name in PARA_ID:
+            return PARA_ID[name]
+        if name in EXTRA_PARA:
+            if name not in self.extra_paras:
+                self.extra_paras.append(name)
+            return len(PARA) + self.extra_paras.index(name)
+        raise KeyError(name)
 
     # 문단
     def p(self, para, runs, extra=""):
@@ -268,15 +366,15 @@ class Doc:
             ctrl, self.lead = self.lead, ""
         if self.next_ctrl:
             ctrl, self.next_ctrl = ctrl + self.next_ctrl, ""
-        first = CHAR_ID[runs[0][0]] if runs else CHAR_ID["body"]
+        first = self.cid(runs[0][0]) if runs else CHAR_ID["body"]
         head = '<hp:run charPrIDRef="%d">%s</hp:run>' % (first, ctrl) if ctrl else ""
-        body = "".join('<hp:run charPrIDRef="%d"><hp:t>%s</hp:t></hp:run>' % (CHAR_ID[c], escape(t)) for c, t in runs)
+        body = "".join('<hp:run charPrIDRef="%d"><hp:t>%s</hp:t></hp:run>' % (self.cid(c), escape(t)) for c, t in runs)
         if extra:
             body += '<hp:run charPrIDRef="%d">%s<hp:t/></hp:run>' % (first, extra)
         brk = "1" if self.next_break else "0"
         self.next_break = False
         return ('<hp:p id="%d" paraPrIDRef="%d" styleIDRef="0" pageBreak="%s" columnBreak="0" merged="0">%s%s</hp:p>'
-                % (self.pid, PARA_ID[para], brk, head, body))
+                % (self.pid, self.pid_of(para), brk, head, body))
 
     def add(self, para, char, text):
         self.parts.append(self.p(para, [(char, text)]))
@@ -285,7 +383,7 @@ class Doc:
         self.pid += 1
         return ('<hp:p id="%d" paraPrIDRef="%d" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
                 '<hp:run charPrIDRef="%d"><hp:t>%s</hp:t></hp:run></hp:p>'
-                % (self.pid, PARA_ID[para], CHAR_ID[char], escape(text)))
+                % (self.pid, self.pid_of(para), self.cid(char), escape(text)))
 
     # 표
     def tbl(self, cells, n_rows, n_cols, col_w, row_h, para="tblp", repeat=0):
@@ -335,6 +433,7 @@ class Doc:
         taken = [[False] * n_cols for _ in range(n_rows)]
         aligns = t.get("align") or []
         out = []
+        head_fill = t.get("head_fill", HEAD_FILL)
         for r, row in enumerate(rows):
             c = 0
             for cell in row:
@@ -348,18 +447,20 @@ class Doc:
                 is_head = r < head or (label and c == 0)
                 al = cell.get("a") or ("c" if is_head else (aligns[c] if c < len(aligns) else "c"))
                 texts = cell["t"] if isinstance(cell["t"], list) else [cell["t"]]
-                ch = t.get("th", "th") if is_head else t.get("td", "td")
-                inner = "".join(self.cell_p((cell_kind(x) or ("tc" if al == "c" else "tl")) if not is_head else "tc", ch, x)
-                                for x in texts)
-                bf = self.border(style, r, c, rs, cs, n_rows, n_cols, head, is_head)
+                ch = cell.get("char") or (t.get("th", "th") if is_head else t.get("td", "td"))
+                inner = "".join(
+                    self.cell_p(((cell_kind(x) if al != "c" else None) or ("tc" if al == "c" else "tl"))
+                                if not is_head else "tc", ch, x)
+                    for x in texts)
+                bf = self.border(style, r, c, rs, cs, n_rows, n_cols, head, is_head, head_fill)
                 out.append((r, c, rs, cs, inner, bf))
                 c += cs
         row_h = [t.get("row_h", {}).get(str(i), CELL_H) for i in range(n_rows)]
         return out, n_rows, n_cols, row_h
 
-    def border(self, style, r, c, rs, cs, n_rows, n_cols, head, is_head):
+    def border(self, style, r, c, rs, cs, n_rows, n_cols, head, is_head, head_fill=HEAD_FILL):
         r1, c1 = r + rs, c + cs
-        fill = HEAD_FILL if is_head and style != "minutes" else None
+        fill = head_fill if is_head and style != "minutes" else None
         if style == "open":  # 맨 왼쪽 · 오른쪽 세로선 없는 열린 표
             left = None if c == 0 else THIN
             right = None if c1 == n_cols else THIN
@@ -388,6 +489,73 @@ class Doc:
         inner = (self.cell_p("center", "title_sub", sub) if sub else "") + self.cell_p("center", "title", title)
         self.tbl([(0, 0, 1, 1, inner, bf)], 1, 1, [self.text_w], [4800 if sub else 3400])
 
+    def head_box(self, style, sub, title, date=None):
+        """맨 위 제목(헤드라인) 모양 8가지."""
+        if style == "line":
+            self.title_box(sub, title)
+        elif style == "blackbar":
+            bar = self.fills.get(None, None, None, None, "#000000")
+            none = self.fills.get(None, None, None, None)
+            sub_lines = sub if isinstance(sub, list) else (sub.split("\n") if sub else [])
+            inner = "".join(self.cell_p("tc", "title_sub", s) for s in sub_lines[:2])
+            inner += self.cell_p("tc", "head_title_lg", title)
+            cells = [(0, 0, 1, 1, self.cell_p("tc", "tiny", ""), bar),
+                     (1, 0, 1, 1, inner, none),
+                     (2, 0, 1, 1, self.cell_p("tc", "tiny", ""), bar)]
+            self.tbl(cells, 3, 1, [self.text_w], [850, 5200 if sub else 3600, 850])
+        elif style == "skybox":
+            if sub:
+                self.add("head_center", "title_sub", sub)
+            bf = self.fills.get(None, None, S(1.5, SKY_LINE), S(1.5, SKY_LINE), SKY_FILL)
+            self.tbl([(0, 0, 1, 1, self.cell_p("tc", "title", title), bf)], 1, 1, [self.text_w], [3400])
+        elif style == "underline":
+            none = self.fills.get(None, None, None, None)
+            line_bf = self.fills.get(None, None, S(1.5, "#000000"), S(0.4, "#000000"))
+            col_w = self.widths([20, 60, 20])
+            cells = [(0, 0, 1, 3, self.cell_p("tc", "head_title_wide", title), none),
+                     (1, 0, 1, 1, self.cell_p("tc", "tiny", ""), none),
+                     (1, 1, 1, 1, self.cell_p("tc", "tiny", ""), line_bf),
+                     (1, 2, 1, 1, self.cell_p("tc", "tiny", ""), none)]
+            self.tbl(cells, 2, 3, col_w, [3000, 350])
+            if sub:
+                self.add("head_right", "title_sub", sub)
+        elif style == "shadow":
+            bf = self.fills.get(S(0.4, NAVY_DARK), S(2.0, NAVY_DARK), S(0.4, NAVY_DARK), S(2.0, NAVY_DARK))
+            inner = (self.cell_p("tc", "title_sub", sub) if sub else "") + self.cell_p("tc", "title", title)
+            self.tbl([(0, 0, 1, 1, inner, bf)], 1, 1, [self.text_w], [5600 if sub else 3600])
+        elif style == "tricolor":
+            self.add("head_left", "note", date or "[연도]. [월].")
+            if sub:
+                self.add("head_center", "title_sub", sub)
+            self.add("center", "title", title)
+            col_w = self.widths([70, 10, 20])
+            cells = [(0, 0, 1, 1, self.cell_p("tc", "tiny", ""), self.fills.get(None, None, None, None, NAVY_DARK)),
+                     (0, 1, 1, 1, self.cell_p("tc", "tiny", ""), self.fills.get(None, None, None, None, TRI_ORANGE)),
+                     (0, 2, 1, 1, self.cell_p("tc", "tiny", ""), self.fills.get(None, None, None, None, TRI_GREEN))]
+            self.tbl(cells, 1, 3, col_w, [500])
+        elif style == "navytop":
+            none = self.fills.get(None, None, None, None)
+            navy = self.fills.get(None, None, None, None, NAVY_DARK)
+            bottom_dbl = self.fills.get(None, None, None, DBL)
+            col_w = self.widths([30, 40, 30])
+            inner = (self.cell_p("tc", "title_sub", sub) if sub else "") + self.cell_p("tc", "head_title_wide", title)
+            cells = [(0, 0, 1, 1, self.cell_p("tc", "tiny", ""), none),
+                     (0, 1, 1, 1, self.cell_p("tc", "tiny", ""), navy),
+                     (0, 2, 1, 1, self.cell_p("tc", "tiny", ""), none),
+                     (1, 0, 1, 3, inner, bottom_dbl)]
+            self.tbl(cells, 2, 3, col_w, [500, 4400 if sub else 3200])
+        elif style == "label":
+            if sub:
+                self.add("head_left", "title_sub", sub)
+            tag_bf = self.fills.get(S(0.12, BAR_COLOR), S(0.12, BAR_COLOR), S(0.12, BAR_COLOR), S(0.12, BAR_COLOR), BAR_COLOR)
+            box_bf = self.fills.get(THIN, THIN, THIN, THIN)
+            col_w = self.widths([18, 82])
+            cells = [(0, 0, 1, 1, self.cell_p("tc", "head_label_tag", "[보 고]"), tag_bf),
+                     (0, 1, 1, 1, self.cell_p("tc", "title", title), box_bf)]
+            self.tbl(cells, 1, 2, col_w, [3200])
+        else:
+            raise ValueError("알 수 없는 head 모양 : %r" % style)
+
     def cover_box(self, sub, title):
         """표지 제목 상자 : 위 · 아래 검은 띠(2.35mm 칠한 줄) 사이에 사업명과 제목"""
         bar = self.fills.get(None, None, None, None, "#000000")
@@ -401,19 +569,45 @@ class Doc:
         bf = self.fills.get(THIN, THIN, THIN, THIN, BOX_FILL)
         self.tbl([(0, 0, 1, 1, self.cell_p("boxp", "body", text), bf)], 1, 1, [self.text_w], [2600], para="barp")
 
-    def bar(self, text):
-        """1행×3열 : [번호(짙은 바탕 · 흰 글자) │ 빈칸 │ 제목(밑줄)]"""
+    def bar(self, spec):
+        """큰 제목 막대. 문자열이면 기본(로마 숫자 · 남색), dict 이면 파랑 띠형(style='blue') 또는 지정 번호(no)."""
+        if isinstance(spec, dict):
+            title = spec["title"]
+            if spec.get("style") == "blue":
+                self.bar_no += 1
+                no = spec.get("no") or str(self.bar_no)
+                w = [3000, self.text_w - 3000]
+                cells = [(0, 0, 1, 1, self.cell_p("tc", "bar_no", no), self.fills.get(None, None, None, None, BAR_BLUE)),
+                         (0, 1, 1, 1, self.cell_p("tl", "bar", title), self.fills.get(None, None, None, S(0.4, BAR_BLUE), BAR_BLUE_BG))]
+                self.tbl(cells, 1, 2, w, [2850], para="barp")
+                return
+            no = spec.get("no")
+            if no is None:
+                no = ROMAN[self.bar_no]
+                self.bar_no += 1
+            no_w = 5400 if len(no) > 2 else 3000
+            gap_w = 1000 if len(no) > 2 else 1300
+            w = [no_w, gap_w, self.text_w - no_w - gap_w]
+            cells = [(0, 0, 1, 1, self.cell_p("tc", "bar_no", no), self.fills.get(None, None, None, None, BAR_COLOR)),
+                     (0, 1, 1, 1, self.cell_p("tl", "bar", ""), self.fills.get(None, None, None, None)),
+                     (0, 2, 1, 1, self.cell_p("tl", "bar", title), self.fills.get(None, None, None, S(0.4, BAR_LINE)))]
+            self.tbl(cells, 1, 3, w, [2850], para="barp")
+            return
         no = ROMAN[self.bar_no]
         self.bar_no += 1
         w = [3000, 1300, self.text_w - 4300]
         cells = [(0, 0, 1, 1, self.cell_p("tc", "bar_no", no), self.fills.get(None, None, None, None, BAR_COLOR)),
                  (0, 1, 1, 1, self.cell_p("tl", "bar", ""), self.fills.get(None, None, None, None)),
-                 (0, 2, 1, 1, self.cell_p("tl", "bar", text), self.fills.get(None, None, None, S(0.4, BAR_LINE)))]
+                 (0, 2, 1, 1, self.cell_p("tl", "bar", spec), self.fills.get(None, None, None, S(0.4, BAR_LINE)))]
         self.tbl(cells, 1, 3, w, [2850], para="barp")
 
-    def shadow_box(self, sub, title):
-        """조치결과서 표지 상자 : 그림자(짙은 바탕) 위에 흰 상자, 두 상자를 묶은 개체"""
-        W, H, dx, dy = 44600, 8400, 700, 600
+    def shadow_box(self, sub, title, width=44600, height=8400, dx=700, dy=600, shadow_color=SHADOW,
+                   sub_char="a_sub", title_char="a_title", para="tc"):
+        """조치결과서 표지 · 그림자 상자 : 그림자(짙은 바탕) 위에 흰 상자, 두 상자를 묶은 개체"""
+        self.sid += 1
+        cid = 1999 if self.sid == 1 else 1999 + self.sid * 10
+        rbase = 0 if self.sid == 1 else self.sid * 10
+        W, H = width, height
         fw, fh = W - dx, H - dy
 
         def geo(x, y, w, h):
@@ -425,6 +619,7 @@ class Doc:
                     % (x, y, w, h, w, h, w // 2, h // 2, x, y))
 
         def rect(n, x, y, w, h, line, color, text=""):
+            rn = rbase + n
             return ('<hp:rect id="%d" zOrder="%d" numberingType="NONE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" '
                     'lock="0" dropcapstyle="None" href="" groupLevel="1" instid="%d" ratio="0">%s'
                     '<hp:lineShape color="#000000" width="%d" style="SOLID" endCap="FLAT" headStyle="NORMAL" '
@@ -432,25 +627,173 @@ class Doc:
                     'outlineStyle="NORMAL" alpha="0"/><hc:fillBrush><hc:winBrush faceColor="%s" hatchColor="#000000" '
                     'alpha="0"/></hc:fillBrush><hp:shadow type="NONE" color="#000000" offsetX="0" offsetY="0" alpha="0"/>'
                     '%s<hc:pt0 x="0" y="0"/><hc:pt1 x="%d" y="0"/><hc:pt2 x="%d" y="%d"/><hc:pt3 x="0" y="%d"/></hp:rect>'
-                    % (n, n, 2000 + n, geo(x, y, w, h), line, color, text, w, w, h, h))
+                    % (rn, n, 2000 + rn, geo(x, y, w, h), line, color, text, w, w, h, h))
 
+        inner_p = (self.cell_p(para, sub_char, sub) if sub else "") + self.cell_p(para, title_char, title)
         text = ('<hp:drawText lastWidth="%d" name="" editable="0"><hp:subList id="" textDirection="HORIZONTAL" '
                 'lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" '
-                'textHeight="0" hasTextRef="0" hasNumRef="0">%s%s</hp:subList>'
+                'textHeight="0" hasTextRef="0" hasNumRef="0">%s</hp:subList>'
                 '<hp:textMargin left="284" right="284" top="284" bottom="284"/></hp:drawText>'
-                % (fw, self.cell_p("tc", "a_sub", sub), self.cell_p("tc", "a_title", title)))
-        x = ('<hp:container id="1999" zOrder="0" numberingType="PICTURE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" '
-             'lock="0" dropcapstyle="None" href="" groupLevel="0" instid="1999">%s%s%s'
+                % (fw, inner_p))
+        x = ('<hp:container id="%d" zOrder="0" numberingType="PICTURE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" '
+             'lock="0" dropcapstyle="None" href="" groupLevel="0" instid="%d">%s%s%s'
              '<hp:sz width="%d" widthRelTo="ABSOLUTE" height="%d" heightRelTo="ABSOLUTE" protect="0"/>'
              '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" '
              'vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
              '<hp:outMargin left="0" right="0" top="0" bottom="0"/></hp:container>'
-             % (geo(0, 0, W, H), rect(0, dx, dy, fw, fh, 56, SHADOW), rect(1, 0, 0, fw, fh, 84, "#FFFFFF", text), W, H))
+             % (cid, cid, geo(0, 0, W, H), rect(0, dx, dy, fw, fh, 56, shadow_color),
+                rect(1, 0, 0, fw, fh, 84, "#FFFFFF", text), W, H))
         self.parts.append(self.p("center", [], extra=x))
 
     def gap(self, size):
         """표지의 빈 칸 : 빈 줄 여러 개 대신 위 간격 하나(gap_s · gap_m · gap_l)"""
         self.parts.append(self.p("gap_" + size, [("blank", "")]))
+
+    def vgap(self, mm):
+        """지정한 mm 만큼 세로 빈 간격을 둔다(쪽 안 위치 고정용)."""
+        prev = max(0, round(MM * mm) - 100)
+        self.parts.append(self.p(("CENTER", 0, 0, prev, 0, 100), [("tiny", "")]))
+
+    def _side(self, v):
+        if v is None:
+            return None
+        if isinstance(v, str):
+            presets = {
+                "none": None,
+                "thin": THIN,
+                "med": S(0.4),
+                "thick": S(1.5),
+                "dbl": DBL,
+                "dot": ("DOT", 0.12, "#666666"),
+            }
+            if v in presets:
+                return presets[v]
+            raise ValueError("알 수 없는 선 이름 : %r" % v)
+        return (v[0], v[1], v[2])
+
+    def grid_box(self, spec):
+        """쪽 안 치수(mm)와 칸 위치가 고정된 표(표지 · 책등 · 라벨 · CD 자켓용)."""
+        col_w = [round(MM * w) for w in spec["cols_mm"]]
+        row_h = [round(MM * h) for h in spec["rows_mm"]]
+        n_cols, n_rows = len(col_w), len(row_h)
+        outer = self._side(spec.get("outer"))
+        inner = self._side(spec.get("inner"))
+        def_m = spec.get("margin_mm", [1.8, 1.8, 0.5, 0.5])
+        def_m_hu = [round(MM * v) for v in def_m]
+        align_map = {"l": "LEFT", "c": "CENTER", "r": "RIGHT"}
+
+        taken = [[False] * n_cols for _ in range(n_rows)]
+        cell_specs = []
+        for c in spec.get("cells", []):
+            r0, c0 = c["r"], c["c"]
+            rs, cs = c.get("rs", 1), c.get("cs", 1)
+            for rr in range(r0, r0 + rs):
+                for cc in range(c0, c0 + cs):
+                    taken[rr][cc] = True
+            cell_specs.append((r0, c0, rs, cs, c))
+        for r in range(n_rows):
+            for c in range(n_cols):
+                if not taken[r][c]:
+                    cell_specs.append((r, c, 1, 1, {}))
+        cell_specs.sort(key=lambda x: (x[0], x[1]))
+
+        self.tid += 1
+        rows_xml = []
+        for r in range(n_rows):
+            tcs = []
+            for r0, c0, rs, cs, cd in cell_specs:
+                if r0 != r:
+                    continue
+                r1, c1 = r0 + rs, c0 + cs
+                b_ov = cd.get("b") or {}
+                b_all = self._side(b_ov["all"]) if "all" in b_ov else None
+
+                def pick(side_key, is_edge):
+                    if side_key in b_ov:
+                        return self._side(b_ov[side_key])
+                    if "all" in b_ov:
+                        return b_all
+                    return outer if is_edge else inner
+
+                bf = self.fills.get(
+                    pick("l", c0 == 0),
+                    pick("r", c1 == n_cols),
+                    pick("t", r0 == 0),
+                    pick("b", r1 == n_rows),
+                    cd.get("fill"),
+                )
+                raw_t = cd.get("t")
+                if raw_t is None or raw_t == "" or raw_t == []:
+                    inner_xml = self.cell_p(("CENTER", 0, 0, 0, 0, 100), "tiny", "")
+                    m_hu = [0, 0, 0, 0] if "margin_mm" not in cd else [round(MM * v) for v in cd["margin_mm"]]
+                else:
+                    lines = raw_t if isinstance(raw_t, list) else [raw_t]
+                    parts = []
+                    base_font = cd.get("font", "HY")
+                    base_size = cd.get("size", 12)
+                    base_bold = cd.get("bold", False)
+                    base_color = cd.get("color", "#000000")
+                    base_u = cd.get("u", False)
+                    base_a = cd.get("a", "c")
+                    base_ls = cd.get("ls", 130)
+                    for ln in lines:
+                        if isinstance(ln, dict):
+                            txt = ln.get("t", "")
+                            f_idx = FONT_KEY[ln.get("font", base_font)]
+                            sz = ln.get("size", base_size)
+                            bd = ln.get("bold", base_bold)
+                            col = ln.get("color", base_color)
+                            ul = ln.get("u", base_u)
+                            al = align_map[ln.get("a", base_a)]
+                            ls = ln.get("ls", base_ls)
+                            prev_hu = round(ln.get("prev_pt", 0) * 100)
+                            nxt_hu = round(ln.get("next_pt", 0) * 100)
+                            left_hu = round(MM * ln.get("left_mm", 0))
+                        else:
+                            txt = ln
+                            f_idx = FONT_KEY[base_font]
+                            sz = base_size
+                            bd = base_bold
+                            col = base_color
+                            ul = base_u
+                            al = align_map[base_a]
+                            ls = base_ls
+                            prev_hu, nxt_hu, left_hu = 0, 0, 0
+                        cspec = (f_idx, sz, bd, col, 0, ul)
+                        pspec = (al, left_hu, 0, prev_hu, nxt_hu, ls)
+                        parts.append(self.cell_p(pspec, cspec, txt))
+                    inner_xml = "".join(parts)
+                    m_hu = [round(MM * v) for v in cd["margin_mm"]] if "margin_mm" in cd else def_m_hu
+
+                w = sum(col_w[c0:c1])
+                h = sum(row_h[r0:r1])
+                tdir = cd.get("dir", "HORIZONTAL")
+                va = cd.get("va", "CENTER")
+                tcs.append(
+                    '<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" '
+                    'borderFillIDRef="%d"><hp:subList id="" textDirection="%s" lineWrap="BREAK" '
+                    'vertAlign="%s" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" '
+                    'hasTextRef="0" hasNumRef="0">%s</hp:subList><hp:cellAddr colAddr="%d" rowAddr="%d"/>'
+                    '<hp:cellSpan colSpan="%d" rowSpan="%d"/><hp:cellSz width="%d" height="%d"/>'
+                    '<hp:cellMargin left="%d" right="%d" top="%d" bottom="%d"/></hp:tc>'
+                    % (bf, tdir, va, inner_xml, c0, r0, cs, rs, w, h, m_hu[0], m_hu[1], m_hu[2], m_hu[3])
+                )
+            rows_xml.append("<hp:tr>%s</hp:tr>" % "".join(tcs))
+
+        tbl_xml = (
+            '<hp:tbl id="%d" zOrder="%d" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" '
+            'lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="%d" colCnt="%d" '
+            'cellSpacing="0" borderFillIDRef="1" noAdjust="0">'
+            '<hp:sz width="%d" widthRelTo="ABSOLUTE" height="%d" heightRelTo="ABSOLUTE" protect="0"/>'
+            '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" '
+            'vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
+            '<hp:outMargin left="0" right="0" top="0" bottom="0"/>'
+            '<hp:inMargin left="%d" right="%d" top="%d" bottom="%d"/>%s</hp:tbl>'
+            % (1000 + self.tid, self.tid, n_rows, n_cols, sum(col_w), sum(row_h),
+               def_m_hu[0], def_m_hu[1], def_m_hu[2], def_m_hu[3], "".join(rows_xml))
+        )
+        p_al = align_map.get(spec.get("align", "c"), "CENTER")
+        self.parts.append(self.p((p_al, 0, 0, 0, 0, 100), [], extra=tbl_xml))
 
     def org_table(self, orgs):
         """표지 맨 아래 수행사 : 선 없는 2열 표 「(주) │ 이름」"""
@@ -471,7 +814,7 @@ class Doc:
 
 def kind(line):
     """줄 맨 앞 기호 → (문단 모양, 글자 모양)"""
-    if line.startswith("□"):
+    if line.startswith(("□", "⇒")):
         return "h1", "h1"
     if line.startswith(("○", "◦", "❍")):
         return "h2", "body"
@@ -488,17 +831,23 @@ def kind(line):
     return "body", "body"
 
 
-def build_cover(d, cv):
+def build_cover(d, cv, head=None):
     if cv["type"] == "report":  # 공정보고 등 : 상자 제목 → 가운데 날짜 → 맨 아래 수행사
         d.gap("m")
-        d.cover_box(cv["sub"], cv["title"])
+        if head:
+            d.head_box(head, cv["sub"], cv["title"], date=cv.get("date"))
+        else:
+            d.cover_box(cv["sub"], cv["title"])
         d.gap("l")
         d.add("center", "cv_date", cv["date"])
         d.gap("l")
         d.org_table(cv["orgs"])
     else:  # 조치결과서 : 그림자 상자 → 날짜 → 발주처
         d.gap("s")
-        d.shadow_box(cv["sub"], cv["title"])
+        if head:
+            d.head_box(head, cv["sub"], cv["title"], date=cv.get("date"))
+        else:
+            d.shadow_box(cv["sub"], cv["title"])
         d.gap("m")
         d.add("center", "a_date", cv["date"])
         d.gap("m")
@@ -508,13 +857,34 @@ def build_cover(d, cv):
 
 def build_section(form):
     d = Doc(form)
+    head = form.get("head")
+    if head is not None and head not in HEAD_KEYS:
+        raise ValueError("알 수 없는 head 모양 : %r" % head)
+    has_title_box = any(isinstance(i, dict) and "title_box" in i for i in form["body"])
+    cover_head = None
+    if head:
+        if has_title_box:
+            pass
+        elif form.get("cover"):
+            cover_head = head
+        else:
+            sys.stderr.write("경고 : %s 에는 title_box 나 cover 가 없어 head(%s) 를 적용하지 않음\n" % (form["key"], head))
     if form.get("cover"):
-        build_cover(d, form["cover"])
+        build_cover(d, form["cover"], head=cover_head)
+    head_used = False
     for item in form["body"]:
         if isinstance(item, str):
             d.add(*kind(item), item)
         elif "title_box" in item:
-            d.title_box(item["title_box"].get("sub"), item["title_box"]["title"])
+            tb = item["title_box"]
+            if head and not head_used:
+                d.head_box(head, tb.get("sub"), tb["title"])
+                head_used = True
+            else:
+                d.title_box(tb.get("sub"), tb["title"])
+        elif "head_box" in item:
+            hb = item["head_box"]
+            d.head_box(hb["style"], hb.get("sub"), hb["title"], date=hb.get("date"))
         elif "summary" in item:
             d.summary_box(item["summary"])
         elif "bar" in item:
@@ -522,10 +892,16 @@ def build_section(form):
         elif "table" in item:
             d.table(item["table"])
         elif "line" in item:  # 글자 · 문단 모양을 정해 쓰는 줄
+            if item.get("page_break"):
+                d.next_break = True
             d.add(item.get("para", "body"), item["char"], item["line"])
+        elif "vgap" in item:
+            d.vgap(item["vgap"])
+        elif "grid_box" in item:
+            d.grid_box(item["grid_box"])
         else:
             raise ValueError("모르는 항목 : %r" % item)
-    return d.xml(), d.fills
+    return d.xml(), d.fills, d.extra_chars, d.extra_paras
 
 
 def plain_text(form):
@@ -547,15 +923,36 @@ def plain_text(form):
             out.append(item)
         elif "table" in item:
             out += list(cells(item["table"]))
+        elif "bar" in item:
+            b = item["bar"]
+            if isinstance(b, dict):
+                out.append(" ".join(x for x in (b.get("no"), b.get("title")) if x))
+            else:
+                out.append(b)
+        elif "head_box" in item:
+            hb = item["head_box"]
+            out.append(" ".join(x for x in (hb.get("sub"), hb.get("title")) if x))
+        elif "vgap" in item:
+            continue
+        elif "grid_box" in item:
+            for c in item["grid_box"].get("cells", []):
+                raw = c.get("t")
+                if not raw:
+                    continue
+                items = raw if isinstance(raw, list) else [raw]
+                for ln in items:
+                    txt = ln.get("t", "") if isinstance(ln, dict) else ln
+                    if txt:
+                        out.append(txt)
         else:
-            v = item.get("title_box") or item.get("summary") or item.get("bar") or item.get("line")
+            v = item.get("title_box") or item.get("summary") or item.get("line")
             out.append(" ".join(v.values()) if isinstance(v, dict) else v)
     return "\n".join(out)
 
 
 def package(form):
     """{zip 안 이름: 내용}. 순서도 이대로 쓴다(mimetype 이 맨 앞)."""
-    section, fills = build_section(form)
+    section, fills, extra_chars, extra_paras = build_section(form)
     title = escape(form["name"])
     hpf = (XML + '<opf:package %s version="" unique-identifier="" id=""><opf:metadata><opf:title>%s</opf:title>'
            '<opf:language>ko</opf:language><opf:meta name="creator" content="text">%s</opf:meta>'
@@ -585,7 +982,7 @@ def package(form):
         ("version.xml", (XML + '<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" '
                          'tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="1" buildNumber="0" os="1" '
                          'xmlVersion="1.4" application="%s" appVersion="1.0"/>' % AUTHOR).encode("utf-8")),
-        ("Contents/header.xml", header_xml(fills).encode("utf-8")),
+        ("Contents/header.xml", header_xml(fills, extra_chars, extra_paras).encode("utf-8")),
         ("Contents/section0.xml", section.encode("utf-8")),
         ("Preview/PrvText.txt", plain_text(form).encode("utf-8")),
         ("settings.xml", (XML + '<ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" '
@@ -605,8 +1002,8 @@ def package(form):
     ]
 
 
-def write(form, out_dir):
-    path = Path(out_dir) / (form["key"] + ".hwpx")
+def write(form, out_dir, filename=None):
+    path = Path(out_dir) / (filename or (form["key"] + ".hwpx"))
     path.parent.mkdir(parents=True, exist_ok=True)
     # 어느 PC · 시간대 · Python 에서도 같은 바이트 : 시각 고정, 압축 안 함(zlib 판마다 deflate 결과가 다름),
     # 만든 시스템 · 판 · 속성 고정
@@ -632,19 +1029,74 @@ def load():
     return json.loads(text)["forms"]
 
 
+def load_covers():
+    """표지 틀 정의(covers.json)를 읽는다."""
+    if not COVER_SPEC.exists():
+        return []
+    text = COVER_SPEC.read_bytes().decode("utf-8-sig").replace("\r\n", "\n")
+    return json.loads(text)["covers"]
+
+
 def main():
-    ap = argparse.ArgumentParser(description="보고자료 한글(HWPX) 틀 만들기")
-    ap.add_argument("--out", default=str(OUT))
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+    ap = argparse.ArgumentParser(description="보고자료 · 표지 한글(HWPX) 틀 만들기")
+    ap.add_argument("--out", default=None, help="출력 폴더(지정하지 않으면 기본 assets/forms 또는 assets/covers)")
+    ap.add_argument("--covers", action="store_true", help="표지 틀(covers.json)만 따로 만든다")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--list-heads", action="store_true", help="맨 위 제목 모양 8가지 목록 출력")
+    ap.add_argument("--form", help="한 틀만 다시 만들 때 틀 키")
+    ap.add_argument("--head", choices=HEAD_KEYS, help="맨 위 제목 모양 키 (--form 과 함께 사용)")
     a = ap.parse_args()
-    forms = load()
-    if a.list:
-        for f in forms:
-            print("%-9s %s" % (f["key"], f["name"]))
+    if a.list_heads:
+        for i, (k, label) in enumerate(HEAD_STYLES, 1):
+            print("%d  %-10s %s" % (i, k, label))
         return 0
-    for f in forms:
-        p = write(f, a.out)
+    forms = load()
+    covers = load_covers()
+    if a.list:
+        if a.covers:
+            for c in covers:
+                print("%-11s %-4s %-3s %s" % (c["key"], c["group"], c["paper"], c["name"]))
+        else:
+            for f in forms:
+                print("%-11s %s" % (f["key"], f["name"]))
+        return 0
+    if a.head and not a.form:
+        ap.error("--head 는 --form 과 함께 지정해야 함")
+    if a.form:
+        pool = {c["key"]: (c, COVERS_OUT) for c in covers}
+        if not a.covers:
+            pool.update({f["key"]: (f, OUT) for f in forms})
+        if a.form not in pool:
+            sys.stderr.write("알 수 없는 틀 키 : %s (--list 로 확인)\n" % a.form)
+            return 2
+        f, default_out = pool[a.form]
+        f = dict(f)
+        filename = None
+        if a.head:
+            f["head"] = a.head
+            filename = "%s_%s.hwpx" % (f["key"], a.head)
+        p = write(f, a.out or str(default_out), filename=filename)
         print("만듦 : %s (%s)" % (p.name, f["name"]))
+        return 0
+    if a.covers:
+        out_dir = a.out or str(COVERS_OUT)
+        for c in covers:
+            p = write(c, out_dir)
+            print("만듦 : %s (%s)" % (p.name, c["name"]))
+        return 0
+    out_dir = a.out or str(OUT)
+    for f in forms:
+        p = write(f, out_dir)
+        print("만듦 : %s (%s)" % (p.name, f["name"]))
+    if a.out is None:
+        for c in covers:
+            p = write(c, str(COVERS_OUT))
+            print("만듦 : %s (%s)" % (p.name, c["name"]))
     return 0
 
 
