@@ -7,6 +7,7 @@ AI 도구별 설정 예시의 원본이다. 키 자리는 비어 있다. 각자 
 | `claude/` | `claude_desktop_config.example.json` | `%APPDATA%\Claude\claude_desktop_config.json` (설정 → 개발자 → 구성 편집) |
 | `codex/` | `config.example.toml` | `%USERPROFILE%\.codex\config.toml` 끝에 덧붙임 |
 | `codex/` | `AGENTS.md` | `%USERPROFILE%\.codex\AGENTS.md` (늘 적용 규칙) |
+| `claude-code/dohwa-one-gate/` | `install.py` · `dohwa_one_gate.py` | Claude Code 사용자 설정(`~/.claude/settings.json`)에 설치 도구가 넣음 — DOHWA ONE 사업비 확인 훅 |
 | `antigravity/` | (Claude 와 같은 JSON) | `%USERPROFILE%\.gemini\config\mcp_config.json` |
 | `antigravity/` | (Codex 의 AGENTS.md 와 같은 내용) | `%USERPROFILE%\.gemini\GEMINI.md` |
 
