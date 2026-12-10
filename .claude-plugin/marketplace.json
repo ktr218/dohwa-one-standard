@@ -1,11 +1,11 @@
 {
-  "name": "dohwa-starter",
+  "name": "dohwa-one-standard",
   "owner": {
-    "name": "dohwa-starter contributors"
+    "name": "dohwa-one-standard contributors"
   },
   "plugins": [
     {
-      "name": "dohwa-starter",
+      "name": "dohwa-one-standard",
       "source": "./",
       "description": "DOHWA ONE Standard 스킬 묶음 (입문 세팅 · 실무 어투 · 장표 · 직무별 6종)",
       "version": "1.6.1"

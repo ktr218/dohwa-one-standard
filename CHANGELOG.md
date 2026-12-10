@@ -4,6 +4,7 @@
 
 DOHWA ONE 사업비 확인 훅 (Claude Code).
 
+- 저장소 이름을 `ktr218/dohwa-one-standard` 로 바꿈(옛 주소는 GitHub 가 넘겨 줌). 플러그인 · 마켓플레이스 이름도 `dohwa-one-standard`. 이미 설치했다면 마켓플레이스를 새 주소로 다시 등록. 입문 스킬 `dohwa-starter` 이름은 그대로
 - `configs/claude-code/dohwa-one-gate/` : 답에 사업비 금액이 있는데 그 금액이 그 대화에서 DOHWA ONE 도구(`dohwa-one`)가 낸 값이 아니면 답을 막고 도구로 다시 계산하게 하는 훅
   - `dohwa_one_gate.py` : 도구 결과의 금액을 대화별로 적어 두고(PostToolUse) 마지막 답의 금액과 맞춰 봄(Stop). 억원 · 백만원으로 줄여 적은 값은 반올림 범위까지 통과, 도구로 계산한 값이 아니라고 밝힌 금액은 통과, 한 번 돌려보낸 뒤에는 막지 않음
   - `install.py` : 사용자 설정에 훅을 넣고 빼는 설치 도구 (기존 설정 유지 · 백업 · 다시 돌려도 한 번만)
