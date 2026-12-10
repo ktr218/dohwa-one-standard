@@ -21,8 +21,8 @@
 | [dohwa-ppt](skills/dohwa-ppt/SKILL.md) | 공통 | 장표(PPT) : 보고 유형 9가지 장 구성, 회사 양식 뼈대의 A4 템플릿(양식형 · 디자인형), 기존 장표 정리 | 초안 0.2.0 |
 | [dohwa-pm](skills/dohwa-pm/SKILL.md) | PM | 과업 범위, 공정표 · 공정보고, 회의록, 조치사항 추적 | 초안 0.1.0 |
 | [dohwa-design-review](skills/dohwa-design-review/SKILL.md) | 설계 | 설계기준 검토, 계산서 검산, 도면 대조, GIS | 초안 0.1.0 |
-| [dohwa-quantity-cost](skills/dohwa-quantity-cost/SKILL.md) | 수량 · 내역 | 내역서 검산, 수량 대조, 불일치 탐지 | 초안 0.1.0 |
-| [dohwa-reporting](skills/dohwa-reporting/SKILL.md) | 보고서 | 목차, 장 초안, 표 · 본문 정합성, 보고자료 한글 틀 23개(A · B · C 3형 · 설계VE 별지), 표지 틀 13종(세로 · 가로 · A3 도면 · 책등 · 라벨 · CD), 심의 · 검토의견 점검표 | 초안 0.3.0 |
+| [dohwa-quantity-cost](skills/dohwa-quantity-cost/SKILL.md) | 수량 · 내역 | 내역서 검산, 수량 대조, 불일치 탐지, 수량산출서 · 설계예산서 · 일위대가 엑셀 틀 3종 | 초안 0.2.0 |
+| [dohwa-reporting](skills/dohwa-reporting/SKILL.md) | 보고서 | 목차, 장 초안, 표 · 본문 정합성, 보고자료 한글 틀 23개(A · B · C 3형 · 설계VE 별지), 표지 틀 13종, 성과품 본문 서식 틀 8종(간지 · 설계설명서 · 예산서 본문 갑지 · 목차 · 계산서 앞장), 심의 · 검토의견 점검표 | 초안 0.3.0 |
 | [dohwa-qa](skills/dohwa-qa/SKILL.md) | 품질관리 | 성과품 체크리스트, 출처 검증, 변경이력 | 초안 0.1.0 |
 | [dohwa-dev-support](skills/dohwa-dev-support/SKILL.md) | 개발지원 | 요구사항, 코드 검토, 시험, 배포 문서 | 초안 0.1.0 |
 
@@ -79,6 +79,8 @@
 
 - 심의 · 검토 단계별 조치서 틀 대응과 검토의견 점검표 안내 : [review-comments.md](skills/dohwa-reporting/references/review-comments.md)
 - 성과품 · 도면 · 책등 · 라벨 · CD 표지 틀 13종(`skills/dohwa-reporting/assets/covers/`) 안내 : [covers.md](skills/dohwa-reporting/references/covers.md)
+- 성과품 본문 서식 한글 틀 8종(`skills/dohwa-reporting/assets/deliverables/`) 안내 : [deliverables.md](skills/dohwa-reporting/references/deliverables.md)
+- 수량산출서 · 설계예산서 · 일위대가 엑셀 틀 3종(`skills/dohwa-quantity-cost/assets/sheets/`) 안내 : [sheets.md](skills/dohwa-quantity-cost/references/sheets.md)
 - 틀은 한글 프로그램에서 연 모양을 모두 확인하지는 못했습니다.
 
 ## 폴더

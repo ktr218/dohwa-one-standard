@@ -11,6 +11,7 @@
   - `assets/forms.json` 모든 항목에 `kind` · `variant` · `variant_name` · `when` 메타데이터를 추가하고 `tests/test_forms.py` · `tests/test_review_check.py` 자동 점검 확장
   - 맨 위 제목 모양 8가지(`heads.hwpx` 견본, `--head` 로 골라 다시 만듦)
   - 표지 틀 13종(세로 · 가로 · A3 도면 · 책등 · 라벨 · CD) 추가(`assets/covers/*.hwpx` · `assets/covers.json` · `references/covers.md`, `make_forms.py --covers` 지원)
+  - 성과품 본문 서식 틀 추가 : `dohwa-quantity-cost` 0.2.0 엑셀 틀 3종(`quantity.xlsx` · `estimate.xlsx` · `unitprice.xlsx`, `make_sheets.py` · `references/sheets.md`)과 `dohwa-reporting` 한글 본문 틀 8종(`divider_v` · `divider_h` · `spec_desc` · `estimate_cover` · `toc_report` · `toc_qty` · `calc_hyd` · `calc_struct`, `deliverables.json` · `references/deliverables.md`)
 
 ## 1.5.0 (2026-12-03)
 

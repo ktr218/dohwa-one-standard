@@ -90,7 +90,10 @@ def format_checklist(data, stage=None, discs=None, facs=None, top=15):
     acts = data["acts"]
     lines = ["□ 조건 : %s · %s · %s" % (stage_label, disc_label, fac_label)]
     if not items:
-        lines.append("○ 조건에 맞는 유형이 없음 (--stage 없이 --disc · --fac 조건으로 조회함)")
+        if stage:
+            lines.append("○ 조건에 맞는 유형이 없음 (단계 조건을 빼고 다시 보라)")
+        else:
+            lines.append("○ 조건에 맞는 유형이 없음 (분야 · 시설 조건을 줄여 보라)")
     else:
         for item in items:
             lines.append("")

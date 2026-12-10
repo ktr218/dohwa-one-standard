@@ -158,6 +158,18 @@ class ReviewCheck(unittest.TestCase):
             found_top = re.findall(r"^□ \[[^\]]+\] (\S+) \((?:자주|보통|가끔)\)$", r_top.stdout, re.M)
             self.assertEqual(found_top, ["자주_도심_T01", "자주_일반_T01B"])
 
+            # 빈 결과 안내 : 단계 조건이 있으면 단계 조건 안내, 없으면 분야 · 시설 조건 안내
+            r_empty_stage = run_cli("--data", str(fp), "--stage", "재원협의", "--disc", "wwtp", "--fac", "river")
+            self.assertEqual(r_empty_stage.returncode, 0, r_empty_stage.stderr)
+            self.assertIn("단계 조건을 빼고 다시 보라", r_empty_stage.stdout)
+
+            fixture_strict = dict(fixture, types=[t for t in fixture["types"] if t["disc"]])
+            fp2 = Path(d) / "fixture_strict.json"
+            fp2.write_text(json.dumps(fixture_strict, ensure_ascii=False), encoding="utf-8")
+            r_empty_no_stage = run_cli("--data", str(fp2), "--disc", "wwtp", "--fac", "river")
+            self.assertEqual(r_empty_no_stage.returncode, 0, r_empty_no_stage.stderr)
+            self.assertIn("분야 · 시설 조건을 줄여 보라", r_empty_no_stage.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

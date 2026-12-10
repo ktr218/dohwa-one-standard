@@ -1,0 +1,374 @@
+{
+  "about": "성과품 본문 서식 한글(HWPX) 틀 8종의 정의(간지 · 설계설명서 · 예산서 본문 갑지 · 목차 · 계산서 앞장). 회사 성과품 양식을 따른다. 고친 뒤 scripts/make_forms.py --deliverables 로 다시 만든다.",
+  "rules": [
+    "각 항목에 key · name · group(간지 · 설계설명서 · 예산서 · 목차 · 계산서) · paper(A4) · landscape · when 을 둔다",
+    "글꼴은 회사 글꼴 넷(HY헤드라인M · 휴먼명조 · 한양중고딕 · 맑은 고딕)만 쓴다",
+    "자리 글은 대괄호([사업명] · [공종] · [위치] · [0.000] 등)만 쓰고 실명 · 금액 · 날짜를 넣지 않는다"
+  ],
+  "deliverables": [
+    {
+      "key": "divider_v",
+      "name": "간지 · 세로(장 간지)",
+      "group": "간지",
+      "paper": "A4",
+      "landscape": false,
+      "when": "보고서 본문 · 부록의 장을 나누는 세로 장 간지(장 번호 · 장 이름 · 절 목록)",
+      "margin": [24, 24, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 70},
+        {
+          "grid_box": {
+            "cols_mm": [58, 18, 86],
+            "rows_mm": [22, 12, 12, 12, 12],
+            "margin_mm": [2.5, 2.5, 1.0, 1.0],
+            "cells": [
+              {"r": 0, "c": 0, "t": "제 [N] 장", "font": "HY", "size": 24, "bold": true, "a": "r", "b": {"r": ["SOLID", 1.5, "#595959"], "b": "med"}},
+              {"r": 0, "c": 1, "cs": 2, "t": "[장 이름]", "font": "HY", "size": 24, "bold": true, "a": "l", "b": {"l": ["SOLID", 1.5, "#595959"], "b": "med"}},
+              {"r": 1, "c": 1, "t": "[N].1", "font": "MG", "size": 13, "bold": true, "a": "c", "fill": "#F2F2F2"},
+              {"r": 1, "c": 2, "t": "[절 제목 1]", "font": "MG", "size": 13, "a": "l"},
+              {"r": 2, "c": 1, "t": "[N].2", "font": "MG", "size": 13, "bold": true, "a": "c", "fill": "#F2F2F2"},
+              {"r": 2, "c": 2, "t": "[절 제목 2]", "font": "MG", "size": 13, "a": "l"},
+              {"r": 3, "c": 1, "t": "[N].3", "font": "MG", "size": 13, "bold": true, "a": "c", "fill": "#F2F2F2"},
+              {"r": 3, "c": 2, "t": "[절 제목 3]", "font": "MG", "size": 13, "a": "l"},
+              {"r": 4, "c": 1, "t": "[N].4", "font": "MG", "size": 13, "bold": true, "a": "c", "fill": "#F2F2F2"},
+              {"r": 4, "c": 2, "t": "[절 제목 4]", "font": "MG", "size": 13, "a": "l"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "divider_h",
+      "name": "간지 · 가로(공종 구분)",
+      "group": "간지",
+      "paper": "A4",
+      "landscape": true,
+      "when": "설계예산서 · 수량산출서 · 일위대가표 등 가로 제본철의 공종 구분 간지",
+      "margin": [25, 25, 20, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {"vgap": 58},
+        {
+          "grid_box": {
+            "cols_mm": [200],
+            "rows_mm": [36],
+            "outer": "thin",
+            "cells": [
+              {"r": 0, "c": 0, "t": "[공종]", "font": "HY", "size": 28, "bold": true, "a": "c"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "spec_desc",
+      "name": "설계설명서 · 예정공정표",
+      "group": "설계설명서",
+      "paper": "A4",
+      "landscape": true,
+      "when": "설계예산서 제본철 앞부분에 넣는 A4 가로 설계설명서 본문과 마지막 쪽 12개월 예정공정표",
+      "margin": [20, 20, 15, 12, 0, 10],
+      "page_number": true,
+      "body": [
+        {"line": "1.0  설 계 설 명 서", "char": {"font": "HY", "size": 20, "bold": true}, "para": {"a": "c", "next_pt": 10, "ls": 140}},
+        {"line": "1. 공 사 명 : [사업명]", "char": {"font": "MG", "size": 12, "bold": true}, "para": {"a": "l", "prev_pt": 4, "ls": 150}},
+        {"line": "2. 위    치 : [위치]", "char": {"font": "MG", "size": 12, "bold": true}, "para": {"a": "l", "prev_pt": 3, "ls": 150}},
+        {"line": "3. 공사목적 : [사업 목적 및 배경]", "char": {"font": "MG", "size": 12, "bold": true}, "para": {"a": "l", "prev_pt": 3, "ls": 150}},
+        {"line": "4. 공사기간 : 착공일로부터 [기간]개월", "char": {"font": "MG", "size": 12, "bold": true}, "para": {"a": "l", "prev_pt": 3, "ls": 150}},
+        {"line": "5. 공사개요", "char": {"font": "MG", "size": 12, "bold": true}, "para": {"a": "l", "prev_pt": 4, "next_pt": 2, "ls": 150}},
+        {
+          "table": {
+            "style": "closed",
+            "head": 1,
+            "th": "mg_th",
+            "td": "mg_td",
+            "widths": [18, 34, 30, 18],
+            "align": ["c", "l", "l", "l"],
+            "rows": [
+              ["공 종", "주 요 시 설 물", "규 격 · 물 량", "비 고"],
+              ["[공종 1]", "[시설물 1]", "[규격 · 연장]", "[비고]"],
+              ["[공종 2]", "[시설물 2]", "[규격 · 개소]", "[비고]"],
+              ["[공종 3]", "[시설물 3]", "[내용]", "[비고]"]
+            ]
+          }
+        },
+        {"line": "6. 설계기준 및 공종별 설명", "char": {"font": "MG", "size": 12, "bold": true}, "para": {"a": "l", "prev_pt": 6, "ls": 150}},
+        {"line": "○ 설계기준 : [적용 설계기준 · 표준품셈 · 단가 적용 기준]", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 4, "ls": 150}},
+        {"line": "○ [공종 1] : [시공 범위 · 주요 규격]", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 4, "ls": 150}},
+        {"line": "○ [공종 2] : [시공 범위 · 주요 규격]", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 4, "ls": 150}},
+        {"line": "7. 설계변경 조건", "char": {"font": "MG", "size": 12, "bold": true}, "para": {"a": "l", "prev_pt": 6, "ls": 150}},
+        {"line": "1) 현장 여건이 설계와 상이하거나 위치가 변경될 때", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 5, "ls": 150}},
+        {"line": "2) 공사 시행 중 물량의 증감이 있을 때", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 5, "ls": 150}},
+        {"line": "3) 공법의 변경이 필요하다고 인정될 때", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 5, "ls": 150}},
+        {"line": "4) 기타 공사 시행상 설계변경이 불가피하다고 인정될 때", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 5, "ls": 150}},
+        {"page_break": true},
+        {"line": "■ 예 정 공 정 표", "char": {"font": "HY", "size": 16, "bold": true}, "para": {"a": "l", "next_pt": 6, "ls": 140}},
+        {
+          "table": {
+            "style": "closed",
+            "head": 2,
+            "th": "mg_th",
+            "td": "mg_td",
+            "widths": [26, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 14],
+            "align": ["l", "c", "c", "c", "c", "c", "c", "c", "c", "c", "c", "c", "c", "l"],
+            "rows": [
+              [
+                {"t": "공 종", "rs": 2},
+                {"t": "공사기간(개월)", "cs": 12},
+                {"t": "비 고", "rs": 2}
+              ],
+              ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+              ["1. [공종 1]", "", "", "", "", "", "", "", "", "", "", "", "", "[비고]"],
+              ["  1.1 [세부 공종 1]", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+              ["  1.2 [세부 공종 2]", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+              ["2. [공종 2]", "", "", "", "", "", "", "", "", "", "", "", "", "[비고]"],
+              ["3. [공종 3]", "", "", "", "", "", "", "", "", "", "", "", "", "[비고]"],
+              ["4. [공종 4]", "", "", "", "", "", "", "", "", "", "", "", "", "[비고]"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "estimate_cover",
+      "name": "설계예산서 본문 갑지",
+      "group": "예산서",
+      "paper": "A4",
+      "landscape": true,
+      "when": "설계예산서 본문 맨 앞에 엑셀 갑지와 같은 칸(5단 결재란 · 공사개요 · 총공사비)으로 넣는 한글판 갑지",
+      "margin": [20, 20, 18, 18, 0, 0],
+      "page_number": false,
+      "body": [
+        {
+          "grid_box": {
+            "cols_mm": [45, 57, 31, 31, 31, 31, 31],
+            "rows_mm": [8, 14, 9, 14, 10, 10, 40, 8, 11, 11, 11, 5],
+            "outer": "med",
+            "cells": [
+              {"r": 0, "c": 0, "rs": 2, "cs": 2, "t": "[연도]년 [월]월 [일]일", "font": "MG", "size": 11, "bold": true, "a": "c", "b": {"r": "thin", "b": "thin"}},
+              {"r": 0, "c": 2, "t": "설 계 자", "font": "MG", "size": 10, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 0, "c": 3, "t": "심 사 자", "font": "MG", "size": 10, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 0, "c": 4, "t": "담 당", "font": "MG", "size": 10, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 0, "c": 5, "t": "팀 장", "font": "MG", "size": 10, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"l": "thin", "r": "thin", "b": "thin"}},
+              {"r": 0, "c": 6, "t": "과 장", "font": "MG", "size": 10, "bold": true, "a": "c", "fill": "#D6D6D6", "b": {"l": "thin", "b": "thin"}},
+              {"r": 1, "c": 2, "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 1, "c": 3, "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 1, "c": 4, "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 1, "c": 5, "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 1, "c": 6, "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 2, "c": 0, "cs": 7, "t": "[연도]년도", "font": "MG", "size": 12, "bold": true, "a": "l", "b": {"t": "thin"}},
+              {"r": 3, "c": 0, "cs": 7, "t": "설   계   예   산   서", "font": "HY", "size": 24, "bold": true, "a": "c"},
+              {"r": 4, "c": 0, "cs": 7, "t": "□ 공 사 명 : [사업명]", "font": "MG", "size": 13, "bold": true, "a": "l"},
+              {"r": 5, "c": 0, "cs": 7, "t": "□ 위    치 : [위치]", "font": "MG", "size": 12, "bold": true, "a": "l"},
+              {
+                "r": 6,
+                "c": 0,
+                "cs": 7,
+                "t": [
+                  {"t": "□ 공사개요", "font": "MG", "size": 12, "bold": true, "a": "l", "ls": 150},
+                  {"t": "- [주요 공종 1] : [규격 · 수량]", "font": "MJ", "size": 11, "a": "l", "left_mm": 8, "ls": 150},
+                  {"t": "- [주요 공종 2] : [규격 · 수량]", "font": "MJ", "size": 11, "a": "l", "left_mm": 8, "ls": 150},
+                  {"t": "- [주요 공종 3] : [내용]", "font": "MJ", "size": 11, "a": "l", "left_mm": 8, "ls": 150}
+                ]
+              },
+              {"r": 8, "c": 0, "t": "총 공 사 비", "font": "MG", "size": 12, "bold": true, "a": "c", "fill": "#F2F2F2", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 8, "c": 1, "cs": 4, "t": "일금 [금액 한글]원정", "font": "MG", "size": 12, "bold": true, "a": "l", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 8, "c": 5, "cs": 2, "t": "(￦ [금액])", "font": "MG", "size": 12, "bold": true, "a": "r", "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 9, "c": 0, "t": "도 급 액", "font": "MG", "size": 12, "bold": true, "a": "c", "fill": "#F2F2F2", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 9, "c": 1, "cs": 4, "t": "일금 [금액 한글]원정", "font": "MG", "size": 12, "bold": true, "a": "l", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 9, "c": 5, "cs": 2, "t": "(￦ [금액])", "font": "MG", "size": 12, "bold": true, "a": "r", "b": {"l": "thin", "t": "thin", "b": "thin"}},
+              {"r": 10, "c": 0, "t": "관 급 자 재 대", "font": "MG", "size": 12, "bold": true, "a": "c", "fill": "#F2F2F2", "b": {"r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 10, "c": 1, "cs": 4, "t": "일금 [금액 한글]원정", "font": "MG", "size": 12, "bold": true, "a": "l", "b": {"l": "thin", "r": "thin", "t": "thin", "b": "thin"}},
+              {"r": 10, "c": 5, "cs": 2, "t": "(￦ [금액])", "font": "MG", "size": 12, "bold": true, "a": "r", "b": {"l": "thin", "t": "thin", "b": "thin"}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "toc_report",
+      "name": "보고서 목차 (1단)",
+      "group": "목차",
+      "paper": "A4",
+      "landscape": false,
+      "when": "보고서 본문 앞부분에 점선 이끌기와 장-쪽 번호(1-1), 아래 로마 숫자 쪽 번호로 넣는 1단 목차",
+      "margin": [25, 25, 18, 15, 0, 12],
+      "page_number": "roman",
+      "body": [
+        {"line": "목     차", "char": {"font": "HY", "size": 22, "bold": true}, "para": {"a": "c", "next_pt": 14, "ls": 140}},
+        {"line": "제 1 장  [장 제목 1]", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 8, "next_pt": 4, "ls": 150}},
+        {"toc": {"left": "1.1 [절 제목 1]", "right": "1-1", "font": "MG", "size": 11, "bold": true, "left_mm": 4}},
+        {"toc": {"left": "1.1.1 [항 제목 1]", "right": "1-1", "font": "MG", "size": 10, "bold": false, "left_mm": 10}},
+        {"toc": {"left": "1.1.2 [항 제목 2]", "right": "1-2", "font": "MG", "size": 10, "bold": false, "left_mm": 10}},
+        {"toc": {"left": "1.2 [절 제목 2]", "right": "1-3", "font": "MG", "size": 11, "bold": true, "left_mm": 4}},
+        {"line": "제 2 장  [장 제목 2]", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 10, "next_pt": 4, "ls": 150}},
+        {"toc": {"left": "2.1 [절 제목 1]", "right": "2-1", "font": "MG", "size": 11, "bold": true, "left_mm": 4}},
+        {"toc": {"left": "2.1.1 [항 제목 1]", "right": "2-1", "font": "MG", "size": 10, "bold": false, "left_mm": 10}},
+        {"toc": {"left": "2.2 [절 제목 2]", "right": "2-2", "font": "MG", "size": 11, "bold": true, "left_mm": 4}},
+        {"line": "제 3 장  [장 제목 3]", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 10, "next_pt": 4, "ls": 150}},
+        {"toc": {"left": "3.1 [절 제목 1]", "right": "3-1", "font": "MG", "size": 11, "bold": true, "left_mm": 4}},
+        {"toc": {"left": "3.2 [절 제목 2]", "right": "3-2", "font": "MG", "size": 11, "bold": true, "left_mm": 4}}
+      ]
+    },
+    {
+      "key": "toc_qty",
+      "name": "수량산출서 · 내역서 공종 목차",
+      "group": "목차",
+      "paper": "A4",
+      "landscape": false,
+      "when": "엑셀 출력물을 제본철에 끼울 때 쪽 번호 없이 공종 계층만 적는 공종 목차",
+      "margin": [25, 25, 22, 20, 0, 0],
+      "page_number": false,
+      "body": [
+        {
+          "grid_box": {
+            "cols_mm": [160],
+            "rows_mm": [16],
+            "cells": [
+              {"r": 0, "c": 0, "t": "목     차", "font": "HY", "size": 22, "bold": true, "a": "c", "b": {"t": "med", "b": "dbl"}}
+            ]
+          }
+        },
+        {"vgap": 10},
+        {"line": "Ⅰ. [대공종 1]", "char": {"font": "HY", "size": 15, "bold": true}, "para": {"a": "l", "prev_pt": 6, "next_pt": 4, "ls": 160}},
+        {"line": "1. [중공종 1]", "char": {"font": "MG", "size": 13, "bold": true}, "para": {"a": "l", "left_mm": 8, "prev_pt": 4, "ls": 160}},
+        {"line": "1.1 [세부 공종 1]", "char": {"font": "MJ", "size": 12}, "para": {"a": "l", "left_mm": 16, "ls": 160}},
+        {"line": "1.2 [세부 공종 2]", "char": {"font": "MJ", "size": 12}, "para": {"a": "l", "left_mm": 16, "ls": 160}},
+        {"line": "1.3 [세부 공종 3]", "char": {"font": "MJ", "size": 12}, "para": {"a": "l", "left_mm": 16, "ls": 160}},
+        {"line": "2. [중공종 2]", "char": {"font": "MG", "size": 13, "bold": true}, "para": {"a": "l", "left_mm": 8, "prev_pt": 6, "ls": 160}},
+        {"line": "2.1 [세부 공종 1]", "char": {"font": "MJ", "size": 12}, "para": {"a": "l", "left_mm": 16, "ls": 160}},
+        {"line": "2.2 [세부 공종 2]", "char": {"font": "MJ", "size": 12}, "para": {"a": "l", "left_mm": 16, "ls": 160}},
+        {"line": "Ⅱ. [대공종 2]", "char": {"font": "HY", "size": 15, "bold": true}, "para": {"a": "l", "prev_pt": 12, "next_pt": 4, "ls": 160}},
+        {"line": "1. [중공종 1]", "char": {"font": "MG", "size": 13, "bold": true}, "para": {"a": "l", "left_mm": 8, "prev_pt": 4, "ls": 160}},
+        {"line": "1.1 [세부 공종 1]", "char": {"font": "MJ", "size": 12}, "para": {"a": "l", "left_mm": 16, "ls": 160}},
+        {"line": "1.2 [세부 공종 2]", "char": {"font": "MJ", "size": 12}, "para": {"a": "l", "left_mm": 16, "ls": 160}}
+      ]
+    },
+    {
+      "key": "calc_hyd",
+      "name": "수리계산서 앞장",
+      "group": "계산서",
+      "paper": "A4",
+      "landscape": false,
+      "when": "상 · 하수 수리계산서 앞부분에 설계기준 · 계산 조건 · 계통도 자리 · 관망해석 결과 요약표를 담을 때",
+      "margin": [20, 20, 18, 15, 0, 10],
+      "page_number": true,
+      "body": [
+        {"line": "수 리 계 산 서", "char": {"font": "HY", "size": 20, "bold": true}, "para": {"a": "c", "next_pt": 10, "ls": 140}},
+        {"line": "1. 설계기준", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 4, "ls": 150}},
+        {"line": "○ 적용 기준 : [상수도 설계기준 · 하수도 설계기준 · 상위계획]", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 4, "ls": 150}},
+        {"line": "○ 계획 목표연도 : [목표연도]년", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 4, "ls": 150}},
+        {"line": "2. 계산 조건", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 8, "next_pt": 2, "ls": 150}},
+        {
+          "table": {
+            "style": "open",
+            "head": 1,
+            "th": "mg_th",
+            "td": "mg_td",
+            "widths": [28, 36, 36],
+            "align": ["c", "l", "l"],
+            "rows": [
+              ["항 목", "적 용 기 준", "산 출 근 거 · 비 고"],
+              ["계획 급수(처리)인구", "[인구] 인", "[상위계획]"],
+              ["계획 일최대 유량", "[유량] ㎥/일", "[원단위 적용]"],
+              ["유속 공식 · 조도계수", "[공식명 · 계수]", "[관종별 기준]"],
+              ["허용 수압 · 유속", "[수압 · 유속 기준]", "[설계기준]"]
+            ]
+          }
+        },
+        {"line": "3. 공급(배제) 계통도", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 8, "next_pt": 3, "ls": 150}},
+        {
+          "grid_box": {
+            "cols_mm": [170],
+            "rows_mm": [32],
+            "outer": "dot",
+            "cells": [
+              {"r": 0, "c": 0, "t": "[공급(배제) 계통도 삽입 자리]", "font": "JG", "size": 11, "a": "c"}
+            ]
+          }
+        },
+        {"line": "4. 관망해석 결과 요약", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 8, "ls": 150}},
+        {"line": "(단위 : kgf/㎠, %)", "char": {"font": "JG", "size": 10}, "para": {"a": "r", "next_pt": 2, "ls": 130}},
+        {
+          "table": {
+            "style": "open",
+            "head": 2,
+            "th": "mg_th",
+            "td": "mg_td",
+            "widths": [18, 14, 10, 10, 10, 10, 10, 18],
+            "align": ["c", "c", "c", "c", "c", "c", "c", "l"],
+            "rows": [
+              [
+                {"t": "구 분", "rs": 2},
+                {"t": "평균수압", "rs": 2},
+                {"t": "수압분포비율(%)", "cs": 5},
+                {"t": "검토내용", "rs": 2}
+              ],
+              ["[구간 1]", "[구간 2]", "[구간 3]", "[구간 4]", "[구간 5]"],
+              ["[블록 1]", "[0.00]", "[0.0]", "[0.0]", "[0.0]", "[0.0]", "[0.0]", "[검토내용]"],
+              ["[블록 2]", "[0.00]", "[0.0]", "[0.0]", "[0.0]", "[0.0]", "[0.0]", "[검토내용]"]
+            ]
+          }
+        },
+        {"line": "※ 전산 관망해석 세부 출력표는 별첨함", "char": {"font": "JG", "size": 10}, "para": {"a": "l", "prev_pt": 3, "ls": 130}}
+      ]
+    },
+    {
+      "key": "calc_struct",
+      "name": "구조계산서 앞장",
+      "group": "계산서",
+      "paper": "A4",
+      "landscape": false,
+      "when": "토목 구조계산서 앞부분에 목차 · 설계기준 · 자중 및 연직하중 산출 근거표(소수 3자리)를 담을 때",
+      "margin": [20, 20, 18, 15, 0, 10],
+      "page_number": true,
+      "body": [
+        {"line": "구 조 계 산 서", "char": {"font": "HY", "size": 20, "bold": true}, "para": {"a": "c", "next_pt": 10, "ls": 140}},
+        {"line": "1. 목차", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 4, "ls": 150}},
+        {"line": "1. 서론 (개요 · 설계기준 · 재료강도)", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 6, "ls": 150}},
+        {"line": "2. 하중 산정 (자중 · 활하중 · 토압 · 수압)", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 6, "ls": 150}},
+        {"line": "3. 구조물 안정 검토 (부력 · 지지력 · 전도 · 활동)", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 6, "ls": 150}},
+        {"line": "4. 단면 검토 (부재력 정리 · 휨 · 전단 · 철근 배근)", "char": {"font": "MJ", "size": 11}, "para": {"a": "l", "left_mm": 6, "ls": 150}},
+        {"line": "2. 설계기준 및 재료강도", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 8, "next_pt": 2, "ls": 150}},
+        {
+          "table": {
+            "style": "open",
+            "head": 1,
+            "th": "mg_th",
+            "td": "mg_td",
+            "widths": [20, 28, 32, 20],
+            "align": ["c", "l", "l", "l"],
+            "rows": [
+              ["구 분", "항 목", "설 계 기 준", "비 고"],
+              ["적용 기준", "설계기준", "[콘크리트구조 · 하수도 설계기준]", "[적용 기준]"],
+              ["재료 강도", "콘크리트 설계기준강도", "fck = [강도] MPa", "[규격]"],
+              ["재료 강도", "철근 항복강도", "fy = [강도] MPa", "[규격]"],
+              ["지반 조건", "허용 지지력", "qa = [지지력] kN/㎡", "[지반 보고서]"]
+            ]
+          }
+        },
+        {"line": "3. 자중 및 연직하중 산출 근거", "char": {"font": "HY", "size": 14, "bold": true}, "para": {"a": "l", "prev_pt": 8, "ls": 150}},
+        {"line": "(단위 : ㎥, kN/㎥, kN)", "char": {"font": "JG", "size": 10}, "para": {"a": "r", "next_pt": 2, "ls": 130}},
+        {
+          "table": {
+            "style": "open",
+            "head": 1,
+            "th": "mg_th",
+            "td": "mg_td",
+            "widths": [18, 38, 14, 15, 15],
+            "align": ["c", "l", "c", "c", "c"],
+            "rows": [
+              ["구 분", "산 출 근 거", "체 적(㎥)", "단위중량(kN/㎥)", "중 량(kN)"],
+              ["[부재 1]", "[폭 0.000] × [길이 0.000] × [두께 0.000]", "[0.000]", "[0.000]", "[0.000]"],
+              ["[부재 2]", "[폭 0.000] × [길이 0.000] × [두께 0.000]", "[0.000]", "[0.000]", "[0.000]"],
+              ["[상재 하중]", "[하중 0.000] × [면적 0.000]", "-", "-", "[0.000]"],
+              [{"t": "소 계", "cs": 4, "a": "c"}, "[0.000]"]
+            ]
+          }
+        },
+        {"line": "※ 체적 · 단위중량 · 중량은 소수 3자리([0.000])로 통일하여 기재함", "char": {"font": "JG", "size": 10}, "para": {"a": "l", "prev_pt": 3, "ls": 130}}
+      ]
+    }
+  ]
+}

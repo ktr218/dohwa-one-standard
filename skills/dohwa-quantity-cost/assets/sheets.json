@@ -1,0 +1,538 @@
+{
+  "about": "수량산출서 · 설계예산서 · 일위대가 엑셀(XLSX) 틀 3종의 정의. 회사 성과품 양식을 따른다. 고친 뒤 scripts/make_sheets.py 로 다시 만든다.",
+  "font": "맑은 고딕",
+  "rules": [
+    "실명 · 금액 · 날짜 · 단가 · 요율 숫자를 넣지 않는다(자리 글 [ ] · 0 · 수식만)",
+    "같은 JSON 이면 같은 바이트의 XLSX 가 나온다(zip 시각 · 압축 방식 · docProps 고정)",
+    "A4 방향 · 여백 · 인쇄 영역 · 제목 행 반복을 시트마다 지정한다"
+  ],
+  "books": [
+    {
+      "key": "quantity",
+      "name": "수량산출서",
+      "when": "토목 공종별 수량 집계, 산출근거(산식), 관로 조서를 표준 엑셀 틀로 작성할 때",
+      "sheets": [
+        {
+          "name": "간지",
+          "orientation": "portrait",
+          "margins_mm": [20, 20, 20, 20, 8, 8],
+          "fit_height": 1,
+          "footer": "",
+          "cols": [8, 18, 42, 18, 8],
+          "print_area": "A1:E15",
+          "merges": ["B6:D6", "B8:D8", "B10:D10"],
+          "row_heights": {"1": 24, "5": 24, "6": 30, "7": 18, "8": 44, "9": 18, "10": 30, "11": 24},
+          "frame": {"ref": "B5:D11", "style": "medium"},
+          "rows": [
+            {"r": 6, "cells": {"B": {"v": "[사업명]", "style": "div_sub"}}},
+            {"r": 8, "cells": {"B": {"v": "수 량 산 출 서", "style": "div_title"}}},
+            {"r": 10, "cells": {"B": {"v": "[공종]", "style": "div_sub"}}}
+          ]
+        },
+        {
+          "name": "총괄집계표",
+          "orientation": "portrait",
+          "margins_mm": [15, 15, 18, 15, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [28, 24, 10, 16, 20],
+          "print_area": "A1:E12",
+          "print_titles": "1:3",
+          "head_rows": [3],
+          "merges": ["A1:E1", "A2:C2", "D2:E2", "A7:C7", "A11:C11", "A12:C12"],
+          "row_heights": {"1": 28, "2": 20, "3": 24, "7": 21, "11": 21, "12": 22},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "■ 총괄 수량집계표", "style": "title_l"}}},
+            {"r": 2, "cells": {"A": {"v": "공사명 : [사업명]", "style": "meta_l"}, "D": {"v": "공종 : [공종]", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "공 종", "style": "th"},
+              "B": {"v": "규 격", "style": "th"},
+              "C": {"v": "단 위", "style": "th"},
+              "D": {"v": "수 량", "style": "th"},
+              "E": {"v": "비 고", "style": "th"}
+            }},
+            {"r": 4, "cells": {"A": {"v": "1. [공종 1]", "style": "sec_l"}, "B": {"v": "", "style": "td_l"}, "C": {"v": "", "style": "td_c"}, "D": {"v": "", "style": "td_r"}, "E": {"v": "", "style": "td_l"}}},
+            {"r": 5, "cells": {"A": {"v": "[세부 공종 1]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "[단위]", "style": "td_c"}, "D": {"v": 0, "style": "td_dec2"}, "E": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 6, "cells": {"A": {"v": "[세부 공종 2]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "[단위]", "style": "td_c"}, "D": {"v": 0, "style": "td_dec2"}, "E": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 7, "cells": {"A": {"v": "소 계", "style": "sub_c"}, "D": {"f": "SUM(D5:D6)", "style": "sub_dec2"}, "E": {"v": "", "style": "sub_l"}}},
+            {"r": 8, "cells": {"A": {"v": "2. [공종 2]", "style": "sec_l"}, "B": {"v": "", "style": "td_l"}, "C": {"v": "", "style": "td_c"}, "D": {"v": "", "style": "td_r"}, "E": {"v": "", "style": "td_l"}}},
+            {"r": 9, "cells": {"A": {"v": "[세부 공종 1]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "[단위]", "style": "td_c"}, "D": {"v": 0, "style": "td_dec2"}, "E": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 10, "cells": {"A": {"v": "[세부 공종 2]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "[단위]", "style": "td_c"}, "D": {"v": 0, "style": "td_dec2"}, "E": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 11, "cells": {"A": {"v": "소 계", "style": "sub_c"}, "D": {"f": "SUM(D9:D10)", "style": "sub_dec2"}, "E": {"v": "", "style": "sub_l"}}},
+            {"r": 12, "cells": {"A": {"v": "합 계", "style": "tot_c"}, "D": {"f": "D7+D11", "style": "tot_dec2"}, "E": {"v": "", "style": "tot_l"}}}
+          ]
+        },
+        {
+          "name": "산출근거",
+          "orientation": "portrait",
+          "margins_mm": [15, 15, 18, 15, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [20, 44, 10, 14, 16],
+          "print_area": "A1:E9",
+          "print_titles": "1:3",
+          "head_rows": [3],
+          "merges": ["A1:E1", "A2:C2", "D2:E2", "A9:C9"],
+          "row_heights": {"1": 28, "2": 20, "3": 24, "9": 22},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "▣ 공종별 수량 산출근거", "style": "title_l"}}},
+            {"r": 2, "cells": {"A": {"v": "공사명 : [사업명]", "style": "meta_l"}, "D": {"v": "공종 : [공종]", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "구 분", "style": "th"},
+              "B": {"v": "산 출 근 거(산식)", "style": "th"},
+              "C": {"v": "단 위", "style": "th"},
+              "D": {"v": "수 량", "style": "th"},
+              "E": {"v": "비 고", "style": "th"}
+            }},
+            {"r": 4, "cells": {"A": {"v": "[공종 1]", "style": "td_l"}, "B": {"v": "L = [길이] × [개소] = [값]", "style": "td_l"}, "C": {"v": "m", "style": "td_c"}, "D": {"v": 0, "style": "td_dec2"}, "E": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 5, "cells": {"A": {"v": "[공종 2]", "style": "td_l"}, "B": {"v": "A = [폭] × [길이] = [값]", "style": "td_l"}, "C": {"v": "㎡", "style": "td_c"}, "D": {"v": 0, "style": "td_dec2"}, "E": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 6, "cells": {"A": {"v": "[공종 3]", "style": "td_l"}, "B": {"v": "V = [단면적] × [연장] = [값]", "style": "td_l"}, "C": {"v": "㎥", "style": "td_c"}, "D": {"v": 0, "style": "td_dec2"}, "E": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 7, "cells": {"A": {"v": "[공종 4]", "style": "td_l"}, "B": {"v": "W = [단위중량] × [연장] = [값]", "style": "td_l"}, "C": {"v": "ton", "style": "td_c"}, "D": {"v": 0, "style": "td_dec3"}, "E": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 8, "cells": {"A": {"v": "[공종 5]", "style": "td_l"}, "B": {"v": "N = [개소] = [값]", "style": "td_l"}, "C": {"v": "개소", "style": "td_c"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 9, "cells": {"A": {"v": "합 계", "style": "tot_c"}, "D": {"f": "SUM(D4:D8)", "style": "tot_dec2"}, "E": {"v": "", "style": "tot_l"}}}
+          ]
+        },
+        {
+          "name": "관로조서",
+          "orientation": "portrait",
+          "margins_mm": [15, 15, 18, 15, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [16, 13, 11, 14, 11, 13, 18],
+          "print_area": "A1:G7",
+          "print_titles": "1:3",
+          "head_rows": [3],
+          "merges": ["A1:G1", "A2:E2", "F2:G2"],
+          "row_heights": {"1": 28, "2": 20, "3": 24, "7": 22},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "■ 관로 조서", "style": "title_l"}}},
+            {"r": 2, "cells": {"A": {"v": "노선명 : [노선명]", "style": "meta_l"}, "F": {"v": "(단위 : m, mm)", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "측 점", "style": "th"},
+              "B": {"v": "구간 연장", "style": "th"},
+              "C": {"v": "관 경", "style": "th"},
+              "D": {"v": "관 종", "style": "th"},
+              "E": {"v": "토피", "style": "th"},
+              "F": {"v": "터파기 깊이", "style": "th"},
+              "G": {"v": "비 고", "style": "th"}
+            }},
+            {"r": 4, "cells": {"A": {"v": "[측점 1]", "style": "td_c"}, "B": {"v": 0, "style": "td_dec1"}, "C": {"v": "[관경]", "style": "td_c"}, "D": {"v": "[관종]", "style": "td_c"}, "E": {"v": 0, "style": "td_dec2"}, "F": {"v": 0, "style": "td_dec2"}, "G": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 5, "cells": {"A": {"v": "[측점 2]", "style": "td_c"}, "B": {"v": 0, "style": "td_dec1"}, "C": {"v": "[관경]", "style": "td_c"}, "D": {"v": "[관종]", "style": "td_c"}, "E": {"v": 0, "style": "td_dec2"}, "F": {"v": 0, "style": "td_dec2"}, "G": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 6, "cells": {"A": {"v": "[측점 3]", "style": "td_c"}, "B": {"v": 0, "style": "td_dec1"}, "C": {"v": "[관경]", "style": "td_c"}, "D": {"v": "[관종]", "style": "td_c"}, "E": {"v": 0, "style": "td_dec2"}, "F": {"v": 0, "style": "td_dec2"}, "G": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 7, "cells": {"A": {"v": "계", "style": "tot_c"}, "B": {"f": "SUM(B4:B6)", "style": "tot_dec1"}, "C": {"v": "-", "style": "tot_c"}, "D": {"v": "-", "style": "tot_c"}, "E": {"v": "-", "style": "tot_c"}, "F": {"v": "-", "style": "tot_c"}, "G": {"v": "", "style": "tot_l"}}}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "estimate",
+      "name": "설계예산서",
+      "when": "갑지 · 원가계산서 · 총괄표 · 을지(내역서)를 연동 수식으로 한 파일에 작성할 때",
+      "sheets": [
+        {
+          "name": "갑지",
+          "orientation": "landscape",
+          "margins_mm": [18, 18, 18, 16, 8, 8],
+          "fit_height": 1,
+          "footer": "",
+          "cols": [16, 24, 16, 16, 16, 16, 16],
+          "print_area": "A1:G15",
+          "merges": [
+            "A1:B2", "A3:G3", "A4:G4", "A5:G5", "A6:G6", "A7:G7",
+            "A8:G8", "A9:G9", "A10:G10", "A11:G11",
+            "A12:B12", "C12:E12", "F12:G12",
+            "A13:B13", "C13:E13", "F13:G13",
+            "A14:B14", "C14:E14", "F14:G14",
+            "A15:G15"
+          ],
+          "row_heights": {"1": 22, "2": 42, "3": 24, "4": 38, "5": 24, "6": 22, "7": 22, "8": 20, "9": 20, "10": 20, "11": 16, "12": 24, "13": 24, "14": 24, "15": 12},
+          "frame": {"ref": "A1:G15", "style": "medium"},
+          "rows": [
+            {"r": 1, "cells": {
+              "A": {"v": "[연도]년 [월]월 [일]일", "style": "cov_date"},
+              "C": {"v": "설 계 자", "style": "cov_th"},
+              "D": {"v": "심 사 자", "style": "cov_th"},
+              "E": {"v": "담 당", "style": "cov_th"},
+              "F": {"v": "팀 장", "style": "cov_th"},
+              "G": {"v": "과 장", "style": "cov_th"}
+            }},
+            {"r": 2, "cells": {
+              "C": {"v": "", "style": "td_c"},
+              "D": {"v": "", "style": "td_c"},
+              "E": {"v": "", "style": "td_c"},
+              "F": {"v": "", "style": "td_c"},
+              "G": {"v": "", "style": "td_c"}
+            }},
+            {"r": 3, "cells": {"A": {"v": "[연도]년도", "style": "cov_item"}}},
+            {"r": 4, "cells": {"A": {"v": "설   계   예   산   서", "style": "div_title"}}},
+            {"r": 5, "cells": {"A": {"v": "□ 공 사 명 : [사업명]", "style": "cov_item"}}},
+            {"r": 6, "cells": {"A": {"v": "□ 위    치 : [위치]", "style": "cov_item"}}},
+            {"r": 7, "cells": {"A": {"v": "□ 공사개요", "style": "cov_item"}}},
+            {"r": 8, "cells": {"A": {"v": "   - [주요 공종 1] : [규격 · 수량]", "style": "cov_body"}}},
+            {"r": 9, "cells": {"A": {"v": "   - [주요 공종 2] : [규격 · 수량]", "style": "cov_body"}}},
+            {"r": 10, "cells": {"A": {"v": "   - [주요 공종 3] : [내용]", "style": "cov_body"}}},
+            {"r": 12, "cells": {
+              "A": {"v": "총 공 사 비", "style": "cov_lbl"},
+              "C": {"v": "일금 [금액 한글]원정", "style": "cov_amt_txt"},
+              "F": {"f": "원가계산서!D28", "style": "cov_won"}
+            }},
+            {"r": 13, "cells": {
+              "A": {"v": "도 급 액", "style": "cov_lbl"},
+              "C": {"v": "일금 [금액 한글]원정", "style": "cov_amt_txt"},
+              "F": {"f": "원가계산서!D26", "style": "cov_won"}
+            }},
+            {"r": 14, "cells": {
+              "A": {"v": "관 급 자 재 대", "style": "cov_lbl"},
+              "C": {"v": "일금 [금액 한글]원정", "style": "cov_amt_txt"},
+              "F": {"f": "원가계산서!D27", "style": "cov_won"}
+            }}
+          ]
+        },
+        {
+          "name": "원가계산서",
+          "orientation": "portrait",
+          "margins_mm": [15, 15, 15, 14, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [14, 24, 12, 18, 11, 26],
+          "print_area": "A1:F28",
+          "print_titles": "1:3",
+          "head_rows": [3],
+          "merges": [
+            "A1:F1", "A2:D2", "E2:F2",
+            "A4:A6", "A7:A9", "A10:A20",
+            "A21:B21", "A22:B22", "A23:B23", "A24:B24",
+            "A25:B25", "A26:B26", "A27:B27", "A28:B28"
+          ],
+          "row_heights": {"1": 28, "2": 20, "3": 24, "21": 21, "24": 21, "26": 22, "28": 23},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "원 가 계 산 서", "style": "title_c"}}},
+            {"r": 2, "cells": {"A": {"v": "공사명 : [사업명]", "style": "meta_l"}, "E": {"v": "(단위 : 원)", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "비 목", "style": "th"},
+              "B": {"v": "구 분", "style": "th"},
+              "C": {"v": "요 율", "style": "th"},
+              "D": {"v": "금 액", "style": "th"},
+              "E": {"v": "구 성 비", "style": "th"},
+              "F": {"v": "비 고", "style": "th"}
+            }},
+            {"r": 4, "cells": {"A": {"v": "재 료 비", "style": "td_c_b"}, "B": {"v": "직접재료비", "style": "td_l"}, "C": {"v": "-", "style": "td_c"}, "D": {"f": "총괄표!D10", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D4/$D$28)", "style": "td_pct"}, "F": {"v": "총괄표 연동", "style": "td_l"}}},
+            {"r": 5, "cells": {"B": {"v": "간접재료비", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C5),TRUNC(D4*C5,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D5/$D$28)", "style": "td_pct"}, "F": {"v": "[산출기준]", "style": "td_l"}}},
+            {"r": 6, "cells": {"B": {"v": "소 계", "style": "sub_c"}, "C": {"v": "-", "style": "sub_c"}, "D": {"f": "SUM(D4:D5)", "style": "sub_int"}, "E": {"f": "IF($D$28=0,0,D6/$D$28)", "style": "sub_pct"}, "F": {"v": "", "style": "sub_l"}}},
+            {"r": 7, "cells": {"A": {"v": "노 무 비", "style": "td_c_b"}, "B": {"v": "직접노무비", "style": "td_l"}, "C": {"v": "-", "style": "td_c"}, "D": {"f": "총괄표!E10", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D7/$D$28)", "style": "td_pct"}, "F": {"v": "총괄표 연동", "style": "td_l"}}},
+            {"r": 8, "cells": {"B": {"v": "간접노무비", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C8),TRUNC(D7*C8,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D8/$D$28)", "style": "td_pct"}, "F": {"v": "직접노무비 × [요율]", "style": "td_l"}}},
+            {"r": 9, "cells": {"B": {"v": "소 계", "style": "sub_c"}, "C": {"v": "-", "style": "sub_c"}, "D": {"f": "SUM(D7:D8)", "style": "sub_int"}, "E": {"f": "IF($D$28=0,0,D9/$D$28)", "style": "sub_pct"}, "F": {"v": "", "style": "sub_l"}}},
+            {"r": 10, "cells": {"A": {"v": "경 비", "style": "td_c_b"}, "B": {"v": "직접경비", "style": "td_l"}, "C": {"v": "-", "style": "td_c"}, "D": {"f": "총괄표!F10", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D10/$D$28)", "style": "td_pct"}, "F": {"v": "총괄표 연동", "style": "td_l"}}},
+            {"r": 11, "cells": {"B": {"v": "산재보험료", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C11),TRUNC(D9*C11,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D11/$D$28)", "style": "td_pct"}, "F": {"v": "노무비 × [요율]", "style": "td_l"}}},
+            {"r": 12, "cells": {"B": {"v": "고용보험료", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C12),TRUNC(D9*C12,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D12/$D$28)", "style": "td_pct"}, "F": {"v": "노무비 × [요율]", "style": "td_l"}}},
+            {"r": 13, "cells": {"B": {"v": "국민건강보험료", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C13),TRUNC(D7*C13,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D13/$D$28)", "style": "td_pct"}, "F": {"v": "직접노무비 × [요율]", "style": "td_l"}}},
+            {"r": 14, "cells": {"B": {"v": "국민연금보험료", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C14),TRUNC(D7*C14,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D14/$D$28)", "style": "td_pct"}, "F": {"v": "직접노무비 × [요율]", "style": "td_l"}}},
+            {"r": 15, "cells": {"B": {"v": "노인장기요양보험료", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C15),TRUNC(D13*C15,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D15/$D$28)", "style": "td_pct"}, "F": {"v": "건강보험료 × [요율]", "style": "td_l"}}},
+            {"r": 16, "cells": {"B": {"v": "퇴직공제부금비", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C16),TRUNC(D7*C16,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D16/$D$28)", "style": "td_pct"}, "F": {"v": "직접노무비 × [요율]", "style": "td_l"}}},
+            {"r": 17, "cells": {"B": {"v": "산업안전보건관리비", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C17),TRUNC((D4+D7)*C17,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D17/$D$28)", "style": "td_pct"}, "F": {"v": "(직재+직노) × [요율]", "style": "td_l"}}},
+            {"r": 18, "cells": {"B": {"v": "환경보전비", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C18),TRUNC((D4+D7+D10)*C18,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D18/$D$28)", "style": "td_pct"}, "F": {"v": "직접공사비 × [요율]", "style": "td_l"}}},
+            {"r": 19, "cells": {"B": {"v": "기타경비", "style": "td_l"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C19),TRUNC((D6+D9)*C19,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D19/$D$28)", "style": "td_pct"}, "F": {"v": "(재료비+노무비) × [요율]", "style": "td_l"}}},
+            {"r": 20, "cells": {"B": {"v": "소 계", "style": "sub_c"}, "C": {"v": "-", "style": "sub_c"}, "D": {"f": "SUM(D10:D19)", "style": "sub_int"}, "E": {"f": "IF($D$28=0,0,D20/$D$28)", "style": "sub_pct"}, "F": {"v": "", "style": "sub_l"}}},
+            {"r": 21, "cells": {"A": {"v": "순공사원가", "style": "sub_c"}, "C": {"v": "-", "style": "sub_c"}, "D": {"f": "D6+D9+D20", "style": "sub_int"}, "E": {"f": "IF($D$28=0,0,D21/$D$28)", "style": "sub_pct"}, "F": {"v": "재료비+노무비+경비", "style": "sub_l"}}},
+            {"r": 22, "cells": {"A": {"v": "일반관리비", "style": "td_c_b"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C22),TRUNC(D21*C22,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D22/$D$28)", "style": "td_pct"}, "F": {"v": "순공사원가 × [요율]", "style": "td_l"}}},
+            {"r": 23, "cells": {"A": {"v": "이 윤", "style": "td_c_b"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C23),TRUNC((D9+D20+D22)*C23,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D23/$D$28)", "style": "td_pct"}, "F": {"v": "(노무비+경비+일반관리비) × [요율]", "style": "td_l"}}},
+            {"r": 24, "cells": {"A": {"v": "공급가액", "style": "sub_c"}, "C": {"v": "-", "style": "sub_c"}, "D": {"f": "SUM(D21:D23)", "style": "sub_int"}, "E": {"f": "IF($D$28=0,0,D24/$D$28)", "style": "sub_pct"}, "F": {"v": "", "style": "sub_l"}}},
+            {"r": 25, "cells": {"A": {"v": "부가가치세", "style": "td_c_b"}, "C": {"v": "[요율]", "style": "td_c"}, "D": {"f": "IF(ISNUMBER(C25),TRUNC(D24*C25,0),0)", "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D25/$D$28)", "style": "td_pct"}, "F": {"v": "공급가액 × [요율]", "style": "td_l"}}},
+            {"r": 26, "cells": {"A": {"v": "도 급 액", "style": "tot_c"}, "C": {"v": "-", "style": "tot_c"}, "D": {"f": "D24+D25", "style": "tot_int"}, "E": {"f": "IF($D$28=0,0,D26/$D$28)", "style": "tot_pct"}, "F": {"v": "", "style": "tot_l"}}},
+            {"r": 27, "cells": {"A": {"v": "관급자재대", "style": "td_c_b"}, "C": {"v": "-", "style": "td_c"}, "D": {"v": 0, "style": "td_int"}, "E": {"f": "IF($D$28=0,0,D27/$D$28)", "style": "td_pct"}, "F": {"v": "[관급자재 별도]", "style": "td_l"}}},
+            {"r": 28, "cells": {"A": {"v": "총 공 사 비", "style": "tot_c"}, "C": {"v": "-", "style": "tot_c"}, "D": {"f": "D26+D27", "style": "tot_int"}, "E": {"f": "IF($D$28=0,0,D28/$D$28)", "style": "tot_pct"}, "F": {"v": "조달청 원가계산 제비율 기준", "style": "tot_l"}}}
+          ]
+        },
+        {
+          "name": "총괄표",
+          "orientation": "landscape",
+          "margins_mm": [15, 15, 14, 14, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [24, 20, 9, 16, 16, 16, 18, 18],
+          "print_area": "A1:H10",
+          "print_titles": "1:3",
+          "head_rows": [3],
+          "merges": ["A1:H1", "A2:F2", "G2:H2", "A10:C10"],
+          "row_heights": {"1": 28, "2": 20, "3": 24, "10": 22},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "공 사 비  총 괄 표", "style": "title_c"}}},
+            {"r": 2, "cells": {"A": {"v": "공사명 : [사업명]", "style": "meta_l"}, "G": {"v": "(단위 : 원)", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "공 종", "style": "th"},
+              "B": {"v": "규 격", "style": "th"},
+              "C": {"v": "단 위", "style": "th"},
+              "D": {"v": "재료비", "style": "th"},
+              "E": {"v": "노무비", "style": "th"},
+              "F": {"v": "경비", "style": "th"},
+              "G": {"v": "합 계", "style": "th"},
+              "H": {"v": "비 고", "style": "th"}
+            }},
+            {"r": 4, "cells": {"A": {"v": "1. [공종 1]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "식", "style": "td_c"}, "D": {"f": "을지!F9", "style": "td_int"}, "E": {"f": "을지!H9", "style": "td_int"}, "F": {"f": "을지!J9", "style": "td_int"}, "G": {"f": "SUM(D4:F4)", "style": "td_int"}, "H": {"v": "을지 연동", "style": "td_l"}}},
+            {"r": 5, "cells": {"A": {"v": "2. [공종 2]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "식", "style": "td_c"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"f": "SUM(D5:F5)", "style": "td_int"}, "H": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 6, "cells": {"A": {"v": "3. [공종 3]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "식", "style": "td_c"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"f": "SUM(D6:F6)", "style": "td_int"}, "H": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 7, "cells": {"A": {"v": "4. [공종 4]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "식", "style": "td_c"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"f": "SUM(D7:F7)", "style": "td_int"}, "H": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 8, "cells": {"A": {"v": "5. [공종 5]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "식", "style": "td_c"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"f": "SUM(D8:F8)", "style": "td_int"}, "H": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 9, "cells": {"A": {"v": "6. [공종 6]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "식", "style": "td_c"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"f": "SUM(D9:F9)", "style": "td_int"}, "H": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 10, "cells": {"A": {"v": "직접공사비 합계", "style": "tot_c"}, "D": {"f": "SUM(D4:D9)", "style": "tot_int"}, "E": {"f": "SUM(E4:E9)", "style": "tot_int"}, "F": {"f": "SUM(F4:F9)", "style": "tot_int"}, "G": {"f": "SUM(G4:G9)", "style": "tot_int"}, "H": {"v": "", "style": "tot_l"}}}
+          ]
+        },
+        {
+          "name": "을지",
+          "orientation": "landscape",
+          "margins_mm": [12, 12, 14, 14, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [22, 18, 8, 11, 12, 14, 12, 14, 12, 14, 12, 14, 14],
+          "print_area": "A1:M9",
+          "print_titles": "1:4",
+          "head_rows": [3, 4],
+          "merges": [
+            "A1:M1", "A2:J2", "K2:M2",
+            "A3:A4", "B3:B4", "C3:C4", "D3:D4",
+            "E3:F3", "G3:H3", "I3:J3", "K3:L3", "M3:M4",
+            "A8:D8", "A9:D9"
+          ],
+          "row_heights": {"1": 28, "2": 20, "3": 20, "4": 20, "8": 21, "9": 22},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "설 계 내 역 서 (을 지)", "style": "title_c"}}},
+            {"r": 2, "cells": {"A": {"v": "공사명 : [사업명]", "style": "meta_l"}, "K": {"v": "(단위 : 원)", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "공 종", "style": "th"},
+              "B": {"v": "규 격", "style": "th"},
+              "C": {"v": "단 위", "style": "th"},
+              "D": {"v": "수 량", "style": "th"},
+              "E": {"v": "재료비", "style": "th_top"},
+              "G": {"v": "노무비", "style": "th_top"},
+              "I": {"v": "경비", "style": "th_top"},
+              "K": {"v": "합계", "style": "th_top"},
+              "M": {"v": "비 고", "style": "th"}
+            }},
+            {"r": 4, "cells": {
+              "E": {"v": "단가", "style": "th_bot"},
+              "F": {"v": "금액", "style": "th_bot"},
+              "G": {"v": "단가", "style": "th_bot"},
+              "H": {"v": "금액", "style": "th_bot"},
+              "I": {"v": "단가", "style": "th_bot"},
+              "J": {"v": "금액", "style": "th_bot"},
+              "K": {"v": "단가", "style": "th_bot"},
+              "L": {"v": "금액", "style": "th_bot"}
+            }},
+            {"r": 5, "cells": {
+              "A": {"v": "1. [공종 1]", "style": "sec_l"},
+              "B": {"v": "", "style": "td_l"}, "C": {"v": "", "style": "td_c"}, "D": {"v": "", "style": "td_r"},
+              "E": {"v": "", "style": "td_r"}, "F": {"v": "", "style": "td_r"}, "G": {"v": "", "style": "td_r"},
+              "H": {"v": "", "style": "td_r"}, "I": {"v": "", "style": "td_r"}, "J": {"v": "", "style": "td_r"},
+              "K": {"v": "", "style": "td_r"}, "L": {"v": "", "style": "td_r"}, "M": {"v": "", "style": "td_l"}
+            }},
+            {"r": 6, "cells": {
+              "A": {"v": "[세부 공종 1]", "style": "td_l"},
+              "B": {"v": "[규격]", "style": "td_l"},
+              "C": {"v": "[단위]", "style": "td_c"},
+              "D": {"v": 0, "style": "td_dec2"},
+              "E": {"v": 0, "style": "td_int"},
+              "F": {"f": "TRUNC(D6*E6,0)", "style": "td_int"},
+              "G": {"v": 0, "style": "td_int"},
+              "H": {"f": "TRUNC(D6*G6,0)", "style": "td_int"},
+              "I": {"v": 0, "style": "td_int"},
+              "J": {"f": "TRUNC(D6*I6,0)", "style": "td_int"},
+              "K": {"f": "E6+G6+I6", "style": "td_int"},
+              "L": {"f": "F6+H6+J6", "style": "td_int"},
+              "M": {"v": "[호표 번호]", "style": "td_c"}
+            }},
+            {"r": 7, "cells": {
+              "A": {"v": "[세부 공종 2]", "style": "td_l"},
+              "B": {"v": "[규격]", "style": "td_l"},
+              "C": {"v": "[단위]", "style": "td_c"},
+              "D": {"v": 0, "style": "td_dec2"},
+              "E": {"v": 0, "style": "td_int"},
+              "F": {"f": "TRUNC(D7*E7,0)", "style": "td_int"},
+              "G": {"v": 0, "style": "td_int"},
+              "H": {"f": "TRUNC(D7*G7,0)", "style": "td_int"},
+              "I": {"v": 0, "style": "td_int"},
+              "J": {"f": "TRUNC(D7*I7,0)", "style": "td_int"},
+              "K": {"f": "E7+G7+I7", "style": "td_int"},
+              "L": {"f": "F7+H7+J7", "style": "td_int"},
+              "M": {"v": "[호표 번호]", "style": "td_c"}
+            }},
+            {"r": 8, "cells": {
+              "A": {"v": "소 계", "style": "sub_c"},
+              "E": {"v": "", "style": "sub_r"}, "F": {"f": "SUM(F6:F7)", "style": "sub_int"},
+              "G": {"v": "", "style": "sub_r"}, "H": {"f": "SUM(H6:H7)", "style": "sub_int"},
+              "I": {"v": "", "style": "sub_r"}, "J": {"f": "SUM(J6:J7)", "style": "sub_int"},
+              "K": {"v": "", "style": "sub_r"}, "L": {"f": "SUM(L6:L7)", "style": "sub_int"},
+              "M": {"v": "", "style": "sub_l"}
+            }},
+            {"r": 9, "cells": {
+              "A": {"v": "합 계", "style": "tot_c"},
+              "E": {"v": "", "style": "tot_r"}, "F": {"f": "F8", "style": "tot_int"},
+              "G": {"v": "", "style": "tot_r"}, "H": {"f": "H8", "style": "tot_int"},
+              "I": {"v": "", "style": "tot_r"}, "J": {"f": "J8", "style": "tot_int"},
+              "K": {"v": "", "style": "tot_r"}, "L": {"f": "L8", "style": "tot_int"},
+              "M": {"v": "", "style": "tot_l"}
+            }}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unitprice",
+      "name": "일위대가 · 단가산출",
+      "when": "호표별 일위대가목록 · 일위대가표 · 단가산출근거 · 자재단가대비표를 표준 엑셀 틀로 작성할 때",
+      "sheets": [
+        {
+          "name": "일위대가목록",
+          "orientation": "landscape",
+          "margins_mm": [14, 14, 14, 14, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [13, 24, 20, 9, 14, 14, 14, 15, 16],
+          "print_area": "A1:I7",
+          "print_titles": "1:3",
+          "head_rows": [3],
+          "merges": ["A1:I1", "A2:G2", "H2:I2", "A7:D7"],
+          "row_heights": {"1": 28, "2": 20, "3": 24, "7": 22},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "일 위 대 가 목 록 표", "style": "title_c"}}},
+            {"r": 2, "cells": {"A": {"v": "공사명 : [사업명]", "style": "meta_l"}, "H": {"v": "(단위 : 원)", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "호 표", "style": "th"},
+              "B": {"v": "명 칭", "style": "th"},
+              "C": {"v": "규 격", "style": "th"},
+              "D": {"v": "단 위", "style": "th"},
+              "E": {"v": "재료비", "style": "th"},
+              "F": {"v": "노무비", "style": "th"},
+              "G": {"v": "경비", "style": "th"},
+              "H": {"v": "합 계", "style": "th"},
+              "I": {"v": "비 고", "style": "th"}
+            }},
+            {"r": 4, "cells": {"A": {"v": "제 1 호표", "style": "td_c"}, "B": {"v": "[공종 1]", "style": "td_l"}, "C": {"v": "[규격]", "style": "td_l"}, "D": {"v": "[단위]", "style": "td_c"}, "E": {"f": "일위대가표!E8", "style": "td_int"}, "F": {"f": "일위대가표!F8", "style": "td_int"}, "G": {"f": "일위대가표!G8", "style": "td_int"}, "H": {"f": "일위대가표!H8", "style": "td_int"}, "I": {"v": "일위대가표 연동", "style": "td_l"}}},
+            {"r": 5, "cells": {"A": {"v": "제 2 호표", "style": "td_c"}, "B": {"v": "[공종 2]", "style": "td_l"}, "C": {"v": "[규격]", "style": "td_l"}, "D": {"v": "[단위]", "style": "td_c"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"v": 0, "style": "td_int"}, "H": {"f": "SUM(E5:G5)", "style": "td_int"}, "I": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 6, "cells": {"A": {"v": "제 3 호표", "style": "td_c"}, "B": {"v": "[공종 3]", "style": "td_l"}, "C": {"v": "[규격]", "style": "td_l"}, "D": {"v": "[단위]", "style": "td_c"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"v": 0, "style": "td_int"}, "H": {"f": "SUM(E6:G6)", "style": "td_int"}, "I": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 7, "cells": {"A": {"v": "합 계", "style": "tot_c"}, "E": {"f": "SUM(E4:E6)", "style": "tot_int"}, "F": {"f": "SUM(F4:F6)", "style": "tot_int"}, "G": {"f": "SUM(G4:G6)", "style": "tot_int"}, "H": {"f": "SUM(H4:H6)", "style": "tot_int"}, "I": {"v": "", "style": "tot_l"}}}
+          ]
+        },
+        {
+          "name": "일위대가표",
+          "orientation": "landscape",
+          "margins_mm": [14, 14, 14, 14, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [24, 20, 9, 12, 14, 14, 14, 15, 16],
+          "print_area": "A1:I8",
+          "print_titles": "1:3",
+          "head_rows": [3],
+          "merges": ["A1:I1", "A2:G2", "H2:I2", "A8:D8"],
+          "row_heights": {"1": 28, "2": 22, "3": 24, "8": 22},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "일 위 대 가 표", "style": "title_c"}}},
+            {"r": 2, "cells": {"A": {"v": "제 1 호표 : [공종 명칭] ([규격], [단위]당)", "style": "meta_l_b"}, "H": {"v": "(단위 : 원)", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "명 칭", "style": "th"},
+              "B": {"v": "규 격", "style": "th"},
+              "C": {"v": "단 위", "style": "th"},
+              "D": {"v": "수 량", "style": "th"},
+              "E": {"v": "재료비", "style": "th"},
+              "F": {"v": "노무비", "style": "th"},
+              "G": {"v": "경비", "style": "th"},
+              "H": {"v": "합 계", "style": "th"},
+              "I": {"v": "비 고", "style": "th"}
+            }},
+            {"r": 4, "cells": {"A": {"v": "[자재 1]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "[단위]", "style": "td_c"}, "D": {"v": 0, "style": "td_dec3"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"v": 0, "style": "td_int"}, "H": {"f": "SUM(E4:G4)", "style": "td_int"}, "I": {"v": "[근거]", "style": "td_l"}}},
+            {"r": 5, "cells": {"A": {"v": "[노무 1]", "style": "td_l"}, "B": {"v": "[직종]", "style": "td_l"}, "C": {"v": "인", "style": "td_c"}, "D": {"v": 0, "style": "td_dec3"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"v": 0, "style": "td_int"}, "H": {"f": "SUM(E5:G5)", "style": "td_int"}, "I": {"v": "[품셈]", "style": "td_l"}}},
+            {"r": 6, "cells": {"A": {"v": "[기계경비 1]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "hr", "style": "td_c"}, "D": {"v": 0, "style": "td_dec3"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"v": 0, "style": "td_int"}, "H": {"f": "SUM(E6:G6)", "style": "td_int"}, "I": {"v": "[산출근거]", "style": "td_l"}}},
+            {"r": 7, "cells": {"A": {"v": "[보조 항목]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "[단위]", "style": "td_c"}, "D": {"v": 0, "style": "td_dec3"}, "E": {"v": 0, "style": "td_int"}, "F": {"v": 0, "style": "td_int"}, "G": {"v": 0, "style": "td_int"}, "H": {"f": "SUM(E7:G7)", "style": "td_int"}, "I": {"v": "[비고]", "style": "td_l"}}},
+            {"r": 8, "cells": {"A": {"v": "합 계", "style": "tot_c"}, "E": {"f": "SUM(E4:E7)", "style": "tot_int"}, "F": {"f": "SUM(F4:F7)", "style": "tot_int"}, "G": {"f": "SUM(G4:G7)", "style": "tot_int"}, "H": {"f": "SUM(H4:H7)", "style": "tot_int"}, "I": {"v": "", "style": "tot_l"}}}
+          ]
+        },
+        {
+          "name": "단가산출근거",
+          "orientation": "portrait",
+          "margins_mm": [15, 15, 16, 15, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [16, 40, 13, 13, 13, 14],
+          "print_area": "A1:F8",
+          "print_titles": "1:3",
+          "head_rows": [3],
+          "merges": ["A1:F1", "A2:D2", "E2:F2", "A8:B8"],
+          "row_heights": {"1": 28, "2": 22, "3": 24, "8": 22},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "단 가 산 출 근 거", "style": "title_c"}}},
+            {"r": 2, "cells": {"A": {"v": "산근 제 1 호 : [공종 명칭] ([규격], [단위]당)", "style": "meta_l_b"}, "E": {"v": "(단위 : 원)", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "구 분", "style": "th"},
+              "B": {"v": "산 출 근 거(산식 전개)", "style": "th"},
+              "C": {"v": "재료비", "style": "th"},
+              "D": {"v": "노무비", "style": "th"},
+              "E": {"v": "경비", "style": "th"},
+              "F": {"v": "합 계", "style": "th"}
+            }},
+            {"r": 4, "cells": {"A": {"v": "1. 작업량(Q)", "style": "td_l"}, "B": {"v": "Q = [계수] × [규격] × [효율] / [주기] = [값] [단위]/hr", "style": "td_l"}, "C": {"v": 0, "style": "td_int"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": 0, "style": "td_int"}, "F": {"f": "SUM(C4:E4)", "style": "td_int"}}},
+            {"r": 5, "cells": {"A": {"v": "2. 재료비", "style": "td_l"}, "B": {"v": "[단가] × [수량] = [값]", "style": "td_l"}, "C": {"v": 0, "style": "td_int"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": 0, "style": "td_int"}, "F": {"f": "SUM(C5:E5)", "style": "td_int"}}},
+            {"r": 6, "cells": {"A": {"v": "3. 노무비", "style": "td_l"}, "B": {"v": "[인원] × [노임단가] / Q = [값]", "style": "td_l"}, "C": {"v": 0, "style": "td_int"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": 0, "style": "td_int"}, "F": {"f": "SUM(C6:E6)", "style": "td_int"}}},
+            {"r": 7, "cells": {"A": {"v": "4. 기계경비", "style": "td_l"}, "B": {"v": "[시간당 경비] / Q = [값]", "style": "td_l"}, "C": {"v": 0, "style": "td_int"}, "D": {"v": 0, "style": "td_int"}, "E": {"v": 0, "style": "td_int"}, "F": {"f": "SUM(C7:E7)", "style": "td_int"}}},
+            {"r": 8, "cells": {"A": {"v": "적용단가 합계", "style": "tot_c"}, "C": {"f": "SUM(C4:C7)", "style": "tot_int"}, "D": {"f": "SUM(D4:D7)", "style": "tot_int"}, "E": {"f": "SUM(E4:E7)", "style": "tot_int"}, "F": {"f": "SUM(F4:F7)", "style": "tot_int"}}}
+          ]
+        },
+        {
+          "name": "자재단가대비표",
+          "orientation": "landscape",
+          "margins_mm": [12, 12, 14, 14, 8, 8],
+          "footer": "&C- &P -",
+          "cols": [20, 18, 8, 12, 7, 12, 7, 12, 7, 12, 12, 13, 14],
+          "print_area": "A1:M7",
+          "print_titles": "1:4",
+          "head_rows": [3, 4],
+          "merges": [
+            "A1:M1", "A2:J2", "K2:M2",
+            "A3:A4", "B3:B4", "C3:C4",
+            "D3:E3", "F3:G3", "H3:I3", "J3:K3",
+            "L3:L4", "M3:M4"
+          ],
+          "row_heights": {"1": 28, "2": 20, "3": 20, "4": 20},
+          "rows": [
+            {"r": 1, "cells": {"A": {"v": "자 재 단 가 대 비 표", "style": "title_c"}}},
+            {"r": 2, "cells": {"A": {"v": "공사명 : [사업명]", "style": "meta_l"}, "K": {"v": "(단위 : 원)", "style": "meta_r"}}},
+            {"r": 3, "cells": {
+              "A": {"v": "품 명", "style": "th"},
+              "B": {"v": "규 격", "style": "th"},
+              "C": {"v": "단 위", "style": "th"},
+              "D": {"v": "조달청", "style": "th_top"},
+              "F": {"v": "물가자료", "style": "th_top"},
+              "H": {"v": "물가정보", "style": "th_top"},
+              "J": {"v": "견적", "style": "th_top"},
+              "L": {"v": "적용단가", "style": "th"},
+              "M": {"v": "비 고", "style": "th"}
+            }},
+            {"r": 4, "cells": {
+              "D": {"v": "단가", "style": "th_bot"},
+              "E": {"v": "쪽", "style": "th_bot"},
+              "F": {"v": "단가", "style": "th_bot"},
+              "G": {"v": "쪽", "style": "th_bot"},
+              "H": {"v": "단가", "style": "th_bot"},
+              "I": {"v": "쪽", "style": "th_bot"},
+              "J": {"v": "상호", "style": "th_bot"},
+              "K": {"v": "단가", "style": "th_bot"}
+            }},
+            {"r": 5, "cells": {
+              "A": {"v": "[자재 1]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "[단위]", "style": "td_c"},
+              "D": {"v": 0, "style": "td_int"}, "E": {"v": "[쪽]", "style": "td_c"},
+              "F": {"v": 0, "style": "td_int"}, "G": {"v": "[쪽]", "style": "td_c"},
+              "H": {"v": 0, "style": "td_int"}, "I": {"v": "[쪽]", "style": "td_c"},
+              "J": {"v": "[업체명]", "style": "td_c"}, "K": {"v": 0, "style": "td_int"},
+              "L": {"f": "MIN(D5,F5,H5,K5)", "style": "td_int"}, "M": {"v": "[비고]", "style": "td_l"}
+            }},
+            {"r": 6, "cells": {
+              "A": {"v": "[자재 2]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "[단위]", "style": "td_c"},
+              "D": {"v": 0, "style": "td_int"}, "E": {"v": "[쪽]", "style": "td_c"},
+              "F": {"v": 0, "style": "td_int"}, "G": {"v": "[쪽]", "style": "td_c"},
+              "H": {"v": 0, "style": "td_int"}, "I": {"v": "[쪽]", "style": "td_c"},
+              "J": {"v": "[업체명]", "style": "td_c"}, "K": {"v": 0, "style": "td_int"},
+              "L": {"f": "MIN(D6,F6,H6,K6)", "style": "td_int"}, "M": {"v": "[비고]", "style": "td_l"}
+            }},
+            {"r": 7, "cells": {
+              "A": {"v": "[자재 3]", "style": "td_l"}, "B": {"v": "[규격]", "style": "td_l"}, "C": {"v": "[단위]", "style": "td_c"},
+              "D": {"v": 0, "style": "td_int"}, "E": {"v": "[쪽]", "style": "td_c"},
+              "F": {"v": 0, "style": "td_int"}, "G": {"v": "[쪽]", "style": "td_c"},
+              "H": {"v": 0, "style": "td_int"}, "I": {"v": "[쪽]", "style": "td_c"},
+              "J": {"v": "[업체명]", "style": "td_c"}, "K": {"v": 0, "style": "td_int"},
+              "L": {"f": "MIN(D7,F7,H7,K7)", "style": "td_int"}, "M": {"v": "[비고]", "style": "td_l"}
+            }}
+          ]
+        }
+      ]
+    }
+  ]
+}

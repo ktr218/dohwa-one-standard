@@ -9,8 +9,8 @@ DOHWA ONE Standard 의 스킬 목록이다. 스킬 하나는 폴더 하나이고
 | [dohwa-ppt](dohwa-ppt/SKILL.md) | 공통 | 장표(PPT) 만들기 · 정리 : 보고 유형 9가지 장 구성, 회사 양식 뼈대의 A4 템플릿 18개, 장표 점검 | 0.2.0 | 초안 |
 | [dohwa-pm](dohwa-pm/SKILL.md) | PM | 과업 범위 정리, 업무계획 · 공정표, 공정보고, 외주 관리, 회의록, 조치사항 추적 | 0.1.0 | 초안 |
 | [dohwa-design-review](dohwa-design-review/SKILL.md) | 설계 | 설계기준 검토, 계산서 검산, 수리계산 초안, 도면 · 계산서 대조, GIS 기초 처리 | 0.1.0 | 초안 |
-| [dohwa-quantity-cost](dohwa-quantity-cost/SKILL.md) | 수량 · 내역 | 내역서 검산, 수량산출서 검토, 문서 간 수량 대조, 변경 전후 비교 | 0.1.0 | 초안 |
-| [dohwa-reporting](dohwa-reporting/SKILL.md) | 보고서 | 목차 구성, 장 초안(HWPX), 표 · 본문 정합성, 보고자료 한글 틀 23개(A · B · C 3형 · 설계VE 별지), 표지 틀 13종(세로 · 가로 · A3 도면 · 책등 · 라벨 · CD), 심의 · 검토의견 점검표 | 0.3.0 | 초안 |
+| [dohwa-quantity-cost](dohwa-quantity-cost/SKILL.md) | 수량 · 내역 | 내역서 검산, 수량산출서 검토, 문서 간 수량 대조, 변경 전후 비교, 수량산출서 · 설계예산서 · 일위대가 엑셀 틀 3종 | 0.2.0 | 초안 |
+| [dohwa-reporting](dohwa-reporting/SKILL.md) | 보고서 | 목차 구성, 장 초안(HWPX), 표 · 본문 정합성, 보고자료 한글 틀 23개(A · B · C 3형 · 설계VE 별지), 표지 틀 13종, 성과품 본문 서식 틀 8종(간지 · 설계설명서 · 예산서 본문 갑지 · 목차 · 계산서 앞장), 심의 · 검토의견 점검표 | 0.3.0 | 초안 |
 | [dohwa-qa](dohwa-qa/SKILL.md) | 품질관리 | 성과품 체크리스트, 출처 검증, 변경이력, 납품 파일 점검 | 0.1.0 | 초안 |
 | [dohwa-dev-support](dohwa-dev-support/SKILL.md) | 개발지원 | 요구사항 정리, 코드 검토, 시험, 배포 문서, 저장소 관리 | 0.1.0 | 초안 |
 

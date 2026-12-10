@@ -1,4 +1,5 @@
 """보고자료 한글(HWPX) 틀(dohwa-reporting) 점검. 바깥 패키지 없이 돈다."""
+import hashlib
 import json
 import re
 import subprocess
@@ -59,6 +60,15 @@ HEADS = {
               "[사업명]", "[보고 제목]"],
 }
 A_FORMS = ("brief", "summary", "progress", "review", "action", "minutes", "consult")
+A_FORM_SHA256 = {
+    "brief": "004828550b6f2de2eb759d9697856ad74f483eac086ecac582ffa153d86cb21f",
+    "summary": "e27f24b50936066ef7b28a4d588dd72c4e9f818cf4150cddb8a246b8885f43be",
+    "progress": "358527ef8ba4e8532dae0401a806c4a7c871e49165c8c9de9786aee4dd89166b",
+    "review": "ec5c6cd5279e76acf0d1261d6a1a37a27a7996c789f4666e9b186eb2ec132061",
+    "action": "37ad6659cdf90234e5acd6122a2ae790c24fa956e0d2379599fcaa09fe9ce038",
+    "minutes": "27999a89ffd535206d401784be156d159ebec9d5481c544a8a87333bc84a4825",
+    "consult": "89f1b839d31de4733dbcac86056f8627e9796bac1e4ecce89ae63be8fda3f974",
+}
 HEAD_KEYS = ("line", "blackbar", "skybox", "underline", "shadow", "tricolor", "navytop", "label")
 HEAD_NAMES = ("위아래 굵은 선", "검정 굵은 띠", "하늘 띠 상자", "밑줄 제목",
               "그림자 상자", "색 줄", "짧은 막대 + 이중 선", "라벨 + 상자")
@@ -69,6 +79,7 @@ CLOSED_ONLY = {"action", "action_b", "action_c", "minutes", "minutes_b", "consul
 NAVY_BAR = {"brief", "brief_c", "summary", "summary_c", "progress", "progress_c", "review", "review_b", "consult"}
 
 NS = {
+    "hc": "http://www.hancom.co.kr/hwpml/2011/core",
     "hh": "http://www.hancom.co.kr/hwpml/2011/head",
     "hp": "http://www.hancom.co.kr/hwpml/2011/paragraph",
     "hs": "http://www.hancom.co.kr/hwpml/2011/section",
@@ -139,8 +150,23 @@ def assert_valid_hwpx_structure(case, path, allowed_fonts=COMPANY_FONTS):
     char_ids = {el.attrib["id"] for el in hdr.findall(".//hh:charProperties/hh:charPr", NS)}
     para_ids = {el.attrib["id"] for el in hdr.findall(".//hh:paraProperties/hh:paraPr", NS)}
     bf_ids = {el.attrib["id"] for el in hdr.findall(".//hh:borderFills/hh:borderFill", NS)}
+    style_ids = {el.attrib["id"] for el in hdr.findall(".//hh:styles/hh:style", NS)}
+    font_ids_by_lang = {
+        ff.attrib["lang"].lower(): {f.attrib["id"] for f in ff.findall("hh:font", NS)}
+        for ff in hdr.findall(".//hh:fontface", NS)
+    }
 
-    # section0.xml 의 모든 charPrIDRef · paraPrIDRef · borderFillIDRef 가 header 에 정의됨
+    # charPr 의 fontRef(언어 7종)가 각 fontface 목록 id 에 정의됨
+    for cp in hdr.findall(".//hh:charProperties/hh:charPr", NS):
+        fref = cp.find("hh:fontRef", NS)
+        case.assertIsNotNone(fref, f"charPr id={cp.attrib.get('id')} 에 fontRef 없음")
+        for lang in ("hangul", "latin", "hanja", "japanese", "other", "symbol", "user"):
+            case.assertIn(lang, fref.attrib, f"fontRef 에 {lang} 없음")
+            case.assertIn(lang, font_ids_by_lang, f"fontface 에 {lang} 없음")
+            case.assertIn(fref.attrib[lang], font_ids_by_lang[lang],
+                          f"미정의 fontRef {lang}={fref.attrib[lang]}")
+
+    # section0.xml 의 모든 charPrIDRef · paraPrIDRef · borderFillIDRef · styleIDRef 가 header 에 정의됨
     for el in sec.iter():
         if "charPrIDRef" in el.attrib:
             case.assertIn(el.attrib["charPrIDRef"], char_ids,
@@ -151,17 +177,38 @@ def assert_valid_hwpx_structure(case, path, allowed_fonts=COMPANY_FONTS):
         if "borderFillIDRef" in el.attrib:
             case.assertIn(el.attrib["borderFillIDRef"], bf_ids,
                           f"미정의 borderFillIDRef={el.attrib['borderFillIDRef']}")
+        if "styleIDRef" in el.attrib:
+            case.assertIn(el.attrib["styleIDRef"], style_ids,
+                          f"미정의 styleIDRef={el.attrib['styleIDRef']}")
 
-    # 표마다 병합 격자와 행별 너비 합 검사
+    # 쪽 본문 폭 · 높이 계산
+    ppr = sec.find(".//hp:pagePr", NS)
+    case.assertIsNotNone(ppr, "hp:pagePr 없음")
+    margin = ppr.find("hp:margin", NS)
+    case.assertIsNotNone(margin, "hp:margin 없음")
+    pw, ph = int(ppr.attrib["width"]), int(ppr.attrib["height"])
+    eff_w, eff_h = (ph, pw) if ppr.attrib.get("landscape") == "NARROWLY" else (pw, ph)
+    body_w = eff_w - int(margin.attrib["left"]) - int(margin.attrib["right"])
+    body_h = (eff_h - int(margin.attrib["top"]) - int(margin.attrib["bottom"])
+              - int(margin.attrib["header"]) - int(margin.attrib["footer"]))
+
+    # 표마다 병합 격자 · 행별 너비 합 · 쪽 본문 폭 이내 검사
     for tbl in sec.findall(".//hp:tbl", NS):
         row_cnt = int(tbl.attrib["rowCnt"])
         col_cnt = int(tbl.attrib["colCnt"])
-        tbl_w = int(tbl.find("hp:sz", NS).attrib["width"])
+        tbl_sz = tbl.find("hp:sz", NS)
+        tbl_w = int(tbl_sz.attrib["width"])
+        tbl_h = int(tbl_sz.attrib["height"])
         case.assertGreater(row_cnt, 0)
         case.assertGreater(col_cnt, 0)
+        # 다열 mm 반올림 오차(열마다 최대 0.5 HWPUNIT + A4 높이 반올림) 고려, 기본 2 HWPUNIT
+        w_tol = max(2, col_cnt // 2 + 1)
+        case.assertLessEqual(tbl_w, body_w + w_tol,
+                             f"표 너비 {tbl_w} > 쪽 본문 폭 {body_w} (허용 {w_tol})")
 
         grid = [[False] * col_cnt for _ in range(row_cnt)]
         row_widths = [0] * row_cnt
+        col_heights = [0] * col_cnt
         for tc in tbl.findall("./hp:tr/hp:tc", NS):
             addr = tc.find("hp:cellAddr", NS)
             span = tc.find("hp:cellSpan", NS)
@@ -169,6 +216,7 @@ def assert_valid_hwpx_structure(case, path, allowed_fonts=COMPANY_FONTS):
             c0, r0 = int(addr.attrib["colAddr"]), int(addr.attrib["rowAddr"])
             cs, rs = int(span.attrib["colSpan"]), int(span.attrib["rowSpan"])
             w = int(sz.attrib["width"])
+            h = int(sz.attrib["height"])
             case.assertGreaterEqual(c0, 0)
             case.assertGreaterEqual(r0, 0)
             case.assertGreater(cs, 0)
@@ -180,12 +228,42 @@ def assert_valid_hwpx_structure(case, path, allowed_fonts=COMPANY_FONTS):
                 for c in range(c0, c0 + cs):
                     case.assertFalse(grid[r][c], f"셀 겹침: ({r},{c})")
                     grid[r][c] = True
+            for c in range(c0, c0 + cs):
+                col_heights[c] += h
 
         for r in range(row_cnt):
             for c in range(col_cnt):
                 case.assertTrue(grid[r][c], f"빈 격자 칸: ({r},{c})")
             case.assertLessEqual(abs(row_widths[r] - tbl_w), 2,
                                  f"행 {r} 너비 합 {row_widths[r]} != 표 너비 {tbl_w}")
+        for c in range(col_cnt):
+            case.assertLessEqual(abs(col_heights[c] - tbl_h), 2,
+                                 f"열 {c} 높이 합 {col_heights[c]} != 표 높이 {tbl_h}")
+
+    # 쪽별 고정 높이 칸(표 높이) + 고정 빈 줄(vgap · gap) 합 <= 본문 높이
+    para_prev = {}
+    for pp in hdr.findall(".//hh:paraProperties/hh:paraPr", NS):
+        prev_el = pp.find(".//hp:case/hh:margin/hc:prev", NS)
+        para_prev[pp.attrib["id"]] = int(prev_el.attrib["value"]) if prev_el is not None else 0
+    pages = [[]]
+    for p in sec.findall("./hp:p", NS):
+        if p.attrib.get("pageBreak") == "1" and pages[-1]:
+            pages.append([])
+        pages[-1].append(p)
+    for pg_idx, pg in enumerate(pages, 1):
+        fixed_h = 0
+        for p in pg:
+            tbls = p.findall(".//hp:tbl", NS)
+            if tbls:
+                fixed_h += sum(int(t.find("hp:sz", NS).attrib["height"]) for t in tbls)
+            else:
+                txt = "".join(t.text or "" for t in p.findall(".//hp:t", NS))
+                if not txt.strip():
+                    prev = para_prev.get(p.attrib.get("paraPrIDRef", "0"), 0)
+                    if prev > 0:
+                        fixed_h += prev + 100
+        case.assertLessEqual(fixed_h, body_h + 2,
+                             f"{pg_idx}쪽 고정 높이 합 {fixed_h} > 본문 높이 {body_h}")
 
 
 class Forms(unittest.TestCase):
@@ -393,17 +471,11 @@ class Forms(unittest.TestCase):
         self.assertEqual(len(p5), 1)
         self.assertEqual(p5[0].attrib.get("pageBreak"), "1")
 
-    def test_a_type_7_files_unchanged_from_git_head(self):
-        if not (ROOT / ".git").exists():
-            self.skipTest(".git 없음")
+    def test_a_type_7_files_unchanged_from_fixed_sha256(self):
         for key in A_FORMS:
-            rel = f"skills/dohwa-reporting/assets/forms/{key}.hwpx"
-            r = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:{rel}"], capture_output=True)
-            if r.returncode != 0:
-                self.skipTest(f"HEAD 에 {rel} 없음")
             with self.subTest(form=key):
-                self.assertEqual((FORMS / f"{key}.hwpx").read_bytes(), r.stdout,
-                                 f"A형 {key}.hwpx 바이트가 HEAD 와 다름")
+                got = hashlib.sha256((FORMS / f"{key}.hwpx").read_bytes()).hexdigest()
+                self.assertEqual(got, A_FORM_SHA256[key], f"A형 {key}.hwpx SHA-256 이 고정값과 다름")
 
     def test_action_c_reflection_location_in_note_col_and_minutes_c_center_align(self):
         # 고침 6 : action_c 반영 위치는 비고 칸에 있음

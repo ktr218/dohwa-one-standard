@@ -1,6 +1,6 @@
 ---
 name: dohwa-reporting
-description: 엔지니어링 보고서(기본계획 · 타당성조사 · 기본 및 실시설계 보고서)의 목차를 짜고, 장 초안을 HWPX 로 쓰고, 표와 본문의 수치 · 번호 · 단위가 서로 맞는지 점검한다. 보고자료 한글 틀(업무 · 요약 · 공정 · 검토 · 조치계획 · 회의록 · 협의 A · B · C 3형과 설계VE 별지)과 성과품 · 도면 · 책등 · 라벨 · CD 표지 틀 13종을 고르고, 심의 · 자문 · 협의 검토의견을 유형표로 점검해 조치계획 · 조치결과서를 작성하는 일도 포함한다. 사용자가 「보고서 목차」 · 「보고서 초안」 · 「장 써 줘」 · 「표랑 본문 수치 맞는지」 · 「정합성 검토」 · 「심의」 · 「검토의견」 · 「조치계획」 · 「설계VE」 · 「표지」 · 「책등」 · 「보고서 수정」 을 말하거나 보고서 HWP · HWPX 파일을 주면 이 스킬을 읽는다. 문장의 어투 · 용어는 civil-engineer-tone 스킬을 함께 쓴다.
+description: 엔지니어링 보고서(기본계획 · 타당성조사 · 기본 및 실시설계 보고서)의 목차를 짜고, 장 초안을 HWPX 로 쓰고, 표와 본문의 수치 · 번호 · 단위가 서로 맞는지 점검한다. 보고자료 한글 틀(업무 · 요약 · 공정 · 검토 · 조치계획 · 회의록 · 협의 A · B · C 3형과 설계VE 별지), 표지 틀 13종(세로 · 가로 · 도면 · 책등 · 라벨 · CD), 성과품 본문 서식 틀 8종(간지 · 설계설명서 · 예산서 본문 갑지 · 목차 · 수리 및 구조계산서 앞장)을 고르고, 심의 · 자문 · 협의 검토의견을 유형표로 점검해 조치계획 · 조치결과서를 작성하는 일도 포함한다. 사용자가 「보고서 목차」 · 「보고서 초안」 · 「장 써 줘」 · 「표랑 본문 수치 맞는지」 · 「정합성 검토」 · 「심의」 · 「검토의견」 · 「조치계획」 · 「설계VE」 · 「표지」 · 「책등」 · 「간지」 · 「설계설명서」 · 「계산서 앞장」 · 「보고서 수정」 을 말하거나 보고서 HWP · HWPX 파일을 주면 이 스킬을 읽는다. 문장의 어투 · 용어는 civil-engineer-tone 스킬을 함께 쓴다.
 metadata:
   version: 0.3.0
   owner: "[확인 필요]"
@@ -119,6 +119,22 @@ HWP 는 한글에서 HWPX 로 저장한 사본을 받는다. 원본은 덮어쓰
 명령 예 :
 - 표지 목록 보기 : `python scripts/make_forms.py --list --covers`
 - 표지 13종만 다시 만들기 : `python scripts/make_forms.py --covers`
+
+## 성과품 본문 서식 틀 고르기
+
+보고서 · 설계예산서 · 수량산출서 · 계산서 제본철의 본문 서식 틀 8종이 `assets/deliverables/` 에 있다(회사 성과품 양식을 따름). 8종 세부 구성과 채우는 법은 `references/deliverables.md` 를 본다.
+
+| 쓰임 | 파일 (`assets/deliverables/`) | 종이 |
+|---|---|---|
+| 장 간지 · 공종 구분 간지 | `assets/deliverables/divider_v.hwpx`(세로 장 간지) · `assets/deliverables/divider_h.hwpx`(가로 공종 간지) | A4 세로 / 가로 |
+| 설계설명서 · 예정공정표 | `assets/deliverables/spec_desc.hwpx`(본문 1~7항 + 마지막 쪽 12개월 예정공정표) | A4 가로 |
+| 설계예산서 본문 갑지 | `assets/deliverables/estimate_cover.hwpx`(엑셀 갑지와 같은 5단 결재란 · 공사개요 · 공사비 요약) | A4 가로 |
+| 보고서 · 공종 목차 | `assets/deliverables/toc_report.hwpx`(1단 점선 이끌기 · 로마 숫자 쪽 번호) · `assets/deliverables/toc_qty.hwpx`(쪽 번호 없는 공종 계층) | A4 세로 |
+| 수리 · 구조계산서 앞장 | `assets/deliverables/calc_hyd.hwpx`(기준 · 조건 · 계통도 자리 · 관망해석 결과표) · `assets/deliverables/calc_struct.hwpx`(목차 · 기준 · 하중 산출표 소수 3자리) | A4 세로 |
+
+명령 예 :
+- 성과품 본문 틀 목록 보기 : `python scripts/make_forms.py --list --deliverables`
+- 성과품 본문 틀 8종만 다시 만들기 : `python scripts/make_forms.py --deliverables`
 
 ## 검토의견 받았을 때
 

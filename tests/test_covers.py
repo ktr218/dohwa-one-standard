@@ -5,6 +5,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 from tests.test_forms import (
@@ -12,6 +14,7 @@ from tests.test_forms import (
     FORMS,
     HEADS as FORM_HEADS,
     NOT_ALLOWED,
+    NS,
     ROOT,
     SKILL,
     all_text,
@@ -115,8 +118,40 @@ class Covers(unittest.TestCase):
         self.assertIn("#1F3864", all_text(COVERS / "cover_v4.hwpx"))
         self.assertIn('width="1.5 mm"', all_text(COVERS / "cover_h2.hwpx"))
         self.assertIn("DOUBLE_SLIM", all_text(COVERS / "cover_d2.hwpx"))
-        self.assertIn('textDirection="VERTICALALL"', all_text(COVERS / "spine.hwpx"))
-        self.assertIn('textDirection="VERTICALALL"', all_text(COVERS / "cd2.hwpx"))
+
+    def test_vertical_cells_match_spec_individually(self):
+        """정의(covers.json)에서 세로여야 할 칸(spine · label · cd2)을 뽑아 각 칸이 VERTICALALL 인지 확인."""
+        checked_covers = set()
+        for cover in SPEC["covers"]:
+            key = cover["key"]
+            expected = []
+            tbl_idx = 0
+            for item in cover["body"]:
+                if isinstance(item, dict) and "grid_box" in item:
+                    for cell in item["grid_box"].get("cells", []):
+                        if cell.get("dir") == "VERTICALALL":
+                            expected.append((tbl_idx, cell["r"], cell["c"]))
+                    tbl_idx += 1
+            if not expected:
+                continue
+            checked_covers.add(key)
+            with zipfile.ZipFile(COVERS / f"{key}.hwpx") as z:
+                sec = ET.fromstring(z.read("Contents/section0.xml").decode("utf-8"))
+            tbls = sec.findall(".//hp:tbl", NS)
+            for ti, r, c in expected:
+                with self.subTest(cover=key, table=ti, row=r, col=c):
+                    self.assertLess(ti, len(tbls), f"{key} 표 {ti} 없음")
+                    found = None
+                    for tc in tbls[ti].findall("./hp:tr/hp:tc", NS):
+                        addr = tc.find("hp:cellAddr", NS)
+                        if int(addr.attrib["rowAddr"]) == r and int(addr.attrib["colAddr"]) == c:
+                            found = tc
+                            break
+                    self.assertIsNotNone(found, f"{key} 표 {ti} ({r},{c}) 칸 없음")
+                    sub = found.find("hp:subList", NS)
+                    self.assertEqual(sub.attrib.get("textDirection"), "VERTICALALL",
+                                     f"{key} 표 {ti} ({r},{c}) textDirection != VERTICALALL")
+        self.assertEqual(checked_covers, {"spine", "label", "cd2"})
 
     def test_nothing_private_forbidden_or_real_values(self):
         allowed_num = re.compile(r"^([1-5]|\(?\d+mm\)?|\(?\d+×\d+mm\)?)$")

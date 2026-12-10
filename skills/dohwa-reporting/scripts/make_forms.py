@@ -24,6 +24,8 @@ SPEC = HERE.parent / "assets" / "forms.json"
 OUT = HERE.parent / "assets" / "forms"
 COVER_SPEC = HERE.parent / "assets" / "covers.json"
 COVERS_OUT = HERE.parent / "assets" / "covers"
+DELIV_SPEC = HERE.parent / "assets" / "deliverables.json"
+DELIV_OUT = HERE.parent / "assets" / "deliverables"
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 AUTHOR = "DOHWA ONE Standard"
 MM = 283.465  # 1mm = 283.465 HWPUNIT
@@ -199,7 +201,7 @@ def char_pr(i, font, size, bold, color, spacing=0, underline=False):
                "<hh:bold/>" if bold else "", u_type))
 
 
-def para_pr(i, align, left, hang, prev, nxt, ls):
+def para_pr(i, align, left, hang, prev, nxt, ls, tab_id=0):
     """한글이 저장하는 꼴 : case 는 HWPUNIT 그대로, default 는 그 두 배."""
 
     def margin(k):
@@ -208,7 +210,7 @@ def para_pr(i, align, left, hang, prev, nxt, ls):
                 '<hc:next value="%d" unit="HWPUNIT"/></hh:margin>'
                 '<hh:lineSpacing type="PERCENT" value="%d" unit="HWPUNIT"/>' % (-hang * k, left * k, prev * k, nxt * k, ls))
 
-    return ('<hh:paraPr id="%d" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="0" '
+    return ('<hh:paraPr id="%d" tabPrIDRef="%d" condense="0" fontLineHeight="0" snapToGrid="0" '
             'suppressLineNumbers="0" checked="0"><hh:align horizontal="%s" vertical="BASELINE"/>'
             '<hh:heading type="NONE" idRef="0" level="0"/>'
             '<hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="KEEP_WORD" widowOrphan="0" '
@@ -217,10 +219,10 @@ def para_pr(i, align, left, hang, prev, nxt, ls):
             '<hp:switch><hp:case hp:required-namespace="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar">%s</hp:case>'
             '<hp:default>%s</hp:default></hp:switch>'
             '<hh:border borderFillIDRef="1" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" '
-            'connect="0" ignoreMargin="0"/></hh:paraPr>' % (i, align, margin(1), margin(2)))
+            'connect="0" ignoreMargin="0"/></hh:paraPr>' % (i, tab_id, align, margin(1), margin(2)))
 
 
-def header_xml(fills, extra_chars=(), extra_paras=()):
+def header_xml(fills, extra_chars=(), extra_paras=(), extra_tabs=()):
     resolved_chars = [EXTRA_CHAR[k] if isinstance(k, str) else k for k in extra_chars]
     resolved_paras = [EXTRA_PARA[k] if isinstance(k, str) else k for k in extra_paras]
     font_list = COVER_FONTS if any(spec[0] >= len(FONTS) for spec in resolved_chars) else FONTS
@@ -230,20 +232,28 @@ def header_xml(fills, extra_chars=(), extra_paras=()):
                     for lang in ("HANGUL", "LATIN", "HANJA", "JAPANESE", "OTHER", "SYMBOL", "USER"))
     chars = "".join(char_pr(CHAR_ID[k], *v) for k, v in CHAR.items())
     chars += "".join(char_pr(len(CHAR) + i, *spec) for i, spec in enumerate(resolved_chars))
+    tabs = '<hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/>'
+    for i, pos in enumerate(extra_tabs, 1):
+        tabs += ('<hh:tabPr id="%d" autoTabLeft="0" autoTabRight="0"><hp:switch>'
+                 '<hp:case hp:required-namespace="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar">'
+                 '<hh:tabItem pos="%d" type="RIGHT" leader="DOT" unit="HWPUNIT"/></hp:case>'
+                 '<hp:default><hh:tabItem pos="%d" type="RIGHT" leader="DOT"/></hp:default>'
+                 '</hp:switch></hh:tabPr>' % (i, pos, pos * 2))
     paras = "".join(para_pr(PARA_ID[k], *v) for k, v in PARA.items())
     paras += "".join(para_pr(len(PARA) + i, *spec) for i, spec in enumerate(resolved_paras))
     return (XML + '<hh:head %s version="1.4" secCnt="1">'
             '<hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList>'
             '<hh:fontfaces itemCnt="7">%s</hh:fontfaces>%s'
             '<hh:charProperties itemCnt="%d">%s</hh:charProperties>'
-            '<hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties>'
+            '<hh:tabProperties itemCnt="%d">%s</hh:tabProperties>'
             '<hh:paraProperties itemCnt="%d">%s</hh:paraProperties>'
             '<hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal" paraPrIDRef="0" '
             'charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles>'
             '</hh:refList><hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/>'
             '</hh:compatibleDocument><hh:docOption><hh:linkinfo path="" pageInherit="0" footnoteInherit="0"/>'
             '</hh:docOption><hh:trackchageConfig flags="0"/></hh:head>'
-            % (NS, faces, fills.xml(), len(CHAR) + len(resolved_chars), chars, len(PARA) + len(resolved_paras), paras))
+            % (NS, faces, fills.xml(), len(CHAR) + len(resolved_chars), chars,
+               1 + len(extra_tabs), tabs, len(PARA) + len(resolved_paras), paras))
 
 
 # ---- 본문(section0.xml) ---------------------------------------------------
@@ -319,8 +329,10 @@ class Doc:
         self.tid = 0
         self.bar_no = 0
         self.lead = sec_pr(form)
-        if form.get("page_number", True):
-            self.lead += '<hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="DIGIT" sideChar="-"/></hp:ctrl>'
+        pn = form.get("page_number", True)
+        if pn:
+            fmt = "ROMAN_SMALL" if pn == "roman" else "DIGIT"
+            self.lead += '<hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="%s" sideChar="-"/></hp:ctrl>' % fmt
         if form.get("cover"):
             self.lead += ('<hp:ctrl><hp:pageHiding hideHeader="0" hideFooter="0" hideMasterPage="0" hideBorder="0" '
                           'hideFill="0" hidePageNum="1"/></hp:ctrl>')
@@ -329,7 +341,47 @@ class Doc:
         self.next_ctrl = ""
         self.extra_chars = []
         self.extra_paras = []
+        self.extra_tabs = []
         self.sid = 0
+
+    def tab_id(self, pos):
+        if pos not in self.extra_tabs:
+            self.extra_tabs.append(pos)
+        return 1 + self.extra_tabs.index(pos)
+
+    def toc_line(self, spec):
+        """점선 이끌기 + 오른쪽 끝 장-쪽 번호가 있는 목차 줄."""
+        tid = self.tab_id(self.text_w)
+        left_hu = round(MM * spec.get("left_mm", 0))
+        prev_hu = round(spec.get("prev_pt", 0) * 100)
+        nxt_hu = round(spec.get("next_pt", 0) * 100)
+        ls = spec.get("ls", 160)
+        f_idx = FONT_KEY[spec.get("font", "MG")]
+        sz = spec.get("size", 11)
+        bd = spec.get("bold", False)
+        pspec = ("LEFT", left_hu, 0, prev_hu, nxt_hu, ls, tid)
+        cspec = (f_idx, sz, bd, "#000000")
+        self.pid += 1
+        ctrl = ""
+        if self.lead:
+            ctrl, self.lead = self.lead, ""
+        if self.next_ctrl:
+            ctrl, self.next_ctrl = ctrl + self.next_ctrl, ""
+        cid = self.cid(cspec)
+        head = '<hp:run charPrIDRef="%d">%s</hp:run>' % (cid, ctrl) if ctrl else ""
+        right = spec.get("right", "")
+        if right:
+            body = ('<hp:run charPrIDRef="%d"><hp:t>%s</hp:t>'
+                    '<hp:tab width="2000" leader="2" type="2"/>'
+                    '<hp:t>%s</hp:t></hp:run>' % (cid, escape(spec["left"]), escape(right)))
+        else:
+            body = '<hp:run charPrIDRef="%d"><hp:t>%s</hp:t></hp:run>' % (cid, escape(spec["left"]))
+        brk = "1" if self.next_break else "0"
+        self.next_break = False
+        self.parts.append(
+            '<hp:p id="%d" paraPrIDRef="%d" styleIDRef="0" pageBreak="%s" columnBreak="0" merged="0">%s%s</hp:p>'
+            % (self.pid, self.pid_of(pspec), brk, head, body)
+        )
 
     def cid(self, name):
         if isinstance(name, tuple):
@@ -894,14 +946,32 @@ def build_section(form):
         elif "line" in item:  # 글자 · 문단 모양을 정해 쓰는 줄
             if item.get("page_break"):
                 d.next_break = True
-            d.add(item.get("para", "body"), item["char"], item["line"])
+            ch = item["char"]
+            if isinstance(ch, dict):
+                ch = (FONT_KEY[ch.get("font", "MJ")], ch.get("size", 12), ch.get("bold", False), ch.get("color", "#000000"))
+            pa = item.get("para", "body")
+            if isinstance(pa, dict):
+                al_map = {"l": "LEFT", "c": "CENTER", "r": "RIGHT", "j": "JUSTIFY"}
+                pa = (
+                    al_map.get(pa.get("a", "l"), "LEFT"),
+                    round(MM * pa.get("left_mm", 0)),
+                    round(MM * pa.get("hang_mm", 0)),
+                    round(pa.get("prev_pt", 0) * 100),
+                    round(pa.get("next_pt", 0) * 100),
+                    pa.get("ls", 160),
+                )
+            d.add(pa, ch, item["line"])
+        elif "toc" in item:
+            d.toc_line(item["toc"])
+        elif "page_break" in item:
+            d.next_break = True
         elif "vgap" in item:
             d.vgap(item["vgap"])
         elif "grid_box" in item:
             d.grid_box(item["grid_box"])
         else:
             raise ValueError("모르는 항목 : %r" % item)
-    return d.xml(), d.fills, d.extra_chars, d.extra_paras
+    return d.xml(), d.fills, d.extra_chars, d.extra_paras, d.extra_tabs
 
 
 def plain_text(form):
@@ -932,8 +1002,11 @@ def plain_text(form):
         elif "head_box" in item:
             hb = item["head_box"]
             out.append(" ".join(x for x in (hb.get("sub"), hb.get("title")) if x))
-        elif "vgap" in item:
+        elif "vgap" in item or set(item) == {"page_break"}:
             continue
+        elif "toc" in item:
+            t = item["toc"]
+            out.append(" ".join(x for x in (t.get("left"), t.get("right")) if x))
         elif "grid_box" in item:
             for c in item["grid_box"].get("cells", []):
                 raw = c.get("t")
@@ -952,7 +1025,7 @@ def plain_text(form):
 
 def package(form):
     """{zip 안 이름: 내용}. 순서도 이대로 쓴다(mimetype 이 맨 앞)."""
-    section, fills, extra_chars, extra_paras = build_section(form)
+    section, fills, extra_chars, extra_paras, extra_tabs = build_section(form)
     title = escape(form["name"])
     hpf = (XML + '<opf:package %s version="" unique-identifier="" id=""><opf:metadata><opf:title>%s</opf:title>'
            '<opf:language>ko</opf:language><opf:meta name="creator" content="text">%s</opf:meta>'
@@ -982,7 +1055,7 @@ def package(form):
         ("version.xml", (XML + '<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" '
                          'tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="1" buildNumber="0" os="1" '
                          'xmlVersion="1.4" application="%s" appVersion="1.0"/>' % AUTHOR).encode("utf-8")),
-        ("Contents/header.xml", header_xml(fills, extra_chars, extra_paras).encode("utf-8")),
+        ("Contents/header.xml", header_xml(fills, extra_chars, extra_paras, extra_tabs).encode("utf-8")),
         ("Contents/section0.xml", section.encode("utf-8")),
         ("Preview/PrvText.txt", plain_text(form).encode("utf-8")),
         ("settings.xml", (XML + '<ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" '
@@ -1037,15 +1110,24 @@ def load_covers():
     return json.loads(text)["covers"]
 
 
+def load_deliverables():
+    """성과품 본문 서식 틀 정의(deliverables.json)를 읽는다."""
+    if not DELIV_SPEC.exists():
+        return []
+    text = DELIV_SPEC.read_bytes().decode("utf-8-sig").replace("\r\n", "\n")
+    return json.loads(text)["deliverables"]
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         try:
             sys.stdout.reconfigure(encoding="utf-8")
         except Exception:
             pass
-    ap = argparse.ArgumentParser(description="보고자료 · 표지 한글(HWPX) 틀 만들기")
-    ap.add_argument("--out", default=None, help="출력 폴더(지정하지 않으면 기본 assets/forms 또는 assets/covers)")
+    ap = argparse.ArgumentParser(description="보고자료 · 표지 · 성과품 본문 한글(HWPX) 틀 만들기")
+    ap.add_argument("--out", default=None, help="출력 폴더(지정하지 않으면 기본 assets/forms · covers · deliverables)")
     ap.add_argument("--covers", action="store_true", help="표지 틀(covers.json)만 따로 만든다")
+    ap.add_argument("--deliverables", action="store_true", help="성과품 본문 틀(deliverables.json)만 따로 만든다")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--list-heads", action="store_true", help="맨 위 제목 모양 8가지 목록 출력")
     ap.add_argument("--form", help="한 틀만 다시 만들 때 틀 키")
@@ -1057,10 +1139,14 @@ def main():
         return 0
     forms = load()
     covers = load_covers()
+    deliverables = load_deliverables()
     if a.list:
         if a.covers:
             for c in covers:
                 print("%-11s %-4s %-3s %s" % (c["key"], c["group"], c["paper"], c["name"]))
+        elif a.deliverables:
+            for d in deliverables:
+                print("%-15s %-6s %-3s %s" % (d["key"], d["group"], d["paper"], d["name"]))
         else:
             for f in forms:
                 print("%-11s %s" % (f["key"], f["name"]))
@@ -1068,8 +1154,14 @@ def main():
     if a.head and not a.form:
         ap.error("--head 는 --form 과 함께 지정해야 함")
     if a.form:
-        pool = {c["key"]: (c, COVERS_OUT) for c in covers}
-        if not a.covers:
+        pool = {}
+        if a.covers:
+            pool.update({c["key"]: (c, COVERS_OUT) for c in covers})
+        elif a.deliverables:
+            pool.update({d["key"]: (d, DELIV_OUT) for d in deliverables})
+        else:
+            pool.update({c["key"]: (c, COVERS_OUT) for c in covers})
+            pool.update({d["key"]: (d, DELIV_OUT) for d in deliverables})
             pool.update({f["key"]: (f, OUT) for f in forms})
         if a.form not in pool:
             sys.stderr.write("알 수 없는 틀 키 : %s (--list 로 확인)\n" % a.form)
@@ -1089,6 +1181,12 @@ def main():
             p = write(c, out_dir)
             print("만듦 : %s (%s)" % (p.name, c["name"]))
         return 0
+    if a.deliverables:
+        out_dir = a.out or str(DELIV_OUT)
+        for d in deliverables:
+            p = write(d, out_dir)
+            print("만듦 : %s (%s)" % (p.name, d["name"]))
+        return 0
     out_dir = a.out or str(OUT)
     for f in forms:
         p = write(f, out_dir)
@@ -1097,6 +1195,9 @@ def main():
         for c in covers:
             p = write(c, str(COVERS_OUT))
             print("만듦 : %s (%s)" % (p.name, c["name"]))
+        for d in deliverables:
+            p = write(d, str(DELIV_OUT))
+            print("만듦 : %s (%s)" % (p.name, d["name"]))
     return 0
 
 
