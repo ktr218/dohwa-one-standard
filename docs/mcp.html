@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 연결 (MCP) 사용법 · DOHWA ONE Standard</title>
+<meta name="description" content="Claude Code · Codex · Antigravity 에 DOHWA ONE 을 붙여 설계기준값 · 기준 판정 · 수리 계산 · 개략사업비를 바로 부르는 법. 토큰 받기 · 등록 명령 · 도구 7개 · 확인 질문 · 사업비 확인 훅.">
+<meta name="theme-color" content="#061716">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 연결 (MCP) 사용법 · DOHWA ONE Standard">
+<meta property="og:description" content="내 AI 도구에서 DOHWA ONE 의 기준값 · 계산 · 개략사업비를 바로 부르는 법.">
+<meta property="og:url" content="https://ktr218.github.io/dohwa-one-standard/mcp.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://ktr218.github.io/dohwa-one-standard/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DOHWA ONE Standard : 상하수도 실무용 AI 표준 묶음">
+<meta property="og:site_name" content="DOHWA ONE Standard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ktr218.github.io/dohwa-one-standard/img/og.png">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --night:#061716; --night-2:#0B2422;
+    --grid-1:rgba(52,217,179,.07); --grid-2:rgba(52,217,179,.2);
+    --paper:#F2F5F4; --paper-2:#E6ECEA; --white:#fff;
+    --ink:#0B2422; --body:#41514D; --muted:#5F6E6A; --line:#DBE3E0; --line-2:#C3CFCA;
+    --teal:#00605C; --teal-2:#0A7A72; --teal-tint:#E3F1EE; --mint:#34D9B3; --mint-2:#A4F3DF; --on-mint:#05231F;
+    --on-dark:#E9F3F0; --on-dark-2:#C9DAD5; --on-dark-3:#A9BFB9;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --mono:Consolas,ui-monospace,"D2Coding",monospace;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --wrap:1120px;
+    --r:14px;
+    --shadow:0 1px 2px rgba(11,36,34,.06),0 4px 14px rgba(11,36,34,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--sans);color:var(--body);background:var(--paper);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--teal);text-underline-offset:3px}
+  a:hover{color:var(--teal-2)}
+  h1,h2,h3{color:var(--ink);line-height:1.25;margin:0;letter-spacing:-.02em}
+  code,pre{font-family:var(--mono)}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
+  [hidden]{display:none!important}
+
+  /* 위쪽 띠 */
+  .top{position:absolute;inset:0 0 auto 0;z-index:2}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--on-dark);font-weight:700;text-decoration:none;font-size:16px}
+  .brand img{width:26px;height:26px}
+  .top nav{display:flex;gap:22px}
+  .top nav a{color:var(--on-dark-2);text-decoration:none;font-size:15px}
+  .top nav a:hover{color:var(--white)}
+
+  /* 첫 화면 */
+  .hero{position:relative;background:var(--night);color:var(--on-dark);padding:128px 0 72px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--grid-2) 1px,transparent 1px),linear-gradient(90deg,var(--grid-2) 1px,transparent 1px),
+      linear-gradient(var(--grid-1) 1px,transparent 1px),linear-gradient(90deg,var(--grid-1) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+    -webkit-mask-image:radial-gradient(120% 90% at 70% 0%,#000 30%,transparent 78%);mask-image:radial-gradient(120% 90% at 70% 0%,#000 30%,transparent 78%)}
+  .hero .wrap{position:relative}
+  .eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--mint-2);letter-spacing:.04em;border:1px solid rgba(52,217,179,.45);border-radius:999px;padding:5px 14px;margin-bottom:24px}
+  .hero h1{color:var(--white);font-size:clamp(36px,5.8vw,64px);font-weight:800;max-width:14em}
+  .hero h1 .hl{color:var(--mint)}
+  .lede{font-size:clamp(17px,2vw,19px);color:var(--on-dark-2);max-width:38em;margin:22px 0 30px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:16.5px;padding:13px 22px;border-radius:12px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-mint{background:var(--mint);color:var(--on-mint)}
+  .btn-mint:hover{background:var(--mint-2);color:var(--on-mint)}
+  .btn-dark{background:var(--ink);color:var(--white)}
+  .btn-dark:hover{background:var(--teal);color:var(--white)}
+  .btn-line{border-color:rgba(255,255,255,.3);color:var(--on-dark)}
+  .btn-line:hover{background:rgba(255,255,255,.08);color:var(--white)}
+  .btn-ghost{border-color:var(--line-2);color:var(--ink);background:var(--white)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+  /* 첫 화면 세 단계 */
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:44px 0 0;padding:0;counter-reset:q}
+  .quick li{counter-increment:q;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);border-radius:var(--r);padding:20px 20px 22px;display:flex;flex-direction:column}
+  .quick .n{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--mint-2);letter-spacing:.04em;margin-bottom:8px}
+  .quick .n::before{content:counter(q);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--on-mint);font-size:13.5px}
+  .quick h2{font-size:19px;color:var(--white);margin-bottom:6px;letter-spacing:-.01em}
+  .quick p{margin:0;font-size:15px;color:var(--on-dark-2)}
+  .quick a{color:var(--mint-2)}
+  .quick .copy{margin-top:auto;padding-top:0}
+  .quick li > .copy{margin-top:12px}
+  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:30px;color:var(--on-dark-3);font-size:14.5px}
+  .tools span.t{display:inline-flex;align-items:center;gap:8px;color:var(--on-dark)}
+  .tools img{width:22px;height:22px;border-radius:6px;background:var(--white);padding:2px}
+
+  section{padding:88px 0}
+  section.alt{background:var(--white)}
+  .kicker{font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.06em;margin-bottom:10px}
+  h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+  .sub{max-width:42em;margin:0 0 36px;color:var(--body)}
+  .note{font-size:14.5px;color:var(--muted);margin:16px 0 0}
+
+  /* 단계 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+  .alt .steps li{background:var(--paper)}
+  .steps li::before{content:counter(s);display:block;font-size:48px;font-weight:800;line-height:1;color:var(--mint);-webkit-text-stroke:1px var(--teal-2);margin-bottom:16px}
+  .steps h3{font-size:20px;margin-bottom:8px}
+  .steps p{margin:0;font-size:16px}
+
+  /* 복사 칸 */
+  .copy{position:relative;background:var(--night-2);color:var(--on-dark);border-radius:12px;margin:14px 0 0}
+  .copy pre{margin:0;padding:15px 88px 15px 18px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-all}
+  .copy.say pre{font-family:var(--sans);font-size:15.5px;word-break:keep-all}
+  .copy button{position:absolute;top:10px;right:10px;font:inherit;font-size:13.5px;font-weight:700;color:var(--on-mint);background:var(--mint);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+  .copy button:hover{background:var(--mint-2)}
+  .copy button.ok{background:var(--white)}
+  .quick .copy{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+
+  /* 표 */
+  .tbl{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:16px}
+  .alt .tbl{background:var(--paper)}
+  .tbl th,.tbl td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl th{font-size:14px;color:var(--muted);font-weight:700;background:var(--paper-2)}
+  .tbl td:first-child{white-space:nowrap}
+  .tbl b{color:var(--ink)}
+  .label{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;white-space:nowrap;line-height:1.5}
+  .l1{background:var(--teal);color:var(--white)}
+  .l2{background:var(--mint-2);color:var(--on-mint)}
+  .l3{background:var(--paper-2);color:var(--muted);border:1px solid var(--line-2)}
+  .scroll{overflow-x:auto;border-radius:var(--r)}
+
+  /* 탭 · 거르기 단추 */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .tabs button,.chips button{display:inline-flex;align-items:center;gap:9px;font:inherit;font-weight:700;font-size:15.5px;color:var(--body);background:var(--white);border:1px solid var(--line-2);border-radius:12px;padding:10px 17px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .tabs button:hover,.chips button:hover{border-color:var(--teal)}
+  .tabs button img{width:22px;height:22px;border-radius:5px}
+  .tabs button[aria-selected="true"],.chips button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .tabs button[aria-selected="true"] img{background:var(--white);padding:1px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+  .chips button{font-size:14.5px;padding:7px 15px;border-radius:999px}
+  .pane{display:none;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px}
+  .pane.on{display:block}
+  .pane h3{font-size:19px;margin:26px 0 6px}
+  .pane h3:first-child{margin-top:0}
+  .pane p{margin:0;font-size:16px}
+  .pane code{background:var(--paper-2);border-radius:6px;padding:2px 7px;font-size:14.5px;color:var(--ink)}
+  .gpane{display:none}
+  .gpane.on{display:block}
+
+  /* 카드 */
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+  .alt .card{background:var(--paper)}
+  .card h3{font-size:19px;margin-bottom:4px}
+  .card p{margin:0;font-size:15.5px;color:var(--muted)}
+
+  /* 스킬 한눈에 보기 */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .sk{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px}
+  .sk-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+  .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--teal-tint);color:var(--teal);display:grid;place-items:center}
+  .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .sk-title{flex:1;min-width:0}
+  .sk h3{font-size:18.5px;margin:1px 0 2px}
+  .sk .id{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .sk .label{margin-left:auto;flex:none}
+  .sk .when{font-size:15px;margin:0 0 12px}
+  .sk .when b{color:var(--ink);font-weight:700;margin-right:6px}
+  .ask{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:14.5px;line-height:1.6;margin:0 0 12px}
+  .ask .say{display:block;color:var(--ink);font-weight:600}
+  .ask .out{display:block;color:var(--body);margin-top:4px}
+  .ask .out::before{content:"→ ";color:var(--teal);font-weight:700}
+  .peek{margin-top:auto;border:1px solid var(--line);border-radius:10px;background:#FBFCFC;padding:11px 13px;font-size:13.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;font-family:var(--sans)}
+  .peek .k{color:var(--muted)}
+  .peek .bad{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(95,110,106,.5)}
+  .mini{margin-top:auto;width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;color:var(--ink);background:#FBFCFC;border:1px solid var(--line);border-radius:10px;overflow:hidden;border-style:hidden;box-shadow:0 0 0 1px var(--line)}
+  .mini th,.mini td{padding:6px 9px;text-align:left;border-bottom:1px solid var(--line)}
+  .mini tr:last-child td{border-bottom:0}
+  .mini th{background:var(--paper-2);color:var(--muted);font-weight:700;font-size:12.5px}
+  .thumbs{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-decoration:none;color:var(--teal);font-size:14px;font-weight:700}
+  .thumbs img{border:1px solid var(--line);border-radius:8px;background:var(--white);aspect-ratio:1600/1110;object-fit:cover;object-position:top}
+  .thumbs.portrait img{aspect-ratio:3/2}
+  .thumbs span{grid-column:1/-1}
+  .thumbs:hover img{border-color:var(--teal-2)}
+  .more{margin-top:20px}
+  .more summary{cursor:pointer;font-weight:700;color:var(--ink);padding:10px 0}
+  .more[open] summary{margin-bottom:12px}
+
+  /* 갤러리 */
+  .gal-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+  .gal-head h3{font-size:22px}
+  .gal-head p{margin:4px 0 0;font-size:15.5px;color:var(--muted)}
+  .gal-head .tabs{margin:0}
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+  .gal figure{margin:0}
+  .shot{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--white);transition:border-color .15s,box-shadow .2s var(--ease),transform .2s var(--ease)}
+  .shot:hover{border-color:var(--teal-2);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .shot img{width:100%}
+  .gal figcaption{font-size:14px;color:var(--ink);font-weight:600;margin-top:8px}
+  .gal figcaption span{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+  .pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 28px;list-style:none;margin:0;padding:0}
+  .pair{margin:0}
+  .pair .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pair figcaption{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .pair small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;text-align:center}
+  .style-note{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 22px}
+  .style-note div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+  .style-note b{display:block;color:var(--ink);font-size:16px}
+  .types{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+  .types li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .types b{color:var(--ink)}
+  .types span{color:var(--muted);font-size:14px;white-space:nowrap}
+  .gal-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+  .gal-foot p{margin:0;font-size:14.5px;color:var(--muted)}
+  .forms{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;margin:0;padding:0}
+  .forms li{display:flex;flex-direction:column}
+  .forms .wide{grid-column:span 2}
+  .forms .shot img{aspect-ratio:900/1080;object-fit:cover;object-position:top}
+  .forms .wide .shot img{aspect-ratio:1200/700;object-fit:cover;object-position:top}
+  .forms h4{margin:10px 0 2px;font-size:16px;color:var(--ink)}
+  .forms p{margin:0;font-size:14px;color:var(--muted)}
+  .forms .extra{font-size:13.5px;margin-top:4px}
+  .split{height:1px;background:var(--line);margin:64px 0}
+
+  /* 크게 보기 */
+  .viewer{position:fixed;inset:0;z-index:50;background:rgba(4,14,13,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 64px 24px}
+  .viewer figure{margin:0;max-width:min(1200px,100%);display:flex;flex-direction:column;align-items:center;min-height:0}
+  .viewer img{max-height:calc(100vh - 150px);width:auto;max-width:100%;background:var(--white);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .viewer figcaption{color:var(--on-dark);font-size:15px;margin-top:12px;text-align:center}
+  .viewer figcaption span{color:var(--on-dark-3);margin-left:10px;font-size:13.5px}
+  .viewer button{position:absolute;font:inherit;font-size:15px;font-weight:700;color:var(--on-dark);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;cursor:pointer;padding:8px 14px}
+  .viewer button:hover{background:rgba(255,255,255,.16)}
+  .viewer .x{top:14px;right:16px}
+  .viewer .prev,.viewer .next{top:50%;transform:translateY(-50%);width:44px;height:64px;padding:0;font-size:22px}
+  .viewer .prev{left:12px}.viewer .next{right:12px}
+
+  /* 규칙 */
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;list-style:none;margin:0 0 36px;padding:0}
+  .rules li{padding:17px 0;border-bottom:1px solid var(--line)}
+  .rules b{display:block;color:var(--ink);font-size:17.5px;margin-bottom:2px}
+  .rules span{font-size:16px}
+  .sample{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;font-size:16px;line-height:1.9;color:var(--ink);white-space:pre-wrap}
+
+  .docs{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
+  .docs li{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .docs a{font-weight:700}
+  .docs span{color:var(--muted)}
+
+  /* 지킬 것 */
+  .dark{background:var(--night);color:var(--on-dark-2)}
+  .dark h2{color:var(--white)}
+  .dark .kicker{color:var(--mint)}
+  .keep{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;list-style:none;margin:0;padding:0}
+  .keep li{border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:20px 22px;font-size:16px}
+  .keep b{display:block;color:var(--white);font-size:17.5px;margin-bottom:4px}
+
+  footer{background:var(--night);color:var(--on-dark-3);font-size:14.5px;padding:34px 0 46px;border-top:1px solid rgba(255,255,255,.1)}
+  footer a{color:var(--on-dark-2)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+  @media (max-width:1000px){
+    .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .gal{grid-template-columns:repeat(3,1fr)}
+    .forms{grid-template-columns:repeat(3,1fr)}
+    .types{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    .steps,.grid2,.rules,.keep,.quick,.skills-grid,.style-note,.pairs,.types{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .hero{padding:104px 0 56px}
+    .top nav{display:none}
+    .gal{grid-template-columns:repeat(2,1fr);gap:12px}
+    .forms{grid-template-columns:repeat(2,1fr);gap:14px}
+    .forms .wide{grid-column:1/-1}
+    .tbl thead{display:none}
+    .tbl,.tbl tbody{display:block}
+    .tbl tr{display:block;padding:16px 18px;border-bottom:1px solid var(--line)}
+    .tbl tr:last-child{border-bottom:0}
+    .tbl td{display:block;padding:0;border:0}
+    .tbl td:nth-child(2){font-size:18.5px;margin:8px 0 2px}
+    .tbl td:nth-child(4){font-size:14.5px;color:var(--muted);margin-top:4px}
+    .tbl td:nth-child(4)::before{content:"준비물 : "}
+    .tbl.skills td:nth-child(4)::before{content:""}
+    .pane{padding:22px 18px}
+    .copy pre{padding:44px 16px 14px}
+    .viewer{padding:56px 10px 20px}
+    .viewer .prev,.viewer .next{top:auto;bottom:14px;transform:none;height:44px}
+    .viewer img{max-height:calc(100vh - 170px)}
+    .viewer figcaption{margin-bottom:52px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.shot{transition:none}.shot:hover{transform:none}}
+
+/* mcp.html */
+.mh{margin:36px 0 12px;font-size:20px;font-weight:700;color:var(--ink)}
+.ul{margin:18px 0 0;padding-left:1.2em;color:var(--body);line-height:1.8}
+code{font-family:var(--mono);font-size:.92em;background:var(--teal-tint);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/favicon.svg" alt="">DOHWA ONE Standard</a>
+    <nav aria-label="바로 가기">
+      <a href="#token">토큰</a>
+      <a href="#add">등록</a>
+      <a href="#tools-list">도구</a>
+      <a href="#try">확인</a>
+      <a href="#gate">사업비 확인 훅</a>
+      <a href="./">첫 화면</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">DOHWA ONE · AI 연결 (MCP)</span>
+    <h1>내 AI 에서<br><span class="hl">DOHWA ONE</span> 을 바로 부르기</h1>
+    <p class="lede">Claude Code · Codex · Antigravity 같은 AI 도구에 DOHWA ONE 을 붙이면, AI 가 설계기준값 · 기준 판정 · 수리 계산 · 개략사업비를 짐작하지 않고 DOHWA ONE 엔진으로 계산해 답합니다. 붙는 도구는 읽기만 하며, 사업 자료는 내보내지 않습니다.</p>
+    <ol class="quick" aria-label="연결하는 세 단계">
+      <li><span class="n">하나</span><h2>토큰을 받습니다</h2><p>DOHWA ONE 앱에 로그인해 「팀 · 설정」 → 「설정」 → 「AI 연결」에서 새 토큰을 만듭니다. <a href="#token">자세히</a></p></li>
+      <li><span class="n">둘</span><h2>AI 도구에 등록합니다</h2><p>쓰는 도구에 맞는 명령 한 줄을 PowerShell 에 붙여 넣습니다. <a href="#add">도구별 명령</a></p></li>
+      <li><span class="n">셋</span><h2>물어봅니다</h2><p>「D800 상수관로 12km 개략 사업비 검토서 만들어 줘」처럼 묻고, 답에 DOHWA ONE 도구를 부른 흔적이 있는지 봅니다. <a href="#try">확인하는 법</a></p></li>
+    </ol>
+  </div>
+</div>
+
+<section id="token">
+  <div class="wrap">
+    <div class="kicker">하나 · 토큰</div>
+    <h2>개인 연결 토큰 받기</h2>
+    <p class="sub">토큰은 나만 쓰는 열쇠입니다. 다른 사람에게 주거나 문서 · 메신저 · 저장소에 적지 않습니다.</p>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><b>받는 곳</b></td><td>DOHWA ONE 앱 로그인 → 「팀 · 설정」 → 「설정」 → 「AI 연결」 → 「새 토큰」 (직원 계정 · 회사 로그인만)</td></tr>
+        <tr><td><b>서버 주소</b></td><td><code>https://d3oma0lvv66tqd.cloudfront.net/mcp</code></td></tr>
+        <tr><td><b>보이는 때</b></td><td>만든 직후 한 번만 보입니다. 화면을 벗어나거나 3분이 지나면 지워지니 바로 복사합니다.</td></tr>
+        <tr><td><b>개수 · 기한</b></td><td>한 사람 5개까지, 만든 날부터 90일 뒤 만료. 잃어버렸거나 안 쓰는 토큰은 같은 칸에서 「버림」.</td></tr>
+        <tr><td><b>연결 시간</b></td><td>평일 08~20시 (그 밖의 시간에는 연결되지 않습니다)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h2 style="margin-top:48px;font-size:clamp(22px,2.6vw,28px)">토큰은 환경변수에 둡니다</h2>
+    <p class="sub">명령줄이나 설정 파일에 토큰을 그대로 적지 않도록, 내 PC 환경변수 <code>AQUA_MCP_TOKEN</code> 에 한 번 넣어 둡니다. 〔토큰〕 자리에 복사한 값을 넣고, 넣은 뒤에는 PowerShell 창을 새로 엽니다.</p>
+    <div class="copy"><pre>setx AQUA_MCP_TOKEN "〔토큰〕"</pre><button type="button">복사</button></div>
+  </div>
+</section>
+
+<section id="add" class="alt">
+  <div class="wrap">
+    <div class="kicker">둘 · 등록</div>
+    <h2>AI 도구에 등록하기</h2>
+    <p class="sub">새로 연 PowerShell 에 쓰는 도구의 명령을 붙여 넣습니다. 이름은 모두 <code>dohwa-one</code> 으로 맞춥니다.</p>
+    <h3 class="mh">Claude Code</h3>
+    <div class="copy"><pre>claude mcp add --transport http dohwa-one https://d3oma0lvv66tqd.cloudfront.net/mcp --header "Authorization: Bearer $env:AQUA_MCP_TOKEN"</pre><button type="button">복사</button></div>
+    <p class="note">확인 : <code>claude mcp list</code> 에서 dohwa-one 이 연결됨으로 보이면 됩니다.</p>
+    <h3 class="mh">Codex</h3>
+    <div class="copy"><pre>codex mcp add dohwa-one --url https://d3oma0lvv66tqd.cloudfront.net/mcp --bearer-token-env-var AQUA_MCP_TOKEN</pre><button type="button">복사</button></div>
+    <p class="note">Codex 는 환경변수 이름만 적어 두고, 쓸 때마다 그 값을 읽습니다.</p>
+    <h3 class="mh">Antigravity</h3>
+    <div class="copy"><pre>agy mcp add --header "Authorization: Bearer $env:AQUA_MCP_TOKEN" dohwa-one https://d3oma0lvv66tqd.cloudfront.net/mcp</pre><button type="button">복사</button></div>
+    <p class="note">등록한 뒤 각 도구를 다시 켭니다. 토큰을 새로 받았으면 등록을 지우고(<code>claude mcp remove dohwa-one</code> 등) 다시 등록합니다.</p>
+  </div>
+</section>
+
+<section id="tools-list">
+  <div class="wrap">
+    <div class="kicker">붙는 도구</div>
+    <h2>읽기 전용 도구 7개</h2>
+    <p class="sub">쓰기 · 바깥 통신 · 사업 자료 읽기는 없습니다. 사업 자료를 다루는 일은 앱의 ONE 도우미에서 합니다.</p>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>도구</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td><b>design_criteria</b></td><td>계산 · 판정에 쓰는 설계기준값과 근거 (KDS 조항 · 법령 · 가정)</td></tr>
+        <tr><td><b>criteria_check</b></td><td>값이 정수장 · 하수처리장 · 펌프장 기준 범위 안인지 판정</td></tr>
+        <tr><td><b>calc</b></td><td>관로 수리 · 펌프 동력 · 수격 · 합리식 · 단위 바꾸기</td></tr>
+        <tr><td><b>rough_cost</b></td><td>시설 종류 · 규모만으로 개략 사업비 (규모가 모자라면 되물음)</td></tr>
+        <tr><td><b>cost_report</b></td><td>개략 사업비 검토서와 원 단위 총사업비 합계 (시설 1~8개 · 제경비 포함)</td></tr>
+        <tr><td><b>plant_design</b></td><td>정수장 · 하수처리장 단위공정별 지 수 · 치수 · 용량과 기준 판정</td></tr>
+        <tr><td><b>validation_scoreboard</b></td><td>모듈별 숫자 일치율 · 설계자 입력이 필요한 항목 수 (결과를 얼마나 믿을지)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">회사 로그인 계정에서는 기준값 · 계산 묶음이 줄고, 사업비는 상수 관로 · 취수장 · 가압장 · 배수지만 나옵니다.</p>
+  </div>
+</section>
+
+<section id="try" class="alt">
+  <div class="wrap">
+    <div class="kicker">셋 · 확인</div>
+    <h2>이렇게 물어봅니다</h2>
+    <p class="sub">답에 DOHWA ONE 도구(dohwa-one)를 부른 기록이 보이고, 금액 · 기준값마다 근거가 붙어 있으면 제대로 붙은 것입니다. 도구를 부르지 않고 숫자만 말하면 등록 · 연결 시간을 다시 확인합니다.</p>
+    <div class="copy say"><pre>D800 상수관로 12km 개략 사업비 검토서 만들어 줘. 총사업비는 원 단위로.</pre><button type="button">복사</button></div>
+    <div class="copy say"><pre>Q=10,000㎥/일 정수장 침전지 표면부하율이 기준 안이야? 근거도.</pre><button type="button">복사</button></div>
+    <div class="copy say"><pre>하수처리장 800㎥/일 공정 용량 잡아 줘. 기본값으로 둔 조건은 따로 알려 줘.</pre><button type="button">복사</button></div>
+    <div class="copy say"><pre>하수관로 계산은 실증 일치율이 얼마야?</pre><button type="button">복사</button></div>
+    <p class="note">사업비 검토서는 cost_report 가 낸 검토서를 그대로 옮겨야 맞습니다. AI 가 금액을 다시 더하거나 반올림해 적었다면 원 단위 합계와 대조합니다.</p>
+  </div>
+</section>
+
+<section id="gate">
+  <div class="wrap">
+    <div class="kicker">Claude Code 전용</div>
+    <h2>사업비 확인 훅</h2>
+    <p class="sub">답에 사업비 금액이 있는데 그 금액이 그 대화에서 DOHWA ONE 도구가 낸 값이 아니면, 답을 막고 도구로 다시 계산하게 합니다. 지어낸 금액이 검토서에 섞이는 것을 막는 장치입니다.</p>
+    <ul class="ul">
+      <li>억원 · 백만원으로 줄여 적은 값은 반올림 범위 안이면 통과합니다.</li>
+      <li>받은 자료에 적힌 금액처럼 도구로 계산하지 않은 금액은 「DOHWA ONE 도구로 계산한 값이 아님」과 출처를 붙이면 통과합니다.</li>
+      <li>한 번 돌려보낸 뒤에는 다시 막지 않습니다. Claude Code 에만 걸리고, 파이썬이 필요합니다.</li>
+    </ul>
+    <p class="sub" style="margin-top:20px">dohwa-one 을 먼저 등록한 뒤, 저장소의 <a href="https://github.com/ktr218/dohwa-one-standard/tree/main/configs/claude-code/dohwa-one-gate">configs/claude-code/dohwa-one-gate</a> 폴더를 받아 그 폴더에서 실행합니다. 기존 설정은 백업해 두고 고칩니다.</p>
+    <div class="copy"><pre>python install.py</pre><button type="button">복사</button></div>
+    <p class="note">빼려면 <code>python install.py --remove</code>. Claude Code 를 다시 시작하면 적용됩니다.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">알아 둘 것</div>
+    <h2>결과는 검토용 초안입니다</h2>
+    <p class="sub">DOHWA ONE 이 낸 기준값 · 계산 · 사업비도 담당 기술자가 원문 기준과 대조해 확인한 뒤 씁니다. 근거가 「가정」 · 「관용값」인 줄은 사업 조건으로 바꿔 넣어야 합니다.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>DOHWA ONE Standard · 도화엔지니어링 실무를 참고해 만든 초안이며 회사가 공식 배포하거나 승인한 자료가 아닙니다. MIT License</span>
+    <span><a href="./">첫 화면</a> · <a href="https://github.com/ktr218/dohwa-one-standard">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy button"); if(!b) return;
+  var text=b.parentNode.querySelector("pre").textContent;
+  var done=function(){b.textContent="복사됨";b.classList.add("ok");setTimeout(function(){b.textContent="복사";b.classList.remove("ok")},1600)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else{fallback()}
+  function fallback(){var t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(_){ }document.body.removeChild(t)}
+});
+</script>
+</body>
+</html>
