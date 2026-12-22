@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 연결 (MCP) 사용법 · DOHWA ONE Standard</title>
-<meta name="description" content="Claude Code · Codex · Antigravity 에 DOHWA ONE 을 붙여 설계기준값 · 기준 판정 · 수리 계산 · 개략사업비를 바로 부르는 법. 토큰 받기 · 등록 명령 · 도구 7개 · 확인 질문 · 사업비 확인 훅.">
+<meta name="description" content="Claude Code · Codex · Antigravity 에 DOHWA ONE 을 붙여 설계기준값 · 수리 · 구조 · 내진 · 설비 계산과 개략사업비를 바로 부르는 법. 토큰 받기 · 등록 명령 · 도구 14개 · 확인 질문 · 내 사업 연결 · 사업비 확인 훅.">
 <meta name="theme-color" content="#061716">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
@@ -300,6 +300,7 @@
 
 /* mcp.html */
 .mh{margin:36px 0 12px;font-size:20px;font-weight:700;color:var(--ink)}
+#tools-list .tbl th:first-child{width:260px}
 .ul{margin:18px 0 0;padding-left:1.2em;color:var(--body);line-height:1.8}
 code{font-family:var(--mono);font-size:.92em;background:var(--teal-tint);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
 </style>
@@ -314,6 +315,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--teal-tint);padding
       <a href="#add">등록</a>
       <a href="#tools-list">도구</a>
       <a href="#try">확인</a>
+      <a href="#project">내 사업</a>
       <a href="#gate">사업비 확인 훅</a>
       <a href="./">첫 화면</a>
     </nav>
@@ -325,7 +327,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--teal-tint);padding
   <div class="wrap">
     <span class="eyebrow">DOHWA ONE · AI 연결 (MCP)</span>
     <h1>내 AI 에서<br><span class="hl">DOHWA ONE</span> 을 바로 부르기</h1>
-    <p class="lede">Claude Code · Codex · Antigravity 같은 AI 도구에 DOHWA ONE 을 붙이면, AI 가 설계기준값 · 기준 판정 · 수리 계산 · 개략사업비를 짐작하지 않고 DOHWA ONE 엔진으로 계산해 답합니다. 붙는 도구는 읽기만 하며, 사업 자료는 내보내지 않습니다.</p>
+    <p class="lede">Claude Code · Codex · Antigravity 같은 AI 도구에 DOHWA ONE 을 붙이면, AI 가 설계기준값 · 수리 · 구조 · 내진 · 설비 계산과 개략사업비를 짐작하지 않고 DOHWA ONE 엔진으로 계산해 답합니다. 기본 도구는 읽기만 하며, 사업 자료는 <a href="#project" style="color:var(--mint-2)">따로 켠 사업</a>만 나갑니다.</p>
     <ol class="quick" aria-label="연결하는 세 단계">
       <li><span class="n">하나</span><h2>토큰을 받습니다</h2><p>DOHWA ONE 앱에 로그인해 「팀 · 설정」 → 「설정」 → 「AI 연결」에서 새 토큰을 만듭니다. <a href="#token">자세히</a></p></li>
       <li><span class="n">둘</span><h2>AI 도구에 등록합니다</h2><p>쓰는 도구에 맞는 명령 한 줄을 PowerShell 에 붙여 넣습니다. <a href="#add">도구별 명령</a></p></li>
@@ -346,7 +348,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--teal-tint);padding
         <tr><td><b>받는 곳</b></td><td>DOHWA ONE 앱 로그인 → 「팀 · 설정」 → 「설정」 → 「AI 연결」 → 「새 토큰」 (직원 계정 · 회사 로그인만)</td></tr>
         <tr><td><b>서버 주소</b></td><td><code>https://d3oma0lvv66tqd.cloudfront.net/mcp</code></td></tr>
         <tr><td><b>보이는 때</b></td><td>만든 직후 한 번만 보입니다. 화면을 벗어나거나 3분이 지나면 지워지니 바로 복사합니다.</td></tr>
-        <tr><td><b>개수 · 기한</b></td><td>한 사람 5개까지, 만든 날부터 90일 뒤 만료. 잃어버렸거나 안 쓰는 토큰은 같은 칸에서 「버림」.</td></tr>
+        <tr><td><b>개수 · 기한</b></td><td>한 사람 5개까지, 만든 날부터 90일 뒤 만료 (내 사업까지 여는 넓은 토큰은 30일). 잃어버렸거나 안 쓰는 토큰은 같은 칸에서 「버림」.</td></tr>
         <tr><td><b>연결 시간</b></td><td>평일 08~20시 (그 밖의 시간에는 연결되지 않습니다)</td></tr>
       </tbody>
     </table>
@@ -377,8 +379,9 @@ code{font-family:var(--mono);font-size:.92em;background:var(--teal-tint);padding
 <section id="tools-list">
   <div class="wrap">
     <div class="kicker">붙는 도구</div>
-    <h2>읽기 전용 도구 7개</h2>
-    <p class="sub">쓰기 · 바깥 통신 · 사업 자료 읽기는 없습니다. 사업 자료를 다루는 일은 앱의 ONE 도우미에서 합니다.</p>
+    <h2>읽기 전용 도구 14개</h2>
+    <p class="sub">넣은 조건만으로 계산하며 저장하는 것은 없습니다. 이미 등록해 두었다면 다시 등록하지 않아도 되고, AI 도구를 새로 켜면 늘어난 도구가 보입니다.</p>
+    <h3 class="mh">기준 · 사업비 · 공정 용량</h3>
     <div class="scroll">
     <table class="tbl">
       <thead><tr><th>도구</th><th>하는 일</th></tr></thead>
@@ -393,7 +396,23 @@ code{font-family:var(--mono);font-size:.92em;background:var(--teal-tint);padding
       </tbody>
     </table>
     </div>
-    <p class="note">회사 로그인 계정에서는 기준값 · 계산 묶음이 줄고, 사업비는 상수 관로 · 취수장 · 가압장 · 배수지만 나옵니다.</p>
+    <h3 class="mh">설계 계산</h3>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>도구</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td><b>structure_calc</b></td><td>배수지 개략 물량 · 얕은 가시설 · 얕은기초</td></tr>
+        <tr><td><b>seismic_calc</b></td><td>설계지반운동 · 매설관 · 수조 내진, 기존 시설 내진성능 예비평가</td></tr>
+        <tr><td><b>facility_calc</b></td><td>오수 · 빗물펌프장 용량, 수전 · 비상발전 용량, 관로 수충격 약식 판정</td></tr>
+        <tr><td><b>review_calc</b></td><td>공사기간 · 부담금 · 개발규모 협의 · 횡단 공법과 허가 · 오염총량 · 장기계속 연차 · 석면관</td></tr>
+        <tr><td><b>masterplan_calc</b></td><td>수도 · 하수도정비기본계획 단계별 인구와 수량, 시설 용량</td></tr>
+        <tr><td><b>long_calc</b></td><td>수조 상세 구조 · 제수밸브실 · 비탈면 · 보강토옹벽 · 깊은 가시설 (10~20m)</td></tr>
+        <tr><td><b>job_status</b></td><td>오래 걸리는 계산의 진행과 결과</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">필요한 조건이 빠지면 계산하지 않고 무엇이 더 필요한지 되묻습니다. 결과에 붙는 「기본값으로 계산한 조건」을 함께 봅니다. 35초를 넘는 계산은 작업번호가 먼저 나오고, AI 가 job_status 로 이어서 확인합니다 (결과는 2시간 보관).</p>
+    <p class="note">서버 설정에 따라 도구가 더 적게 보일 수 있습니다.</p>
   </div>
 </section>
 
@@ -405,12 +424,45 @@ code{font-family:var(--mono);font-size:.92em;background:var(--teal-tint);padding
     <div class="copy say"><pre>D800 상수관로 12km 개략 사업비 검토서 만들어 줘. 총사업비는 원 단위로.</pre><button type="button">복사</button></div>
     <div class="copy say"><pre>Q=10,000㎥/일 정수장 침전지 표면부하율이 기준 안이야? 근거도.</pre><button type="button">복사</button></div>
     <div class="copy say"><pre>하수처리장 800㎥/일 공정 용량 잡아 줘. 기본값으로 둔 조건은 따로 알려 줘.</pre><button type="button">복사</button></div>
+    <div class="copy say"><pre>굴착 5m, 폭 3m 가시설 검토해 줘. 지층은 매립토 2m, 그 아래 풍화토 10m.</pre><button type="button">복사</button></div>
+    <div class="copy say"><pre>내진 1등급, 지진구역 Ⅰ, 지반 S4 의 설계지반가속도 알려 줘.</pre><button type="button">복사</button></div>
     <div class="copy say"><pre>하수관로 계산은 실증 일치율이 얼마야?</pre><button type="button">복사</button></div>
     <p class="note">사업비 검토서는 cost_report 가 낸 검토서를 그대로 옮겨야 맞습니다. AI 가 금액을 다시 더하거나 반올림해 적었다면 원 단위 합계와 대조합니다.</p>
   </div>
 </section>
 
-<section id="gate">
+<section id="project">
+  <div class="wrap">
+    <div class="kicker">내 사업 · 운영자가 연 경우</div>
+    <h2>내 사업까지 연결하기</h2>
+    <p class="sub">운영자가 서버에서 범위를 넓히면 앱 설정의 「AI 연결」 칸에 범위 고르기와 「바깥 AI 허용 사업」 표가 나타납니다. 보이지 않으면 아직 열리지 않은 것이고, 위 도구 14개만 됩니다.</p>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>토큰 범위</th><th>더 되는 일</th><th>사업이 바뀌나</th></tr></thead>
+      <tbody>
+        <tr><td><b>내 사업 읽기</b></td><td>사업 목록 · 입력 조건 · 계산 결과 · 내역 · 보고서 문단 · 성과품 목록</td><td>사업은 바뀌지 않음</td></tr>
+        <tr><td><b>가정 계산</b></td><td>관경 · 용량 같은 조건을 바꿔 다시 계산하고 지금 값과 견줌</td><td>사업은 바뀌지 않음 (저장하지 않음)</td></tr>
+        <tr><td><b>설계 제안</b></td><td>값 바꾸기, 수리계산 · 실시설계 · 보고서 만들기를 제안</td><td>사람이 앱에서 「적용」을 누른 뒤에만 바뀜</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 class="mh">여는 차례</h3>
+    <ol class="ul">
+      <li>「바깥 AI 허용 사업」 표에서 연결할 사업만 켭니다. 내가 만든 사업만 켤 수 있고, 처음에는 모두 꺼져 있습니다.</li>
+      <li>범위를 골라 새 토큰을 만들고 다시 등록합니다. 전에 만든 토큰은 그대로 기준 · 계산만 됩니다.</li>
+      <li>AI 에게 「내 사업 목록 보여 줘」부터 물어봅니다.</li>
+      <li>AI 가 만든 제안은 앱 설정 「AI 연결」의 「승인 대기」에 뜹니다. 바뀌는 값을 확인하고 「적용」 또는 「버림」을 누릅니다. 두 시간이 지나면 만료됩니다.</li>
+    </ol>
+    <h3 class="mh">켜기 전에 알아 둘 것</h3>
+    <ul class="ul">
+      <li>켠 사업의 자료는 연결한 AI 회사로 나갑니다 (Claude 는 Anthropic, Codex 는 OpenAI, Antigravity 는 Google).</li>
+      <li>그 사업을 함께 보는 팀원의 연결에도 열립니다. 끄면 바로 막힙니다.</li>
+      <li>사업 번호와 앱에 민감 용어로 등록한 말은 가려서 나갑니다. 등록하지 않은 사업명 · 발주처는 그대로 나갑니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="gate" class="alt">
   <div class="wrap">
     <div class="kicker">Claude Code 전용</div>
     <h2>사업비 확인 훅</h2>
@@ -426,11 +478,11 @@ code{font-family:var(--mono);font-size:.92em;background:var(--teal-tint);padding
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <div class="kicker">알아 둘 것</div>
     <h2>결과는 검토용 초안입니다</h2>
-    <p class="sub">DOHWA ONE 이 낸 기준값 · 계산 · 사업비도 담당 기술자가 원문 기준과 대조해 확인한 뒤 씁니다. 근거가 「가정」 · 「관용값」인 줄은 사업 조건으로 바꿔 넣어야 합니다.</p>
+    <p class="sub">DOHWA ONE 이 낸 기준값 · 설계 계산 · 사업비도 담당 기술자가 원문 기준과 대조해 확인한 뒤 씁니다. 근거가 「가정」 · 「관용값」인 줄은 사업 조건으로 바꿔 넣어야 합니다.</p>
   </div>
 </section>
 </main>
